@@ -1,0 +1,38 @@
+.page { min-height: 100vh; padding: 28px clamp(16px, 4vw, 48px) 48px; background: var(--cream); color: var(--navy-900); }
+.header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 22px; padding: 22px 24px; border-radius: 18px; background: linear-gradient(135deg, var(--navy-950), var(--navy-900) 55%, var(--navy-700)); color: #fff; }
+.header > div > span { color: var(--gold-300); font-size: 11px; font-weight: 800; letter-spacing: .16em; }
+.header h1 { margin: 6px 0 4px; font-size: 30px; }
+.header p { margin: 0; color: #c0d2df; }
+.filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; padding: 16px; border: 1px solid #dfe6ec; border-radius: 14px; background: #fff; }
+.filters label { display: flex; flex-direction: column; gap: 5px; min-width: 170px; font-size: 12px; font-weight: 700; color: #4a6378; }
+.filters select, .filters input { height: 38px; padding: 0 10px; border: 1px solid #cfd9e2; border-radius: 9px; background: #fff; color: var(--navy-900); font: inherit; font-size: 14px; }
+.download { margin-left: auto; height: 38px; padding: 0 20px; border: 0; border-radius: 10px; background: var(--navy-900); color: #fff; font: inherit; font-weight: 800; white-space: nowrap; cursor: pointer; }
+.download:hover { background: var(--navy-700); }
+.download:disabled { opacity: .6; cursor: default; }
+.tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 18px 0 12px; }
+.tabs button { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border: 1px solid #cfd9e2; border-radius: 999px; background: #fff; color: var(--navy-900); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.tabs button b { padding: 1px 8px; border-radius: 999px; background: #edf1f4; font-size: 12px; }
+.tabs button[aria-pressed="true"] { border-color: var(--navy-900); background: var(--navy-900); color: #fff; }
+.tabs button[aria-pressed="true"] b { background: var(--gold-300); color: var(--navy-900); }
+.tabs input { margin-left: auto; width: min(280px, 100%); height: 36px; padding: 0 12px; border: 1px solid #cfd9e2; border-radius: 999px; font: inherit; font-size: 14px; }
+.tableWrap { overflow: auto; max-height: calc(100vh - 300px); min-height: 200px; border: 1px solid #dfe6ec; border-radius: 14px; background: #fff; }
+.tableWrap[aria-busy="true"] { opacity: .6; }
+.table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.table th { position: sticky; top: 0; padding: 11px 14px; background: var(--navy-900); color: #fff; text-align: left; white-space: nowrap; }
+.table td { padding: 9px 14px; border-top: 1px solid #edf1f4; vertical-align: top; white-space: pre-line; }
+.table td:nth-child(-n+2), .table th:nth-child(-n+2) { width: 40px; text-align: center; color: #6b8091; }
+.table input[type="checkbox"] { width: 16px; height: 16px; margin: 0; accent-color: var(--navy-900); cursor: pointer; }
+.table tbody tr[aria-selected="true"] { background: #fdf6e7; }
+.delete { height: 36px; padding: 0 16px; border: 1px solid #d24b58; border-radius: 999px; background: #fff; color: #b42332; font: inherit; font-size: 14px; font-weight: 800; white-space: nowrap; cursor: pointer; }
+.delete:hover:not(:disabled) { background: #b42332; color: #fff; }
+.delete:disabled { opacity: .45; cursor: default; }
+.table tbody tr:hover { background: #f5f8fa; }
+.table a { color: var(--blue); word-break: break-all; }
+.empty, .notice { padding: 32px !important; text-align: center !important; color: #6b8091; }
+.notice[role="alert"] { color: #b42318; }
+.trashTab { border-style: dashed !important; }
+.trashBar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; }
+.trashBar p { margin: 0 auto 0 0; color: #4a6378; font-size: 14px; }
+.restore { height: 36px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--navy-900); color: #fff; font: inherit; font-size: 14px; font-weight: 800; white-space: nowrap; cursor: pointer; }
+.restore:hover:not(:disabled) { background: var(--navy-700); }
+.restore:disabled { opacity: .45; cursor: default; }

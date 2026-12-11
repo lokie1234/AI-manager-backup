@@ -1,0 +1,8 @@
+.git
+.next
+.context
+.data
+node_modules
+.env*
+!.env.example
+course-content/imported

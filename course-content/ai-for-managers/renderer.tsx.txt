@@ -1,0 +1,364 @@
+"use strict";
+type SlideData = any;
+// AI for Managers: nội dung nằm trong storyboard.json; build bằng `node scripts/build-course-deck.cjs ai-for-managers`.
+// __COURSE_DATA__
+function localCopyButton(source) { const button = h("button", { type: "button", className: "copyControl", title: "Nh\u1EA5n \u0111\u1EC3 sao ch\u00E9p l\u1EC7nh", "aria-live": "polite", "data-state": "idle", onClick: async () => { if (button.disabled)
+        return; const code = typeof source === 'function' ? source() : source; button.disabled = true; button.dataset.state = 'copying'; button.textContent = 'Đang sao chép…'; let ok = false; const fallback = () => { const box = document.createElement('textarea'); box.value = code; box.style.cssText = 'position:fixed;left:-9999px;opacity:0'; document.body.append(box); let result = false; try {
+        box.focus();
+        box.select();
+        result = document.execCommand('copy');
+    }
+    catch { }
+    finally {
+        box.remove();
+        button.focus();
+    } return result; }; try {
+        if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+            await navigator.clipboard.writeText(code);
+            ok = true;
+        }
+        else
+            ok = fallback();
+    }
+    catch {
+        ok = fallback();
+    } await new Promise(resolve => setTimeout(resolve, 450)); button.dataset.state = ok ? 'copied' : 'error'; button.textContent = ok ? 'Đã sao chép ✓' : 'Thử lại'; button.disabled = false; } }, "Sao ch\u00E9p"); return button; }
+// Shared EIU slide styles (from Web App Development Section 2).
+const sectionTwoCss = `
+.s2,.s2 *{box-sizing:border-box}.s2{width:1280px;height:720px;overflow:hidden;position:relative;padding:36px 42px 40px;background:linear-gradient(135deg,#fbfaf7,#f7f4ed);color:#17324a;font-family:Inter,'Segoe UI','Noto Sans',Arial,sans-serif;border:2px solid #082945;border-radius:24px;box-shadow:inset 0 0 0 6px #e9ca8b44}.s2 button,.s2 input,.s2 textarea,.s2 select{font:inherit}.s2Header{height:112px}.s2Header h1{margin:0 0 14px;font-size:35px;font-weight:800;line-height:1.2;letter-spacing:-.85px}.s2Header p{margin:0;max-width:1140px;color:#526779;font-size:21px;line-height:1.45;font-weight:500}.s2Body{height:512px;margin-top:14px;min-height:0}.s2Body>div{height:100%}.s2 h2,.s2 h3,.s2 p{margin:0}.s2 h2{font-size:29px;line-height:1.25;letter-spacing:-.5px}.s2 h3{font-size:23px;line-height:1.3;letter-spacing:-.35px}.s2 p{font-size:21px;line-height:1.5}.s2 small{font-size:16px;line-height:1.45}.s2Panel{padding:26px;border:1px solid #d5bd94;border-radius:24px;background:#fbfaf7;box-shadow:0 10px 25px #041c3108;min-width:0}.s2Navy{background:linear-gradient(140deg,#123f68,#082945 65%,#041c31);color:#f7f4ed;border-color:#b39159}.s2Navy p{color:#d6e5ef}.s2Navy h2,.s2Navy h3{color:#f4dfb0}.s2Logo{display:inline-grid;place-items:center;width:64px;height:64px;flex:0 0 64px;padding:12px;border:1px solid #d6c6aa;border-radius:18px;background:#fbfaf7;color:#082945}.s2Logo img{width:100%;height:100%;object-fit:contain}.s2Logo svg{width:36px;height:36px}.s2Button{border:1px solid #b39159;border-radius:12px;padding:11px 17px;min-height:44px;background:#fbfaf7;color:#123f68;font-size:17px!important;font-weight:700!important;cursor:pointer;transition:background .18s,transform .18s,box-shadow .18s}.s2Button:hover:not(:disabled){background:#f4dfb0;transform:translateY(-2px)}.s2Button.primary,.s2Button[aria-pressed=true]{background:#082945;color:#f4dfb0;border-color:#b39159}.s2Button:disabled{opacity:.45;cursor:default}.s2 button:focus-visible,.s2 input:focus-visible,.s2 select:focus-visible,.s2 textarea:focus-visible{outline:3px solid #2d7fb4;outline-offset:3px}.s2Navy button:focus-visible{outline-color:#e9ca8b}.s2Controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.s2Status{padding:16px 19px;border:1px solid #b9cad4;border-radius:14px;background:#edf3f6;color:#17324a;font-size:19px;line-height:1.45}.s2Status[data-kind=good]{background:#e8f3ed;border-color:#8db9a2;color:#22513b}.s2Status[data-kind=bad]{background:#fff0e7;border-color:#d3a58c;color:#783d27}.s2Split{display:grid;grid-template-columns:350px minmax(0,1fr);gap:24px;height:100%}.s2Tabs{display:flex;flex-direction:column;gap:12px;justify-content:center}.s2Tab{display:flex;align-items:center;text-align:left;gap:16px;padding:18px 20px;min-height:94px;border-radius:20px;border:1px solid #d5bd94;background:#f7f4ed;color:#17324a;cursor:pointer;border-left:4px solid #b39159}.s2Tab>span:first-child{font-size:15px;color:#9d7944;font-weight:750}.s2Tab strong{font-size:22px;line-height:1.25}.s2Tab[aria-pressed=true]{background:#082945;color:#f4dfb0;box-shadow:0 8px 20px #08294514}.s2Tab:hover{border-color:#9d7944}.s2Detail{display:flex;flex-direction:column;justify-content:center;gap:20px}.s2Detail h2,.s2Detail p{margin:0}.s2Detail p{font-size:25px}.s2Detail .s2Status{margin-top:7px;font-size:20px;background:#f7f4ed;color:#17324a;border-color:#b39159}.s2FlowLayout{display:flex;flex-direction:column;justify-content:center;gap:24px}.s2Flow{display:grid;gap:20px;grid-template-columns:repeat(var(--s2-columns,3),minmax(0,1fr))}.s2Flow article{position:relative;min-height:270px;display:flex;flex-direction:column;gap:19px;padding:24px;border:1px solid #d5bd94;border-radius:24px;background:#fbfaf7;border-top:4px solid #b39159}.s2Flow article+article::before{content:'→';position:absolute;left:-22px;top:116px;color:#9d7944;font-size:26px;z-index:1}.s2Flow article h3,.s2Flow article p{margin:0}.s2Flow article p{font-size:20px;color:#526779}.s2Flow article[data-state=done]{background:#eaf2ed;border-color:#8eb99e}.s2Flow article[data-state=failed]{background:#fff0e7;border-color:#c8957d}.s2Flow .s2Number{font-size:40px;color:#9d7944;font-weight:800;line-height:1}.s2Band{display:flex;align-items:center;gap:22px;padding:22px 26px;border-radius:22px;background:linear-gradient(115deg,#123f68,#082945);color:#f4dfb0;font-size:25px;font-weight:650;line-height:1.45}.s2CheckLayout{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;height:100%}.s2Checks{display:flex;flex-direction:column;justify-content:center;gap:12px}.s2Check{display:flex;align-items:center;gap:16px;padding:14px 17px;border:1px solid #d8c5a7;border-radius:15px;background:#fbfaf7;font-size:20px;line-height:1.3;cursor:pointer}.s2Check:has(input:checked){background:#edf4ef;border-color:#8cbaa0}.s2Check input{width:22px;height:22px;flex-shrink:0;accent-color:#18547f}.s2Progress{width:100%;height:10px;accent-color:#e9ca8b;margin:6px 0 20px}.s2ChecklistSummary{display:flex;flex-direction:column;justify-content:center}.s2ChecklistSummary .s2Count{font-size:52px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums;color:#f4dfb0;margin-bottom:4px}.s2ChecklistSummary p{font-size:20px;line-height:1.4;margin-bottom:14px}.s2ChecklistSummary small{font-size:14px;line-height:1.4;color:#c5d5e1}.s2ChecklistSummary h2{font-size:26px;margin-bottom:12px}.s2ChecklistSummary .s2Status{font-size:17px;line-height:1.4;padding:12px 15px;margin-bottom:14px}.s2ChecklistSummary .copyControl{align-self:flex-start;margin-bottom:18px}.s2Stack{display:flex;flex-direction:column;gap:16px;justify-content:center}.s2Stack .s2Panel{border-left:4px solid #b39159;padding:20px 23px}.s2Stack h3{margin:0 0 10px}.s2Stack p{font-size:20px;margin:0;color:#526779}.s2Prompt{display:flex;flex-direction:column;gap:18px}.s2PromptTop{display:flex;justify-content:space-between;align-items:center;gap:14px}.s2PromptTop h2{font-size:24px;margin:0}.s2 .copyControl{border:1px solid #b39159;border-radius:12px;padding:10px 15px;background:#f4dfb0;color:#082945;font:700 16px Inter,sans-serif;cursor:pointer;min-height:44px}.s2Prompt textarea{flex:1;min-height:0;resize:none;padding:18px;border:1px solid #7895a9;border-radius:14px;background:#041c31;color:#f7f4ed;font-size:19px;line-height:1.65}.s2Schema{display:grid;grid-template-columns:minmax(0,1.65fr) 1fr;gap:24px}.s2Table{width:100%;border-collapse:collapse;font-size:18px}.s2Table th{text-align:left;color:#9d7944;padding:12px 10px;border-bottom:2px solid #b39159;font-size:16px}.s2Table td{padding:15px 10px;border-bottom:1px solid #e1d6c5}.s2Table code{font:600 17px Inter,sans-serif;color:#123f68}.s2Table td:first-child{font-weight:700}.s2TableCaption{margin:0 0 16px;font-size:24px;font-weight:750}.s2Tag{display:inline-flex;align-items:center;gap:8px;padding:6px 11px;border-radius:8px;background:#e9ca8b24;border:1px solid #b3915966;color:inherit;font-size:15px;font-weight:650}.s2Sim{display:flex;flex-direction:column;gap:18px;height:100%}.s2Sim>.s2Panel{flex:1}.s2Devices{display:grid;grid-template-columns:1fr 1fr;gap:22px;flex:1}.s2Device{display:flex;flex-direction:column;gap:16px}.s2Device h2{margin:0}.s2Device .s2Status{margin-top:auto}.s2Device p{margin:0;font-size:22px}.s2FormGrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;height:100%}.s2Form{display:flex;flex-direction:column;gap:15px}.s2Form label,.s2Planner label{display:flex;flex-direction:column;gap:7px;font-size:18px;font-weight:650}.s2Form input,.s2Planner input[type=text]{width:100%;border:1px solid #b5c6d1;border-radius:12px;padding:12px 14px;background:#fff;color:#17324a;min-height:46px;font-size:20px}.s2Form h2{margin:0}.s2Form .s2Controls{margin-top:auto}.s2Stored{display:flex;flex-direction:column;gap:16px}.s2Stored h2{margin:0}.s2Stored .s2Table{background:#fbfaf7;color:#17324a;border-radius:12px;font-size:17px}.s2Stored .s2Table td{padding:12px}.s2Stored .s2Status{margin-top:auto}.s2Question{display:flex;flex-direction:column;gap:18px}.s2Question h2{margin:0;font-size:29px;min-height:70px;line-height:1.4}.s2Answer{display:block;width:100%;text-align:left;padding:18px 23px;border:1px solid #d5bd94;background:#fbfaf7;border-radius:17px;color:#17324a;font-size:23px!important;font-weight:600!important;cursor:pointer}.s2Answer[aria-pressed=true]{background:#082945;color:#f4dfb0;border-color:#b39159}.s2Question>.s2Controls{margin-top:auto}.s2Question .s2Status{min-height:88px}.s2QuestionPosition{font-size:16px;font-weight:700;color:#9d7944;letter-spacing:.08em}.s2Planner{display:grid;grid-template-columns:1fr 1.1fr;gap:24px;height:100%}.s2Planner .s2Panel{display:flex;flex-direction:column;gap:20px}.s2Planner h2,.s2Planner p{margin:0}.s2Planner label:has(input[type=checkbox]){flex-direction:row;align-items:center;gap:12px;font-size:20px}.s2Planner input[type=checkbox]{width:22px;height:22px;accent-color:#18547f}.s2PlannerResult{display:flex;flex-direction:column;gap:18px}.s2PlannerResult .s2Controls{margin-top:auto}.s2PlannerResult p{font-size:20px}.s2Cover{padding:54px;display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center;background:radial-gradient(ellipse at 82% 20%,#18547f,#082945 56%,#041c31);color:#fbfaf7}.s2Cover h1{font-size:53px;letter-spacing:-1.8px;line-height:1.15;margin:0 0 24px;font-weight:800}.s2Cover h1 em{font-style:normal;color:#e9ca8b}.s2Cover p{font-size:23px;color:#d4e4ef;margin:0 0 30px}.s2Cover .s2Stack{gap:20px}.s2CoverTool{display:flex;align-items:center;gap:22px;padding:27px;border:1px solid #b39159;border-radius:24px;background:#f7f4ed;color:#17324a}.s2CoverTool h2{margin:0 0 9px;font-size:28px}.s2CoverTool p{margin:0;font-size:20px;color:#526779}.s2CoverTool .s2Logo{width:76px;height:76px;flex-basis:76px;background:#fff}.s2Cover .s2Tag{font-size:18px;padding:10px 14px}.s2 .s2Enter{animation:s2Arrive .35s cubic-bezier(.22,1,.36,1) both}@keyframes s2Arrive{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.s2 *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+`;
+function s2Mark(name) { return h("span", { className: "s2Logo", "aria-hidden": "true" }, name && assets[name] ? h("img", { src: assets[name], alt: "" }) : h("svg", { viewBox: "0 0 40 40", fill: "none", stroke: "currentColor", "stroke-width": "2.2" },
+    h("rect", { x: "5", y: "7", width: "30", height: "25", rx: "6" }),
+    h("path", { d: "m13 20 5 5 10-11" }))); }
+function s2Button(label, action, primary = false) { return h("button", { type: "button", className: 's2Button' + (primary ? ' primary' : ''), onClick: action }, label); }
+function s2Status(text, kind = '') { return h("div", { className: "s2Status", role: "status", "aria-live": "polite", "data-kind": kind }, text); }
+function s2Tabs(s) {
+    const host = h('div', { className: 's2Split' }), nav = h('div', { className: 's2Tabs', role: 'group', 'aria-label': 'Nội dung chi tiết' }), detail = h('div', { className: 's2Panel s2Navy s2Detail', role: 'region', 'aria-label': 'Giải thích lựa chọn' });
+    const buttons = [];
+    function show(index) { const card = s.cards[index]; buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === index))); detail.replaceChildren(s2Mark(card.logo), h("h2", null, card.title), h("p", null, card.text), ...(card.detail ? [s2Status(card.detail)] : [])); }
+    s.cards.forEach((card, index) => { const button = h("button", { type: "button", className: "s2Tab", "aria-pressed": index === 0, onClick: () => show(index) },
+        h("span", { "aria-hidden": "true" }, String(index + 1).padStart(2, '0')),
+        h("strong", null, card.title)); buttons.push(button); nav.append(button); });
+    host.append(nav, detail);
+    show(0);
+    return host;
+}
+function s2Flow(s) { return h("div", { className: "s2FlowLayout" },
+    h("div", { className: "s2Flow", style: { gridTemplateColumns: 'repeat(' + s.cards.length + ',minmax(0,1fr))' } }, s.cards.map((c, i) => h("article", null,
+        c.logo ? s2Mark(c.logo) : h("span", { className: "s2Number", "aria-hidden": "true" }, String(i + 1).padStart(2, '0')),
+        h("h3", null, c.title),
+        h("p", null, c.text)))),
+    h("div", { className: "s2Band" }, s.verify || s.message)); }
+function s2Checklist(s) {
+    const host = h('div', { className: 's2CheckLayout' }), list = h('div', { className: 's2Checks' }), count = h("div", { className: "s2Count" },
+        "0 / ",
+        (s.checks || []).length), progress = h("progress", { className: "s2Progress", value: "0", max: (s.checks || []).length, "aria-label": "S\u1ED1 m\u1EE5c t\u1EF1 ki\u1EC3m tra" }), status = s2Status('Chỉ đánh dấu sau khi bạn đã quan sát kết quả.');
+    const copy = s.prompt ? localCopyButton(s.prompt) : null;
+    if (copy)
+        copy.textContent = 'Sao chép kế hoạch';
+    const chosen = new Set(), items = s.checks || [];
+    items.forEach((item, index) => list.append(h("label", { className: "s2Check" },
+        h("input", { type: "checkbox", onChange: e => { e.currentTarget.checked ? chosen.add(index) : chosen.delete(index); count.textContent = chosen.size + ' / ' + items.length; progress.value = chosen.size; status.textContent = chosen.size === items.length ? 'Bạn đã tự xác nhận đủ các mục. Giữ lại bằng chứng và phần chưa kiểm tra.' : 'Tiếp tục đối chiếu kết quả với checklist.'; } }),
+        h("span", null, item))));
+    host.append(list, h("aside", { className: "s2Panel s2Navy s2ChecklistSummary" },
+        h("h2", null, s.visual === 'launch-lab' ? 'Bàn giao sản phẩm' : 'Kết quả cần có'),
+        count,
+        progress,
+        h("p", null, s.verify),
+        copy || status));
+    return host;
+}
+function s2Prompt(s) {
+    const area = h("textarea", { spellcheck: false, "aria-label": "Prompt c\u00F3 th\u1EC3 ch\u1EC9nh s\u1EEDa", value: s.prompt || '' });
+    const copy = localCopyButton(() => area.value);
+    copy.textContent = s.promptTitle ? 'Sao chép' : 'Sao chép prompt';
+    const panel = h("div", { className: "s2Panel s2Navy s2Prompt", style: s.cards.length ? undefined : { height: '100%' } },
+        h("div", { className: "s2PromptTop" },
+            h("h2", null, s.promptTitle || "Giao vi\u1EC7c cho AI"),
+            copy),
+        area);
+    if (!s.cards.length)
+        return panel;
+    return h("div", { className: "s2Split" },
+        h("div", { className: "s2Stack" }, s.cards.map(c => h("article", { className: "s2Panel" },
+            h("h3", null, c.title),
+            h("p", null, c.text)))),
+        panel);
+}
+const courseFontCss = `@font-face{font-family:Inter;src:url('${assets['Course Inter']}') format('woff2');font-style:normal;font-weight:100 900;font-display:block}`;
+const aimCss = `
+.s2 h1,.s2 h2,.s2 h3,.s2Header p{text-wrap:balance}.s2 p,.s2 li,.s2 td{text-wrap:pretty}
+.aimTable{height:100%;display:flex;flex-direction:column;justify-content:center;gap:20px}.aimTable .s2Panel{padding:14px 26px}.aimTable .s2Table td{padding:12px 10px;font-size:19px}
+.aimTableSplit{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;height:100%}.aimSide .s2Panel{padding:14px 18px}.aimSide h3{margin:0 0 4px;font-size:19px}.aimSide p{font-size:16px;line-height:1.4}
+.aimDownload{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:22px}.aimDownload h2{margin:0;font-size:42px;line-height:1.2;text-wrap:balance}.aimSkillIcon{display:grid;place-items:center;width:132px;height:132px;border-radius:32px;background:#f4dfb0;color:#082945;box-shadow:0 12px 30px #041c3155}.aimSkillIcon svg{width:84px;height:84px}.aimPair{display:grid;grid-template-rows:auto minmax(0,1fr);gap:20px;height:100%}.aimPairCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.aimPairCards .s2Panel{padding:16px 20px;gap:6px}.aimPairCards h3{margin:0;font-size:21px}.aimPairCards p{font-size:17px;line-height:1.4;color:#526779}.aimPair .aimPairPanel{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:20px 28px;min-height:0}.aimPairSkill{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}.aimPairMini{border-left:1px solid #e9ca8b55}.aimPairSkill code{font:600 20px Inter,sans-serif;color:#f4dfb0}.aimPairSkill a{display:inline-flex;align-items:center;min-height:52px;padding:12px 28px;border:1px solid #b39159;border-radius:12px;background:#f4dfb0;color:#082945;font:700 20px Inter,sans-serif;text-decoration:none}.aimPairSkill a:focus-visible{outline:3px solid #e9ca8b;outline-offset:4px}.aimDownload code{font:600 26px Inter,sans-serif;color:#f4dfb0}
+.aimDownload a{align-self:center;display:inline-flex;align-items:center;min-height:64px;padding:16px 34px;border:1px solid #b39159;border-radius:12px;background:#f4dfb0;color:#082945;font:700 24px Inter,sans-serif;text-decoration:none}.aimDownloadNote{padding:14px 26px;border:1px dashed #e9ca8b;border-radius:12px;color:#f4dfb0!important;font-size:22px!important;font-weight:700}.aimDownload a:focus-visible{outline:3px solid #e9ca8b;outline-offset:4px}
+.aimHero{width:1280px;height:720px;position:relative;overflow:hidden;padding:84px 96px;display:flex;flex-direction:column;justify-content:center;gap:26px;background:radial-gradient(circle at 85% 20%,#18547f 0,transparent 45%),linear-gradient(130deg,#031a2c,#082945 60%,#18547f);color:#f7f4ed;font-family:Inter,'Segoe UI','Noto Sans',Arial,sans-serif;box-sizing:border-box}
+.aimHero *{box-sizing:border-box}.aimHero::before{content:'';position:absolute;inset:0;background:linear-gradient(#89c7f409 1px,transparent 1px),linear-gradient(90deg,#89c7f409 1px,transparent 1px);background-size:48px 48px;pointer-events:none}
+.aimEyebrow{position:relative;margin:0;color:#e9ca8b;font-size:18px;font-weight:700;letter-spacing:3px;text-transform:uppercase}
+.aimHero h1{position:relative;margin:0;max-width:1000px;font-size:56px;font-weight:800;line-height:1.15;letter-spacing:-1.4px;text-wrap:balance}
+.aimHero>p{position:relative;margin:0;max-width:940px;color:#d6e5ef;font-size:24px;line-height:1.5;text-wrap:pretty}
+.aimPills{position:relative;display:grid;gap:16px;margin-top:12px}
+.aimPills article{padding:18px 20px;border:1px solid #b3915966;border-top:3px solid #e9ca8b;border-radius:18px;background:#ffffff0d}
+.aimPills h3{margin:0 0 6px;color:#f4dfb0;font-size:20px;text-wrap:balance}.aimPills p{margin:0;color:#d6e5ef;font-size:16px;line-height:1.45;text-wrap:pretty}
+.aimMessy{position:relative;height:100%}.aimMessy article{position:absolute;padding:12px 15px 14px;border:1px solid #d5bd94;border-radius:16px;background:#fff;box-shadow:0 10px 22px #041c3118}
+.aimMessy article[data-pile]{box-shadow:6px 6px 0 -1px #fbfaf7,6px 6px 0 0 #d5bd94,12px 12px 0 -1px #fbfaf7,12px 12px 0 0 #d5bd94,0 14px 26px #041c3118}.aimMessy article[data-note]{background:#fff3b8;border-color:#e2c35c}
+.aimMsgTop{display:flex;align-items:center;gap:8px;margin-bottom:7px;font-size:14px;color:#526779;white-space:nowrap}.aimMsgTop b{padding:3px 8px;border-radius:6px;color:#fff;font-size:13px}.aimMsgTop span{overflow:hidden;text-overflow:ellipsis}.aimMsgTop time{margin-left:auto}
+.aimMsgTag{padding:2px 7px;border-radius:6px;background:#fde2dc;color:#a3271a;font-size:12px;font-weight:800;text-transform:uppercase}.aimMessy article p{font-size:18px;line-height:1.38;font-weight:600;color:#17324a}
+.aimMessy .s2Band{position:absolute;left:624px;top:352px;width:572px;height:152px;font-size:23px}
+.aimInbox{position:relative;height:100%;display:grid;grid-template-columns:200px minmax(0,1fr);grid-template-rows:46px minmax(0,1fr);border:1px solid #dadce0;border-radius:16px;background:#f6f8fc;overflow:hidden;font-family:Inter,Roboto,Arial,sans-serif;color:#202124}
+.aimInboxTop{grid-column:1/-1;display:flex;align-items:center;gap:18px;padding:0 16px}.aimInboxTop b{font-size:19px;color:#5f6368;font-weight:500;width:166px}.aimInboxTop span{flex:0 1 560px;padding:8px 16px;border-radius:22px;background:#e9eef6;color:#5f6368;font-size:14px}
+.aimInboxNav{padding:4px 10px 0 8px;font-size:14px}.aimInboxNav div{display:flex;justify-content:space-between;padding:6px 12px;border-radius:0 16px 16px 0;color:#444746}.aimInboxNav div[data-on]{background:#d3e3fd;color:#041e49;font-weight:700}.aimInboxNav em{font-style:normal;font-weight:700}.aimCompose{margin:0 0 10px;padding:13px 16px;border-radius:16px;background:#c2e7ff;font-weight:600;font-size:14px;color:#001d35}
+.aimInboxMain{background:#fff;border-radius:16px 0 0 0;overflow:hidden}.aimInboxTabs{display:flex;border-bottom:1px solid #eceff1;font-size:14px}.aimInboxTabs span{flex:0 0 200px;padding:10px 16px;color:#5f6368}.aimInboxTabs span:first-child{color:#0b57d0;font-weight:700;box-shadow:inset 0 -3px #0b57d0}.aimInboxTabs i{margin-left:8px;padding:1px 7px;border-radius:8px;background:#0b57d0;color:#fff;font-size:11px;font-style:normal}.aimInboxTabs small{margin-left:auto;padding:10px 16px;color:#5f6368;font-size:13px}
+.aimMail{display:grid;grid-template-columns:44px 170px minmax(0,1fr) auto 70px;align-items:center;gap:8px;height:36px;padding:0 14px 0 6px;border-bottom:1px solid #f1f3f4;font-size:14px;color:#5f6368;background:#f2f6fc}.aimMail[data-unread]{background:#fff;color:#202124}.aimMail[data-unread] .aimMailFrom,.aimMail[data-unread] .aimMailSubj b{font-weight:700}
+.aimMail>span:first-child{color:#c4c7c5;letter-spacing:4px;font-size:13px}.aimMailFrom,.aimMailSubj{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.aimMailSubj b{font-weight:500;color:#202124}.aimMailChip{padding:2px 8px;border-radius:6px;font-size:12px;font-weight:700;white-space:nowrap}.aimMail time{text-align:right;font-size:12px;font-weight:600}
+.aimToasts{position:absolute;right:16px;bottom:14px;display:flex;flex-direction:column;gap:8px;width:300px}.aimToasts article{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:11px 14px;border-radius:12px;background:#303134;color:#e8eaed;box-shadow:0 8px 22px #0006}.aimToasts b{grid-row:span 2;align-self:center;padding:4px 7px;border-radius:6px;color:#fff;font-size:11px}.aimToasts strong{font-size:14px}.aimToasts span{font-size:13px;color:#bdc1c6}
+.aimBoardFallback{height:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-content:center}.aimBoardFallback article{min-height:150px;border:2px dashed #d5bd94;border-radius:18px;background:#fff8d6aa}.aimBoardFallback .s2Band{grid-column:1/-1}
+.aimProduct{height:100%;display:flex;flex-direction:column;gap:14px}.aimProduct .s2Band{padding:14px 24px;font-size:21px}
+.aimWin{flex:1;min-height:0;display:flex;flex-direction:column;border:1px solid #b39159;border-radius:18px;background:#fff;box-shadow:0 14px 30px #041c3114;overflow:hidden}
+.aimWinBar{display:flex;align-items:center;gap:12px;height:42px;padding:0 18px;background:#082945;color:#d6e5ef;font-size:15px}.aimWinBar i{width:11px;height:11px;border-radius:50%;background:#e9ca8b66}.aimWinBar b{margin-left:8px;padding:3px 10px;border-radius:7px;background:#f4dfb0;color:#082945;font-size:13px;letter-spacing:.3px}.aimWinBar span{margin-left:auto;color:#9fb6c8}
+.aimWinBody{flex:1;min-height:0;padding:16px 20px}
+.aimGuide{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(4,1fr);gap:10px 16px;height:100%}.aimGuide article{display:grid;grid-template-columns:38px minmax(0,1fr);gap:2px 12px;align-content:center;padding:8px 14px;border:1px solid #e1d6c5;border-radius:12px;background:#fbfaf7}.aimGuide article>span{grid-row:span 2;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#082945;color:#f4dfb0;font-weight:800;font-size:17px}.aimGuide h3{margin:0;font-size:17px;line-height:1.3}.aimGuide p{margin:0;font-size:14.5px;line-height:1.4;color:#526779}
+.aimGuide .aimGuideMeta{display:flex;flex-wrap:wrap;align-content:center;gap:7px;background:#082945;border-color:#082945}.aimGuideMeta h3{width:100%;color:#f4dfb0;font-size:15px}.aimGuideMeta b{padding:4px 10px;border-radius:7px;background:#f4dfb0;color:#082945;font-size:13.5px}
+.aimCheckTable{width:100%;border-collapse:collapse;font-size:15px}.aimCheckTable th{text-align:left;padding:6px 10px;border-bottom:2px solid #b39159;color:#9d7944;font-size:13px;text-transform:uppercase;letter-spacing:.5px}.aimCheckTable td{padding:6px 10px;border-bottom:1px solid #eee5d6;line-height:1.3}.aimCheckTable td:first-child{width:34px;font-size:19px;color:#18547f}.aimCheckTable tr[data-done] td:nth-child(3){color:#8a99a6;text-decoration:line-through}.aimCheckTable em{font-style:normal;padding:2px 8px;border-radius:6px;background:#fde2dc;color:#a3271a;font-size:12px;font-weight:800}
+.aimFlow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:auto auto;gap:0 22px;align-content:center;height:100%}.aimFlowNode{position:relative;display:grid;place-items:center;height:118px;padding:10px;text-align:center;font-size:15.5px;font-weight:700;line-height:1.3;color:#17324a}.aimFlowNode[data-kind=step]{border:2px solid #082945;border-radius:14px;background:#edf3f6}.aimFlowNode[data-kind=end]{border-radius:59px;background:#082945;color:#f4dfb0}.aimFlowNode[data-kind=ask]{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:#e9ca8b;padding:10px 22px;font-size:14.5px}
+.aimFlowNode+.aimFlowNode::after{content:'→';position:absolute;left:-20px;top:44px;color:#9d7944;font-size:20px;font-weight:800}.aimFlowNode[data-yes]::before{content:'Có';position:absolute;left:-21px;top:24px;color:#22513b;font-size:12px;font-weight:800}
+.aimFlowNo{margin-top:14px;padding:10px;border:1.5px dashed #c8957d;border-radius:12px;background:#fff0e7;color:#783d27;font-size:13.5px;line-height:1.35;text-align:center}.aimFlowNo b{display:block;font-size:12px;color:#a3271a}
+.aimQuiz{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;height:100%}.aimQuizQ{display:flex;flex-direction:column;gap:9px}.aimQuizQ small{color:#9d7944;font-weight:800;letter-spacing:.6px}.aimQuizQ h3{margin:0 0 2px;font-size:19px;line-height:1.35}.aimQuizQ div{padding:8px 14px;border:1px solid #e1d6c5;border-radius:10px;font-size:15.5px}.aimQuizQ div[data-ok]{background:#e8f3ed;border-color:#8db9a2;color:#22513b;font-weight:700}.aimQuizQ p{margin:2px 0 0;padding:9px 13px;border-radius:10px;background:#edf3f6;font-size:14.5px;line-height:1.4;color:#17324a}
+.aimQuizScore{display:flex;flex-direction:column;gap:10px;justify-content:center;padding:18px 20px;border-radius:14px;background:#082945;color:#d6e5ef;font-size:15px}.aimQuizScore b{color:#f4dfb0;font-size:46px;line-height:1}.aimQuizScore progress{width:100%;height:9px;accent-color:#e9ca8b}.aimQuizScore span{padding:7px 10px;border-radius:8px;background:#ffffff14;font-size:14px}
+.aimTable .s2Panel{position:relative}.s2 .aimCopy{position:absolute;top:12px;right:14px;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;font-size:15px}.aimCopy svg{width:20px;height:20px}
+.aimLive{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;height:100%}.aimLive .s2Question{gap:12px;justify-content:center}.aimLive .s2Question h2{min-height:0;font-size:25px;line-height:1.35;margin-bottom:6px}.aimLiveOptions{display:flex;flex-direction:column;gap:10px}.aimLive .s2Answer{padding:12px 20px;font-size:20px!important}.aimLive .s2Answer:disabled{cursor:default}.aimLive .s2Answer[data-result=ok]{background:#e8f3ed;border-color:#8db9a2;color:#22513b}.aimLive .s2Answer[data-result=bad]{background:#fff0e7;border-color:#d3a58c;color:#783d27}.aimLiveSide{display:flex;flex-direction:column;justify-content:center;gap:16px}.aimLiveSide h3{margin:0}.aimLiveScore{color:#f4dfb0;font-size:56px;line-height:1;font-variant-numeric:tabular-nums}.aimLiveSide .s2Status{font-size:17px;padding:12px 15px;min-height:96px}.aimLiveSide .s2Button[hidden]{display:none}
+.s2 .s2Button.primary:hover:not(:disabled){color:#082945}
+.aimSetup{display:grid;grid-template-columns:minmax(0,1fr) auto;}.aimSetup:has(.aimDownload){grid-template-columns:minmax(0,1fr) 400px}.aimSetup{gap:26px;height:100%}.aimSetupSteps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;justify-content:center;gap:12px}.aimSetupSteps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:center;padding:14px 20px;border:1px solid #d5bd94;border-left:4px solid #b39159;border-radius:16px;background:#fbfaf7}.aimSetupSteps li>span{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#082945;color:#f4dfb0;font-weight:800;font-size:20px}.aimSetupSteps h3{margin:0 0 4px;font-size:21px}.aimSetupSteps p{margin:0;font-size:17.5px;line-height:1.4;color:#526779}.aimSetupSteps b{color:#17324a}
+.aimShots{display:flex;gap:16px;height:100%}.aimShots figure{margin:0;display:flex;flex-direction:column;gap:8px;height:100%}.aimShots img{height:450px;width:auto;border:1px solid #d5bd94;border-radius:14px;box-shadow:0 10px 24px #041c3114;background:#fff}.aimShots figure:only-child img{height:auto;width:600px}.aimShots figcaption{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600;color:#526779}.aimShots figcaption b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#082945;color:#f4dfb0;font-size:13px}
+.aimTable .s2Panel:has(.aimFileLink){padding-top:62px}.s2 .aimFileLink{border:1px solid #b39159;border-radius:12px;background:#082945;color:#f4dfb0;font-weight:700;text-decoration:none}
+@media(prefers-reduced-motion:reduce){.s2 *,.aimHero *{animation:none!important;transition:none!important}}
+.s2[data-visual=extras] .s2Header h1{font-size:33px;margin:0}
+.aimExtras{display:grid;grid-template-columns:420px minmax(0,1fr);gap:22px;height:100%}
+.aimXTabs{display:flex;flex-direction:column;gap:12px}
+.aimXTab{flex:1;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:3px;padding:12px 18px;border-radius:18px;border:1px solid #d5bd94;border-left:4px solid #b39159;background:#f7f4ed;color:#17324a;cursor:pointer;position:relative}
+.aimXTab:hover{border-color:#9d7944}
+.aimXTab small{font-size:12px;font-weight:750;letter-spacing:.4px;color:#9d7944;text-transform:uppercase}
+.aimXTab strong{font-size:20px;line-height:1.25}
+.aimXTab ul{margin:2px 0 0;padding-left:18px;font-size:14.5px;line-height:1.4}
+.aimXTab em{position:absolute;right:16px;top:12px;font-style:normal;font-size:12px;font-weight:700;color:#9d7944}
+.aimXTab[aria-pressed=true]{background:#082945;color:#f7f4ed;box-shadow:0 8px 20px #08294514}
+.aimXTab[aria-pressed=true] small,.aimXTab[aria-pressed=true] em{color:#f4dfb0}
+.aimExtras .aimWinBar b{margin-left:8px}
+.aimExtras .aimWinBody{padding:14px 16px;background:#f7f4ed}
+.aimXGame{display:grid;grid-template-columns:204px minmax(0,1fr) 170px;gap:14px;height:100%;align-items:stretch}
+.aimXWell{position:relative;display:grid;grid-template-columns:repeat(10,20px);grid-auto-rows:20px;align-content:end;padding:2px;border-radius:10px;background:#082945;overflow:hidden}
+.aimXWell i{border:1px solid #ffffff0d}
+.aimXWell i[data-c]{border:1px solid #0003;border-radius:3px}
+.aimXWell i[data-c=a]{background:#b39159}.aimXWell i[data-c=b]{background:#1a73e8}.aimXWell i[data-c=c]{background:#188038}.aimXWell i[data-c=d]{background:#e37400}
+.aimXPiece{position:absolute;left:62px;top:40px;width:60px;height:40px;animation:aimXDrop 3.2s ease-in infinite}
+.aimXPiece i{position:absolute;width:20px;height:20px;background:#c5221f;border:1px solid #0003;border-radius:3px}
+.aimXPiece i:nth-child(1){left:0;top:0}.aimXPiece i:nth-child(2){left:20px;top:0}.aimXPiece i:nth-child(3){left:40px;top:0}.aimXPiece i:nth-child(4){left:20px;top:20px}
+.aimXPiece b{position:absolute;left:-26px;top:-26px;white-space:nowrap;padding:2px 8px;border-radius:6px;background:#f4dfb0;color:#082945;font-size:12px}
+@keyframes aimXDrop{0%{transform:translateY(0)}80%,100%{transform:translateY(160px)}}
+.aimXQuiz{display:flex;flex-direction:column;gap:7px;min-width:0}
+.aimXQuiz small{font-size:12px;font-weight:750;color:#9d7944;letter-spacing:.4px}
+.aimXQuiz h3{margin:0 0 4px;font-size:18px;line-height:1.3}
+.aimXQuiz>div:not(.aimXBadges){padding:8px 12px;border:1px solid #d5bd94;border-radius:10px;background:#fff;font-size:15px;font-weight:600}
+.aimXQuiz>div[data-ok]{background:#e6f4ea;border-color:#188038;color:#137333}
+.aimXQuiz p{margin:2px 0;font-size:13.5px;color:#526779}
+.aimXBadges{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.aimXBadges span{padding:4px 9px;border-radius:99px;background:#082945;color:#f4dfb0;font-size:12px;font-weight:700;white-space:nowrap}
+.aimXBadges span[data-off]{background:#e1d6c5;color:#526779}
+.aimXBoard{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:12px;background:#082945;color:#f7f4ed}
+.aimXBoard h4{margin:0;font-size:14px;color:#f4dfb0;text-transform:uppercase;letter-spacing:.5px}
+.aimXScore{font-size:28px;font-weight:800;line-height:1.1;margin-bottom:4px}.aimXScore small{display:block;font-size:12px;font-weight:500;color:#9fb6c8}
+.aimXBoard>div:not(.aimXScore){display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;background:#ffffff12;font-size:13.5px}
+.aimXBoard>div[data-me]{background:#f4dfb0;color:#082945}
+.aimXBoard>div b{width:18px}.aimXBoard>div em{margin-left:auto;font-style:normal;font-weight:700}
+.aimXDash{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto 1fr;gap:12px;height:100%}
+.aimXDash article{padding:12px 14px;border:1px solid #e1d6c5;border-radius:12px;background:#fff;min-width:0}
+.aimXDash h4{margin:0 0 10px;font-size:14px;color:#17324a}
+.aimXKpis{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.aimXKpis small{display:block;font-size:12px;color:#526779;font-weight:600}.aimXKpis b{font-size:23px;color:#082945}
+.aimXBar{display:grid;grid-template-columns:1fr;gap:3px;margin-bottom:10px;font-size:12.5px}
+.aimXBar span{font-weight:600}.aimXBar>div{height:10px;border-radius:99px;background:#f0e9dd;overflow:hidden}.aimXBar i{display:block;height:100%;border-radius:99px}
+.aimXBar b{font-size:12px;color:#526779}
+.aimXCompare>div{display:flex;justify-content:center;gap:22px;height:190px;align-items:flex-end}
+.aimXCompare>div>div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;width:46px;gap:3px}
+.aimXCompare i{width:100%;border-radius:8px 8px 0 0;background:#c7d3de}.aimXCompare i[data-after]{background:#188038}
+.aimXCompare b{order:-1;font-size:15px}.aimXCompare span{font-size:12px;color:#526779}
+.aimXCompare p{margin:10px 0 0;font-size:13px;font-weight:700;color:#137333;text-align:center}
+.aimXCert{display:grid;grid-template-columns:250px minmax(0,1fr);gap:14px;height:100%}
+.aimXDiploma{position:relative;display:flex;flex-direction:column;gap:4px;padding:18px;border:3px double #b39159;border-radius:12px;background:#fffdf7;text-align:center}
+.aimXDiploma small{font-size:11px;font-weight:800;letter-spacing:1px;color:#9d7944}
+.aimXDiploma h3{margin:6px 0 0;font-size:21px;color:#082945}.aimXDiploma em{font-style:normal;font-size:13px;color:#526779}
+.aimXDiploma p{margin:14px 0 0;font-size:20px;font-weight:800;font-family:Georgia,serif;color:#123f68}
+.aimXDiploma>span{font-size:12.5px;color:#526779}
+.aimXDiploma dl{display:grid;grid-template-columns:auto auto;gap:4px 10px;margin:auto 0 0;font-size:13px;text-align:left;justify-content:center}
+.aimXDiploma dt{color:#526779}.aimXDiploma dd{margin:0;font-weight:700}
+.aimXSeal{position:absolute;right:14px;top:120px;width:54px;height:54px;display:grid;place-items:center;border-radius:50%;background:#b39159;color:#fff;font-size:13px;transform:rotate(-12deg);box-shadow:0 0 0 4px #e9ca8b88}
+.aimXCertSide{display:flex;flex-direction:column;gap:12px;min-width:0}
+.aimXAlert{padding:10px 14px;border-radius:12px;border-left:4px solid #e37400;background:#fef7e0;font-size:13.5px;line-height:1.4}
+.aimXAlert b{display:block;color:#b06000}
+.aimXCertSide table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;font-size:13.5px}
+.aimXCertSide th{text-align:left;padding:9px 10px;color:#9d7944;font-size:12px;border-bottom:2px solid #b39159}
+.aimXCertSide td{padding:9px 10px;border-bottom:1px solid #e1d6c5;white-space:nowrap}
+.aimXCertSide em{font-style:normal;padding:3px 8px;border-radius:99px;font-size:12px;font-weight:700}
+.aimXCertSide em[data-k=ok]{background:#e6f4ea;color:#137333}.aimXCertSide em[data-k=warn]{background:#fef7e0;color:#b06000}.aimXCertSide em[data-k=bad]{background:#fce8e6;color:#c5221f}
+`;
+// Mock output window of the Smart SOP skill: s.product = { kind, file, ... }.
+function aimProduct(s) { const p = s.product; let body;
+    if (p.kind === 'guide') body = h("div", { className: "aimGuide" }, p.steps.map((st, i) => h("article", null, h("span", null, i + 1), h("h3", null, st[0]), h("p", null, st[1]))),
+        h("article", { className: "aimGuideMeta" }, h("h3", null, "Mỗi bước đều có"), p.meta.map(m => h("b", null, m))));
+    else if (p.kind === 'checklist') body = h("table", { className: "aimCheckTable" }, h("thead", null, h("tr", null, h("th", null, ""), p.head.map(c => h("th", null, c)))),
+        h("tbody", null, p.rows.map(r => h("tr", r[4] ? { "data-done": "" } : null, h("td", null, r[4] ? '☑' : '☐'), h("td", null, r[0]), h("td", null, r[1]), h("td", null, r[2]), h("td", null, r[3] ? h("em", null, "Bắt buộc") : '')))));
+    else if (p.kind === 'flow') body = h("div", { className: "aimFlow" }, p.nodes.map((n, i) => h("div", { className: "aimFlowNode", "data-kind": n[0], ...(i > 0 && p.nodes[i - 1][0] === 'ask' ? { "data-yes": "" } : {}) }, n[1])),
+        p.nodes.map(n => n[2] ? h("div", { className: "aimFlowNo" }, h("b", null, "Không ↓"), n[2]) : h("div", null)));
+    else body = h("div", { className: "aimQuiz" }, h("div", { className: "aimQuizQ" }, h("small", null, p.position), h("h3", null, p.question),
+        p.options.map((o, i) => h("div", i === p.answer ? { "data-ok": "" } : null, o + (i === p.answer ? '  ✓' : ''))), h("p", null, p.explain)),
+        h("aside", { className: "aimQuizScore" }, h("div", null, p.learner), h("b", null, p.score), h("progress", { value: p.correct, max: p.total }), p.stats.map(x => h("span", null, x))));
+    return h("div", { className: "aimProduct" }, h("div", { className: "aimWin" }, h("div", { className: "aimWinBar" }, h("i", null), h("i", null), h("i", null), h("b", null, "Smart SOP"), p.file, h("span", null, "Minh họa sản phẩm do skill tạo")), h("div", { className: "aimWinBody" }, body)),
+        s.verify ? h("div", { className: "s2Band" }, s.verify) : null); }
+// Setup guide: numbered steps (s.cards) beside screenshots (s.shots = [{ img, step, caption }]).
+function aimSetup(s) { return h("div", { className: "aimSetup" },
+    h("ol", { className: "aimSetupSteps" }, s.cards.map((c, i) => h("li", null, h("span", null, i + 1), h("div", null, h("h3", null, c.title), h("p", null, c.text))))),
+    s.link ? h("div", { className: "s2Panel s2Navy aimDownload" },
+        h("span", { className: "aimSkillIcon", "aria-hidden": "true" }, h("svg", { viewBox: "0 0 48 48", fill: "none", stroke: "currentColor", "stroke-width": "2.6", "stroke-linecap": "round", "stroke-linejoin": "round" },
+            h("path", { d: "M20 28l8-8" }), h("path", { d: "M22 14l4-4a8 8 0 0 1 12 12l-4 4" }), h("path", { d: "M26 34l-4 4a8 8 0 0 1-12-12l4-4" }))),
+        h("h2", null, s.link.label), h("p", null, h("code", null, s.link.url.replace(/^https?:\/\//, '').replace(/\/$/, ''))), s.verify ? h("p", null, s.verify) : null,
+        h("a", { href: s.link.url, target: "_blank", rel: "noopener noreferrer" }, "Mở hướng dẫn ↗")) :
+    h("div", { className: "aimShots" }, s.shots.map(shot => h("figure", null, h("img", { src: assets['img:' + shot.img], alt: shot.caption }), h("figcaption", null, h("b", null, shot.step), shot.caption))))); }
+// Live 3-question quiz: s.quiz = [{ q, options, answer, explain }]. Pick an answer, get feedback, move on, see the score.
+function aimQuizLive(s) { const qs = s.quiz; let i = 0, score = 0, picked = -1;
+    const pos = h("small", { className: "s2QuestionPosition" }), title = h("h2", null), list = h("div", { className: "aimLiveOptions", role: "group", "aria-label": "Các lựa chọn" });
+    const tally = h("b", { className: "aimLiveScore" }), status = s2Status('Chọn một đáp án.'), next = s2Button('Câu tiếp theo →', () => { i++; render(); }, true), again = s2Button('Làm lại', () => { i = 0; score = 0; render(); });
+    function render() { picked = -1; tally.textContent = score + ' / ' + qs.length;
+        if (i >= qs.length) { pos.textContent = 'HOÀN THÀNH'; title.textContent = 'Bạn trả lời đúng ' + score + ' / ' + qs.length + ' câu.'; list.replaceChildren(); status.dataset.kind = score === qs.length ? 'good' : ''; status.textContent = score === qs.length ? 'Xuất sắc: bạn đã nắm vững SOP mua sắm.' : 'Xem lại SOP mẫu ở slide trước rồi làm lại.'; next.hidden = true; return; }
+        const q = qs[i]; pos.textContent = 'CÂU ' + (i + 1) + ' / ' + qs.length; title.textContent = q.q; status.dataset.kind = ''; status.textContent = 'Chọn một đáp án.'; next.hidden = true;
+        list.replaceChildren(...q.options.map((o, k) => h("button", { type: "button", className: "s2Answer", onClick: e => { if (picked >= 0) return; picked = k; const ok = k === q.answer; if (ok) score++; tally.textContent = score + ' / ' + qs.length;
+            [...list.children].forEach((b, j) => { b.disabled = true; if (j === q.answer) b.dataset.result = 'ok'; else if (j === k) b.dataset.result = 'bad'; });
+            status.dataset.kind = ok ? 'good' : 'bad'; status.textContent = (ok ? 'Chính xác. ' : 'Chưa đúng. ') + q.explain; next.hidden = false; next.textContent = i === qs.length - 1 ? 'Xem kết quả →' : 'Câu tiếp theo →'; } }, o))); }
+    render();
+    return h("div", { className: "aimLive" }, h("div", { className: "s2Panel s2Question" }, pos, title, list),
+        h("aside", { className: "s2Panel s2Navy aimLiveSide" }, h("h3", null, "Điểm của bạn"), tally, status, h("div", { className: "s2Controls" }, next, again))); }
+// table.copy adds a copy-icon button that copies the whole table as plain text (e.g. the sample SOP).
+function aimCopyIcon(text) { const b = localCopyButton(text); b.classList.add('aimCopy'); b.setAttribute('aria-label', 'Sao chép toàn bộ nội dung');
+    b.replaceChildren(h("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "2", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" }, h("rect", { x: "9", y: "9", width: "12", height: "12", rx: "2" }), h("path", { d: "M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" })), "Sao chép"); return b; }
+function aimTable(s) { const t = s.table || { head: [], rows: [] }; const table = h("div", { className: "aimTable" },
+    h("div", { className: "s2Panel" }, t.copy ? aimCopyIcon(s.title + '\n' + t.rows.map(r => r[0] + '. ' + r.slice(1).join(' | ')).join('\n')) : null, t.download ? h("a", { className: "aimCopy aimFileLink", href: assets['file:' + t.download], download: t.download }, "Tải file Excel ↓") : null, h("table", { className: "s2Table" },
+        h("thead", null, h("tr", null, t.head.map(c => h("th", null, c)))),
+        h("tbody", null, t.rows.map(r => h("tr", null, r.map(c => h("td", null, c))))))),
+    s.verify ? h("div", { className: "s2Band" }, s.verify) : null);
+    // Optional cards sit beside the table so tall tables keep their height.
+    return s.cards?.length ? h("div", { className: "aimTableSplit" }, table, h("div", { className: "s2Stack aimSide" }, s.cards.map(c => h("article", { className: "s2Panel" }, h("h3", null, c.title), c.text ? h("p", null, c.text) : null)))) : table; }
+// Download slide pairing a demo skill (left) with the full skill (right), same-size icons, under the cards.
+function aimSkillGlyph() { return h("svg", { viewBox: "0 0 48 48", fill: "none", stroke: "currentColor", "stroke-width": "2.4", "stroke-linecap": "round", "stroke-linejoin": "round" },
+    h("path", { d: "M12 4h17l9 9v31H12z" }), h("path", { d: "M29 4v9h9" }),
+    h("path", { d: "M17 34h16" }), h("path", { d: "M19 34a6 6 0 0 1 12 0" }), h("path", { d: "M25 22v3M17.5 26.5l2 2M32.5 26.5l-2 2" })); }
+function aimPairSkill(d, mini) { return h("div", { className: mini ? "aimPairSkill aimPairMini" : "aimPairSkill" },
+    h("span", { className: "aimSkillIcon", "aria-hidden": "true" }, aimSkillGlyph()),
+    h("code", null, d.skill + '.skill'),
+    h("a", { href: assets['skill:' + d.skill], download: d.skill + '.skill' }, d.label + " ↓")); }
+function aimDownloadPair(s) { const d = s.download; return h("div", { className: "aimPair" },
+    h("div", { className: "aimPairCards" }, s.cards.map(c => h("article", { className: "s2Panel" }, h("h3", null, c.title), h("p", null, c.text)))),
+    h("div", { className: "s2Panel s2Navy aimPairPanel" }, aimPairSkill(d.demo, false), aimPairSkill(d, true))); }
+function aimDownload(s) { const d = s.download; if (d.demo) return aimDownloadPair(s); return h("div", { className: "s2Split" },
+    h("div", { className: "s2Stack" }, s.cards.map(c => h("article", { className: "s2Panel" }, h("h3", null, c.title), h("p", null, c.text)))),
+    h("div", { className: "s2Panel s2Navy aimDownload" },
+        // Skill-file icon: a page with a rising sun.
+        h("span", { className: "aimSkillIcon", "aria-hidden": "true" }, h("svg", { viewBox: "0 0 48 48", fill: "none", stroke: "currentColor", "stroke-width": "2.4", "stroke-linecap": "round", "stroke-linejoin": "round" },
+            h("path", { d: "M12 4h17l9 9v31H12z" }), h("path", { d: "M29 4v9h9" }),
+            h("path", { d: "M17 34h16" }), h("path", { d: "M19 34a6 6 0 0 1 12 0" }), h("path", { d: "M25 22v3M17.5 26.5l2 2M32.5 26.5l-2 2" }))),
+        h("h2", null, d.label),
+        h("p", null, h("code", { style: d.skill.length > 18 ? { fontSize: '21px' } : null }, d.skill + '.skill')),
+        s.verify ? h("p", null, s.verify) : null,
+        assets['skill:' + d.skill] ? h("a", { href: assets['skill:' + d.skill], download: d.skill + '.skill' }, "Tải file skill ↓") : h("p", { className: "aimDownloadNote" }, "Nhận file skill từ giảng viên"))); }
+function aimHero(s) { return h("svg", { width: "100%", height: "100%", viewBox: "0 0 1280 720", xmlns: "http://www.w3.org/2000/svg", "data-preserve-original": "true" },
+    h("foreignObject", { width: "1280", height: "720" },
+        h("div", { className: "aimHero", "data-visual": s.visual, spellcheck: false, xmlns: 'http://www.w3.org/1999/xhtml' },
+            h("style", null, courseFontCss + aimCss),
+            h("p", { className: "aimEyebrow" }, "EIU · " + course.title),
+            h("h1", null, s.title),
+            h("p", null, s.message),
+            s.cards?.length ? h("div", { className: "aimPills", style: { gridTemplateColumns: 'repeat(' + Math.min(s.cards.length, 5) + ',minmax(0,1fr))' } }, s.cards.map(c => h("article", null, h("h3", null, c.title), c.text ? h("p", null, c.text) : null))) : null))); }
+// Messy-morning collage: each item is pinned by pos [x, y, width, rotateDeg] inside the 1196x512 body.
+const aimAppColors = { Gmail: '#c5221f', Calendar: '#1a73e8', Excel: '#1d6f42', Zalo: '#0068ff', 'Chat nhóm': '#6b4fbb', 'Ghi chú': '#9d7944' };
+function aimMessy(s) { return h("div", { className: "aimMessy" },
+    s.items.map(m => h("article", { "data-pile": m.pile ? '' : null, "data-note": m.note ? '' : null, style: { left: m.pos[0] + 'px', top: m.pos[1] + 'px', width: m.pos[2] + 'px', transform: 'rotate(' + m.pos[3] + 'deg)' } },
+        h("div", { className: "aimMsgTop" }, h("b", { style: { background: aimAppColors[m.app] || '#526779' } }, m.app), h("span", null, m.from), m.tag ? h("em", { className: "aimMsgTag" }, m.tag) : null, m.time ? h("time", null, m.time) : null),
+        h("p", null, m.text))),
+    h("div", { className: "s2Band" }, s.verify)); }
+const aimChipColors = { Khẩn: ['#fce8e6', '#c5221f'], 'Lịch họp': ['#e8f0fe', '#1a73e8'], 'Việc cần làm': ['#e6f4ea', '#137333'] };
+function aimChip(label) { const [bg, fg] = aimChipColors[label] || ['#fef7e0', '#b06000']; return h("span", { className: "aimMailChip", style: { background: bg, color: fg } }, label); }
+// Gmail-style inbox mock in HTML: rows are [from, subject, snippet, chip, time, unread].
+function aimInbox(s) { return h("div", { className: "aimInbox" },
+    h("div", { className: "aimInboxTop" }, h("b", null, "Gmail"), h("span", null, "Tìm kiếm trong thư")),
+    h("nav", { className: "aimInboxNav" }, h("div", { className: "aimCompose" }, "✎  Soạn thư"),
+        [['Hộp thư đến', '100', true], ['Có gắn dấu sao', '14'], ['Đã tạm ẩn', '6'], ['Quan trọng', '23'], ['Đã gửi', ''], ['Thư nháp', '3'], ['Khẩn', '9'], ['Dự án X', '31'], ['Khách hàng', '17']].map(([label, count, on]) => h("div", { "data-on": on ? '' : null }, label, h("em", null, count)))),
+    h("div", { className: "aimInboxMain" },
+        h("div", { className: "aimInboxTabs" }, h("span", null, "Chính", h("i", null, "76 mới")), h("span", null, "Quảng cáo", h("i", { style: { background: '#188038' } }, "12 mới")), h("span", null, "Cập nhật", h("i", { style: { background: '#e37400' } }, "12 mới")), h("small", null, "1–50 trong số 100")),
+        s.emails.map(([from, subject, snippet, chip, time, unread]) => h("div", { className: "aimMail", "data-unread": unread ? '' : null },
+            h("span", { "aria-hidden": "true" }, "☐☆"), h("span", { className: "aimMailFrom" }, from),
+            h("span", { className: "aimMailSubj" }, h("b", null, subject), " – " + snippet), chip ? aimChip(chip) : h("span", null), h("time", null, time)))),
+    h("div", { className: "aimToasts" }, s.toasts.map(n => h("article", null, h("b", { style: { background: aimAppColors[n.app] || '#c5221f' } }, n.app), h("strong", null, n.title), h("span", null, n.text))))); }
+// Static stand-in; the app swaps this page for the live AnswerBoardSlide (manifest nativeSlides 'answers').
+function aimBoardFallback(s) { return h("div", { className: "aimBoardFallback" }, h("article", null), h("article", null), h("article", null), h("div", { className: "s2Band" }, "Mở slide này trên thiết bị của bạn để gửi câu trả lời lên bảng chung.")); }
+// Extra SOP products: tabs on the left (s.cards with en/title/bullets/demo) open a mock app on the right.
+const aimXBar = { game: ['SOP Tetris', 'App học SOP dạng tetris'], dashboard: ['Training Dashboard', 'Dashboard đào tạo'], cert: ['SOP Certify', 'Quản lý chứng chỉ'] };
+function aimXGame() {
+    // 10x16 well: '.' empty, letters are stacked blocks; the falling piece is drawn separately.
+    const rows = ['..........', '..........', '..........', '..........', '..........', '..........', '..........', '..........', '..........', '..........', 'a.........', 'aa......c.', 'bbb.ddcccc', 'bbbaddd.cc', 'cbaaaddbbb', 'ccdddd.bbb'];
+    return h("div", { className: "aimXGame" },
+        h("div", { className: "aimXWell" }, rows.flatMap(r => [...r].map(c => h("i", { "data-c": c === '.' ? null : c }))),
+            h("div", { className: "aimXPiece" }, h("i", null), h("i", null), h("i", null), h("i", null), h("b", null, "Bước 4: Báo giá"))),
+        h("div", { className: "aimXQuiz" }, h("small", null, "QUIZ BATTLE · CẤP 3 / 5"), h("h3", null, "Đơn mua 25 triệu cần tối thiểu mấy báo giá?"),
+            h("div", null, "1 báo giá"), h("div", { "data-ok": "" }, "3 báo giá  ✓ +100"), h("div", null, "Không cần"),
+            h("p", null, "Trả lời đúng để thả khối vào đúng chỗ."),
+            h("div", { className: "aimXBadges" }, h("span", null, "★ Người mới"), h("span", null, "★ Báo giá chuẩn"), h("span", { "data-off": "" }, "☆ Bậc thầy SOP"))),
+        h("aside", { className: "aimXBoard" }, h("h4", null, "Leaderboard"), h("div", { className: "aimXScore" }, "1.240", h("small", null, "điểm của bạn")),
+            [['Hành chính', '2.180'], ['Kế toán', '1.960'], ['Bạn', '1.240'], ['Marketing', '1.105'], ['Kinh doanh', '890']].map(([n, p], i) => h("div", n === 'Bạn' ? { "data-me": "" } : null, h("b", null, i + 1), h("span", null, n), h("em", null, p))))); }
+function aimXBars(items, unit) { return items.map(([n, v, c]) => h("div", { className: "aimXBar" }, h("span", null, n), h("div", null, h("i", { style: { width: v + '%', background: c || '#123f68' } })), h("b", null, v + unit))); }
+function aimXDashboard() { return h("div", { className: "aimXDash" },
+    h("div", { className: "aimXKpis" }, [['Tỷ lệ hoàn thành', '86%'], ['Điểm trung bình', '8,2 / 10'], ['Đã học', '124 / 144'], ['Lỗi nhiều nhất', 'Bước 4']].map(([l, v]) => h("article", null, h("small", null, l), h("b", null, v)))),
+    h("article", null, h("h4", null, "Hoàn thành theo phòng"), aimXBars([['Hành chính', 95], ['Kế toán', 90], ['Marketing', 78], ['Kinh doanh', 64, '#b06000']], '%')),
+    h("article", null, h("h4", null, "Nội dung SOP chưa hiểu"), aimXBars([['B4 Báo giá', 42, '#c5221f'], ['B3 Hạn mức', 31, '#e37400'], ['B7 Thanh toán', 18, '#b39159']], '% sai')),
+    h("article", { className: "aimXCompare" }, h("h4", null, "Trước và sau đào tạo"),
+        h("div", null, h("div", null, h("i", { style: { height: '54%' } }), h("b", null, "5,4"), h("span", null, "Trước")), h("div", null, h("i", { "data-after": "", style: { height: '82%' } }), h("b", null, "8,2"), h("span", null, "Sau"))),
+        h("p", null, "Sai sót hồ sơ: 23% → 7%"))); }
+function aimXCert() { return h("div", { className: "aimXCert" },
+    h("article", { className: "aimXDiploma" }, h("small", null, "CHỨNG NHẬN HOÀN THÀNH"), h("h3", null, "SOP Mua sắm nội bộ"), h("em", null, "Phiên bản 2.1"), h("p", null, "Trần Minh Anh"), h("span", null, "Đạt 9 / 10 · Quiz tình huống"),
+        h("dl", null, h("dt", null, "Cấp ngày"), h("dd", null, "05/12/2026"), h("dt", null, "Hết hạn"), h("dd", null, "05/12/2027")), h("b", { className: "aimXSeal", "aria-hidden": "true" }, "ĐẠT")),
+    h("div", { className: "aimXCertSide" },
+        h("div", { className: "aimXAlert" }, h("b", null, "SOP v2.1 cập nhật bước 4"), " Ngưỡng 3 báo giá đổi từ 20 xuống 15 triệu. Hệ thống đã tự nhắc 12 nhân viên học lại."),
+        h("table", null, h("thead", null, h("tr", null, h("th", null, "Nhân viên"), h("th", null, "Đã học"), h("th", null, "Hết hạn"), h("th", null, "Trạng thái"))),
+            h("tbody", null, [['Trần Minh Anh', 'v2.1', '12/2027', 'Còn hạn', 'ok'], ['Lê Hoàng Nam', 'v2.0', '03/2027', 'Cần học lại', 'bad'], ['Phạm Thu Hà', 'v2.1', '01/2027', 'Sắp hết hạn', 'warn'], ['Ngô Đức Huy', 'v1.8', '11/2026', 'Hết hạn', 'bad'], ['Vũ Lan Chi', 'v2.1', '10/2027', 'Còn hạn', 'ok']].map(r => h("tr", null, h("td", null, r[0]), h("td", null, r[1]), h("td", null, r[2]), h("td", null, h("em", { "data-k": r[4] }, r[3])))))))); }
+function aimExtras(s) {
+    const tabs = h("div", { className: "aimXTabs", role: "group", "aria-label": "Sản phẩm mở rộng" }), title = h("b", null), sub = h("span", null), body = h("div", { className: "aimWinBody" });
+    const demos = { game: aimXGame, dashboard: aimXDashboard, cert: aimXCert }, buttons = [];
+    function show(index) { const c = s.cards[index]; buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === index))); title.textContent = aimXBar[c.demo][0]; sub.textContent = 'Minh họa: ' + aimXBar[c.demo][1]; body.replaceChildren(demos[c.demo]()); }
+    s.cards.forEach((c, index) => { const b = h("button", { type: "button", className: "aimXTab", "aria-pressed": index === 0, onClick: () => show(index) },
+        h("small", null, String(index + 1).padStart(2, '0') + ' · ' + c.en), h("strong", null, c.title), h("ul", null, c.bullets.map(t => h("li", null, t))), h("em", null, "Xem minh họa →")); buttons.push(b); tabs.append(b); });
+    show(0);
+    return h("div", { className: "aimExtras" }, tabs, h("div", { className: "aimWin" }, h("div", { className: "aimWinBar" }, h("i", null), h("i", null), h("i", null), title, sub), body)); }
+function aimContent(s) {
+    switch (s.visual) {
+        case 'tabs': return s2Tabs(s);
+        case 'table': return aimTable(s);
+        case 'prompt': return s2Prompt(s);
+        case 'checklist': return s2Checklist(s);
+        case 'download': return aimDownload(s);
+        case 'product': return aimProduct(s);
+        case 'quiz': return aimQuizLive(s);
+        case 'setup': return aimSetup(s);
+        case 'messy': return aimMessy(s);
+        case 'inbox': return aimInbox(s);
+        case 'answer-board': return aimBoardFallback(s);
+        case 'extras': return aimExtras(s);
+        default: return s2Flow(s);
+    }
+}
+function aimSlide(s) { if (s.visual === 'cover' || s.visual === 'closing')
+    return aimHero(s); return h("svg", { width: "100%", height: "100%", viewBox: "0 0 1280 720", xmlns: "http://www.w3.org/2000/svg", "data-preserve-original": "true" },
+    h("foreignObject", { width: "1280", height: "720" },
+        h("div", { className: "s2", "data-visual": s.visual, spellcheck: false, xmlns: 'http://www.w3.org/1999/xhtml' },
+            h("style", null, courseFontCss + sectionTwoCss + aimCss),
+            h("div", { className: "s2Header" },
+                h("h1", null, s.title),
+                h("p", null, s.message)),
+            h("div", { className: "s2Body" }, aimContent(s))))); }
+export default course.slides.map(s => () => aimSlide(s));

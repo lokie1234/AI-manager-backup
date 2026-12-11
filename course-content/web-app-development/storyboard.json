@@ -1,0 +1,2870 @@
+{
+  "title": "AI-Powered Web App Development & Deployment",
+  "summary": "Hiểu công cụ, làm chủ quy trình và sử dụng AI để phát triển, quản lý, triển khai ứng dụng web.",
+  "prompts": {
+    "project": "Bối cảnh: Tôi đang học phát triển ứng dụng quản lý yêu cầu công việc, đã mở project mẫu trong VS Code. Mục tiêu: hiểu project trước khi chỉnh sửa. Hãy giải thích chức năng của thư mục, các file quan trọng và cách chạy bản xem thử. Không thay đổi file hay đọc nội dung chứa khóa bí mật. Chỉ ra nơi sửa giao diện và nơi xử lý dữ liệu. Kết quả cần có: bản đồ project, các bước chạy và dấu hiệu chạy thành công. Nếu bạn không có quyền xem file, hãy yêu cầu tôi cung cấp cây thư mục và các file đã loại bỏ thông tin nhạy cảm. Cuối cùng, hướng dẫn tôi xác nhận đã mở đúng project và nhìn thấy đúng giao diện.",
+    "edit": "Bối cảnh: Project quản lý yêu cầu đang chạy tốt trên máy. Mục tiêu: làm nút tạo yêu cầu rõ ràng hơn và thêm thông báo khi lưu thành công. Hãy giải thích kế hoạch, liệt kê file cần sửa rồi thực hiện nếu có quyền; nếu không, cung cấp bản sửa và hướng dẫn tôi áp dụng. Giữ nguyên đăng nhập, dữ liệu và quy trình tạo yêu cầu. Không thêm dịch vụ trả phí hay thay đổi quyền truy cập. Kết quả: giao diện dễ dùng và không mất tính năng cũ. Hướng dẫn kiểm tra nút, thông báo, tải lại trang và trường hợp lưu thất bại; báo rõ những kiểm tra bạn chưa chạy.",
+    "git": "Bối cảnh: Tôi có project mẫu đã kiểm tra trên máy và muốn quản lý bằng GitHub. Hãy kiểm tra đúng thư mục và repository trước. Giải thích các bước kiểm tra thay đổi, loại trừ file chứa bí mật, Commit và Push bằng ngôn ngữ đơn giản. Không tự ghi đè lịch sử, xóa file hay thực hiện thao tác phá hủy. Nếu cần quyền tài khoản, hướng dẫn tôi tự đăng nhập và xác nhận. Kết quả: mã nguồn được lưu đúng repository với thông điệp Commit rõ ràng. Hướng dẫn kiểm tra phiên bản mới trên GitHub và cách xử lý nếu Push bị từ chối.",
+    "review": "Bối cảnh: AI vừa chỉnh sửa tính năng tạo yêu cầu. Mục tiêu: kiểm tra trước khi ghi nhận phiên bản. Hãy đọc phần thay đổi và chỉ ra file bị tác động, tính năng có thể ảnh hưởng, thông tin bí mật có nguy cơ bị đưa vào mã nguồn và các kiểm tra cần chạy. Không sửa file ngoài phạm vi hoặc Push tự động. Kết quả: danh sách vấn đề và kế hoạch kiểm tra thực tế. Hãy thử tạo yêu cầu, sửa trạng thái, kiểm tra đăng nhập và thông báo lỗi; báo rõ kết quả thực tế và những mục chưa xác minh.",
+    "schema": "Bối cảnh: Ứng dụng quản lý yêu cầu cần lưu tiêu đề, trạng thái, người tạo và thời điểm tạo. Mục tiêu: thiết kế dữ liệu trên Supabase. Hãy đề xuất tên bảng, cột, kiểu dữ liệu, ID duy nhất và quan hệ cần thiết; giải thích bằng ví dụ gần với bảng Excel. Mỗi người chỉ được đọc và sửa yêu cầu của mình, trừ vai trò quản lý được cấp quyền. Không dùng khóa có đặc quyền ở trình duyệt. Nếu cần SQL, hãy tạo mã và giải thích trước để tôi xác nhận; không tự thực thi hay xóa dữ liệu. Kết quả: cấu trúc tối giản và nguyên tắc phân quyền. Hướng dẫn kiểm tra dữ liệu hợp lệ, dữ liệu thiếu và hai tài khoản khác nhau.",
+    "connect": "Bối cảnh: Tôi đã có project chạy local và bảng yêu cầu trên Supabase. Mục tiêu: kết nối chức năng tạo và đọc yêu cầu. Hãy kiểm tra cấu trúc project, chỉ ra biến môi trường cần thiết bằng tên, không yêu cầu tôi dán giá trị secret. Dùng loại khóa phù hợp; khóa có đặc quyền chỉ nằm ở phía máy chủ. Giữ nguyên giao diện và dữ liệu đang có. Giải thích file cần sửa rồi thực hiện trong phạm vi nếu có quyền. Kết quả: lưu yêu cầu thành công và đọc lại sau khi tải lại trang. Hướng dẫn thử hai tài khoản để xác nhận RLS, thử lỗi kết nối và dữ liệu không hợp lệ; báo rõ kiểm tra chưa chạy.",
+    "drive": "Bối cảnh: Ứng dụng quản lý yêu cầu cần tham chiếu một tài liệu hướng dẫn trên Google Drive. Mục tiêu: chọn phương án đơn giản, giữ quyền truy cập phù hợp. Hãy so sánh lưu liên kết, dùng Google Apps Script và tích hợp API/OAuth; đề xuất mức cơ bản trước. Không công khai tài liệu nhạy cảm hoặc đưa token vào mã nguồn. Giữ nguyên cơ sở dữ liệu và chức năng hiện tại. Kết quả: yêu cầu có liên kết tài liệu, người được cấp quyền mở được. Hướng dẫn kiểm tra bằng tài khoản có quyền và không có quyền; nêu rõ phần nào tôi phải tự chia sẻ và xác nhận.",
+    "deploy": "Bối cảnh: Project quản lý yêu cầu đã chạy local và có trên GitHub. Mục tiêu: triển khai lên Vercel. Hãy kiểm tra repository, nhánh, framework, thư mục gốc và lệnh build. Liệt kê tên biến môi trường cần cấu hình, không yêu cầu cung cấp secret trong hội thoại. Giữ nguyên dữ liệu Supabase và quyền truy cập Drive. Đề xuất các bước; thao tác liên quan tài khoản hoặc xuất bản phải được tôi xác nhận. Kết quả: URL hoạt động, tạo và đọc dữ liệu đúng. Hướng dẫn thử bằng cửa sổ mới, kiểm tra kết nối, một lần cập nhật và bản triển khai mới; giải thích phần nào bạn chưa xác minh.",
+    "debug": "Bối cảnh: Project hoạt động local nhưng lần triển khai Vercel thất bại. Tôi cung cấp thông báo lỗi đã loại bỏ token, mật khẩu và giá trị biến môi trường. Mục tiêu: tìm nguyên nhân trước khi sửa. Hãy phân biệt lỗi build, cấu hình, kết nối dữ liệu và phân quyền; yêu cầu thông tin còn thiếu bằng tên. Giữ nguyên các tính năng và dữ liệu hiện tại; không tắt kiểm tra hay mở quyền công khai để né lỗi. Kết quả: nguyên nhân có bằng chứng, bản sửa nhỏ nhất và cách khôi phục khi cần. Hướng dẫn build lại, kiểm tra URL và thử chức năng gây lỗi; báo rõ mức độ chắc chắn.",
+    "workflow": "Bối cảnh: Tôi muốn tạo ứng dụng [mô tả ý tưởng], cho [đối tượng], cần [dữ liệu] và [tài liệu]. Mục tiêu: chọn công cụ đủ dùng và lên kế hoạch với AI. Hãy đề xuất vai trò của VS Code, GitHub, Supabase, Google Drive và Vercel; giải thích công cụ nào chưa cần. Không mặc định phải trả phí hoặc dùng mọi công cụ. Giữ dữ liệu nhạy cảm riêng tư và không yêu cầu dán secret. Kết quả: sơ đồ quy trình, các bước triển khai và phần tôi phải xác nhận. Hướng dẫn kiểm tra chức năng, lưu dữ liệu, quyền truy cập và URL; đề xuất cách đo hiệu năng trước khi tối ưu."
+  },
+  "slides": [
+    {
+      "section": 1,
+      "number": 1,
+      "title": "Làm chủ VS Code, Node.js, Git và GitHub",
+      "minutes": 5,
+      "message": "Từ chỉnh sửa trên máy đến mã nguồn được quản lý rõ ràng.",
+      "cards": [
+        {
+          "title": "VS Code",
+          "text": "Chỉnh sửa dự án và chạy thử cùng AI."
+        },
+        {
+          "title": "Node.js",
+          "text": "Chạy JavaScript ngoài trình duyệt; npm quản lý thư viện và scripts của project."
+        },
+        {
+          "title": "Git",
+          "text": "Theo dõi thay đổi, ghi Commit và quản lý nhánh trên máy."
+        },
+        {
+          "title": "GitHub",
+          "text": "Lưu kho mã nguồn từ xa và cộng tác qua Pull Request."
+        }
+      ],
+      "visual": "cover",
+      "note": "Giảng viên minh họa bằng dự án quản lý yêu cầu. Học viên giải thích thao tác và đưa minh chứng thay vì chỉ xác nhận đã bấm nút.",
+      "verify": "Từ chỉnh sửa trên máy đến mã nguồn được quản lý rõ ràng.",
+      "objective": "Từ chỉnh sửa trên máy đến mã nguồn được quản lý rõ ràng.",
+      "visualConcept": "Bốn cụm VS Code, Node.js, Git và GitHub cùng xoay trên vòng tròn bán kính 170px, cách nhau 90 độ. Khung icon 128px, logo Node.js/Git/GitHub 96px, nhãn 22px. Trong khung VS Code, dùng lưới hai hàng: logo VS Code chính 76px ở trên; Codex và Antigravity 24px trong hai badge 30px ở dưới, cách hàng trên 8px. Không chồng logo; cả cụm xoay cùng nhau và counter-rotate giữ thẳng. Reduced motion giữ bốn vị trí. Hàng badge VS Code có ba logo Codex, Antigravity, Claude: 30px, cách 6px, ba cột riêng; không chồng nhau."
+    },
+    {
+      "section": 1,
+      "number": 2,
+      "title": "Sau phần này, bạn sẽ làm được",
+      "minutes": 5,
+      "message": "Sản phẩm đạt yêu cầu: ứng dụng chạy được và phiên bản được lưu đúng trên GitHub.",
+      "cards": [
+        {
+          "title": "Mở và hiểu dự án",
+          "text": "Mở đúng dự án và nhận diện cấu trúc mã nguồn."
+        },
+        {
+          "title": "Chỉnh sửa và kiểm tra",
+          "text": "Chỉnh sửa cùng AI, chạy thử và kiểm tra chức năng."
+        },
+        {
+          "title": "Quản lý phiên bản",
+          "text": "Đọc thay đổi, Commit và Push đúng kho mã nguồn."
+        },
+        {
+          "title": "Cộng tác có kiểm soát",
+          "text": "Tạo nhánh và gửi Pull Request để xem xét."
+        }
+      ],
+      "visual": "outcomes",
+      "note": "Giảng viên minh họa bằng dự án quản lý yêu cầu. Học viên giải thích thao tác và đưa minh chứng thay vì chỉ xác nhận đã bấm nút.",
+      "verify": "Sản phẩm đạt yêu cầu: ứng dụng chạy được và phiên bản được lưu đúng trên GitHub.",
+      "objective": "Sản phẩm đạt yêu cầu: ứng dụng chạy được và phiên bản được lưu đúng trên GitHub.",
+      "visualConcept": "Bốn khung dọc nền kem đồng nhất, tiêu đề navy, viền và cạnh vàng; giữ timeline, icon và nhãn thao tác."
+    },
+    {
+      "section": 1,
+      "number": 3,
+      "title": "VS Code",
+      "minutes": 2,
+      "message": "Nhận diện môi trường VS Code.",
+      "cards": [],
+      "visual": "vscode-intro",
+      "note": "Giảng viên giới thiệu VS Code như môi trường mở và quản lý dự án.",
+      "verify": "Nhận biết VS Code là nơi mở dự án, làm việc với AI và kiểm tra thay đổi.",
+      "objective": "Nhận biết VS Code là nơi mở dự án, làm việc với AI và kiểm tra thay đổi.",
+      "visualConcept": "Slide tràn toàn khung nền gradient navy, chỉ có một cụm ngang căn chính giữa: icon VS Code lớn bên trái và chữ VS Code lớn có animation nhẹ bên phải. Bỏ hoàn toàn dải quy trình; tôn trọng prefers-reduced-motion."
+    },
+    {
+      "section": 1,
+      "number": 4,
+      "title": "VS Code: nhận diện các vùng làm việc",
+      "minutes": 22,
+      "message": "Chọn vùng khoanh đỏ hoặc khung tên để mở chức năng chi tiết.",
+      "cards": [
+        {
+          "title": "Thanh menu",
+          "text": "Mở file hoặc thư mục, chỉnh sửa, đổi cách hiển thị và chạy tác vụ qua các menu."
+        },
+        {
+          "title": "Thanh công cụ",
+          "text": "Chuyển nhanh giữa Explorer, Search, Source Control, Run & Debug và Extensions."
+        },
+        {
+          "title": "Explorer",
+          "text": "Xem cấu trúc dự án; mở, tạo và quản lý file hoặc thư mục trong workspace."
+        },
+        {
+          "title": "Trình soạn thảo",
+          "text": "Mở và chỉnh sửa mã trong các tab. Ảnh đang ở tab Welcome; chọn file từ Explorer để viết mã."
+        },
+        {
+          "title": "Terminal",
+          "text": "Chạy lệnh tại thư mục dự án, xem log và lỗi; mở địa chỉ localhost khi chạy bản xem thử."
+        },
+        {
+          "title": "Làm việc cùng AI",
+          "text": "Giao việc cho AI, hỏi về mã và xem đề xuất. Đọc thay đổi, kiểm tra kết quả trước khi chấp nhận."
+        }
+      ],
+      "visual": "workspace-map",
+      "note": "Giảng viên minh họa bằng dự án quản lý yêu cầu. Học viên giải thích thao tác và đưa minh chứng thay vì chỉ xác nhận đã bấm nút.",
+      "verify": "Biết vùng nào hiển thị file, mã, lỗi và tác vụ đang chạy.",
+      "objective": "Biết vùng nào hiển thị file, mã, lỗi và tác vụ đang chạy.",
+      "visualConcept": "Sáu popup chức năng VS Code: mỗi chức năng có 2–3 bullet ngắn, chính xác; các ô nhấn luôn nền navy với chữ vàng/trắng, kể cả lưới Menu 4x2; header gọn không ảnh. Sáu nút tên vùng ở bản đồ dùng nền kem, tiêu đề navy, mô tả xanh xám; giữ badge navy–vàng và popup hiện có. Sáu nút bản đồ chỉ giữ số và tiêu đề, bỏ dòng chú thích. Ô 6: Trợ lý AI.",
+      "regionDetails": [
+        {
+          "section": 1,
+          "number": 7,
+          "title": "Thanh menu · các nhóm lệnh chính",
+          "minutes": 4,
+          "message": "Chọn lệnh theo nhóm tác vụ.",
+          "cards": [
+            {
+              "title": "File · Tệp và dự án",
+              "text": "Tạo / mở file, folder; Save / Save As / Auto Save; Mở lại dự án gần đây.",
+              "points": [
+                "Tạo / mở file, folder",
+                "Save / Save As / Auto Save",
+                "Mở lại dự án gần đây"
+              ]
+            },
+            {
+              "title": "Edit · Chỉnh sửa",
+              "text": "Undo / Redo; Cut / Copy / Paste; Find / Replace trong file.",
+              "points": [
+                "Undo / Redo; Cut / Copy / Paste",
+                "Find / Replace trong file"
+              ]
+            },
+            {
+              "title": "Selection · Vùng chọn",
+              "text": "Chọn tất cả; mở rộng / thu hẹp; Thêm con trỏ, sửa nhiều vị trí.",
+              "points": [
+                "Chọn tất cả; mở rộng / thu hẹp",
+                "Thêm con trỏ, sửa nhiều vị trí"
+              ]
+            },
+            {
+              "title": "View · Hiển thị",
+              "text": "Mở Palette, Explorer, Search, Terminal; Đổi bố cục, zoom, Zen Mode.",
+              "points": [
+                "Mở Palette, Explorer, Search, Terminal",
+                "Đổi bố cục, zoom, Zen Mode"
+              ]
+            },
+            {
+              "title": "Go · Điều hướng",
+              "text": "Đi tới file, dòng, symbol, definition; Quay lại / tiến tới vị trí đã xem.",
+              "points": [
+                "Đi tới file, dòng, symbol, definition",
+                "Quay lại / tiến tới vị trí đã xem"
+              ]
+            },
+            {
+              "title": "Run · Chạy và gỡ lỗi",
+              "text": "Chạy có / không có debugger; Cấu hình chạy; quản lý breakpoint.",
+              "points": [
+                "Chạy có / không có debugger",
+                "Cấu hình chạy; quản lý breakpoint"
+              ]
+            },
+            {
+              "title": "Terminal · Lệnh và tác vụ",
+              "text": "New / Split Terminal; Chạy task / build task đã cấu hình.",
+              "points": [
+                "New / Split Terminal",
+                "Chạy task / build task đã cấu hình"
+              ]
+            },
+            {
+              "title": "Help · Trợ giúp",
+              "text": "Tài liệu và hướng dẫn bắt đầu; Release Notes; phiên bản VS Code.",
+              "points": [
+                "Tài liệu và hướng dẫn bắt đầu",
+                "Release Notes; phiên bản VS Code"
+              ]
+            }
+          ],
+          "visual": "workspace-region",
+          "note": "Giảng viên minh họa bằng dự án quản lý yêu cầu. Học viên giải thích thao tác và đưa minh chứng thay vì chỉ xác nhận đã bấm nút.",
+          "verify": "Giải thích và thực hiện được các thao tác chính của VÙNG 01 · MENU.",
+          "objective": "Chọn lệnh theo nhóm tác vụ.",
+          "visualConcept": "VÙNG 01 · MENU | Chọn lệnh theo nhóm tác vụ."
+        },
+        {
+          "section": 1,
+          "number": 8,
+          "title": "Thanh công cụ · Activity Bar",
+          "minutes": 3,
+          "message": "Chuyển nhanh giữa các nhóm công cụ.",
+          "cards": [
+            {
+              "title": "Explorer · File và thư mục",
+              "text": "Cây dự án và file đang mở; Truy cập Outline / Timeline.",
+              "points": [
+                "Cây dự án và file đang mở",
+                "Truy cập Outline / Timeline"
+              ]
+            },
+            {
+              "title": "Search · Tìm toàn dự án",
+              "text": "Tìm / thay thế toàn dự án; Lọc folder; hoa thường; regex.",
+              "points": [
+                "Tìm / thay thế toàn dự án",
+                "Lọc folder; hoa thường; regex"
+              ]
+            },
+            {
+              "title": "Source Control · Quản lý Git",
+              "text": "Xem diff; Stage / Commit; Quản lý nhánh / remote khi có Git.",
+              "points": [
+                "Xem diff; Stage / Commit",
+                "Quản lý nhánh / remote khi có Git"
+              ]
+            },
+            {
+              "title": "Run & Debug · Gỡ lỗi",
+              "text": "Chọn cấu hình; đặt breakpoint; Theo dõi biến và call stack.",
+              "points": [
+                "Chọn cấu hình; đặt breakpoint",
+                "Theo dõi biến và call stack"
+              ]
+            },
+            {
+              "title": "Extensions · Tiện ích",
+              "text": "Cài / cập nhật / tắt / gỡ extension; Kiểm tra nhà phát hành và quyền.",
+              "points": [
+                "Cài / cập nhật / tắt / gỡ extension",
+                "Kiểm tra nhà phát hành và quyền"
+              ]
+            },
+            {
+              "title": "Accounts & Manage · Cá nhân hóa",
+              "text": "Đăng nhập; đồng bộ cấu hình; Settings, phím tắt, theme, profile.",
+              "points": [
+                "Đăng nhập; đồng bộ cấu hình",
+                "Settings, phím tắt, theme, profile"
+              ]
+            }
+          ],
+          "visual": "workspace-region",
+          "note": "Giảng viên minh họa bằng dự án quản lý yêu cầu. Học viên giải thích thao tác và đưa minh chứng thay vì chỉ xác nhận đã bấm nút.",
+          "verify": "Giải thích và thực hiện được các thao tác chính của VÙNG 02 · ACTIVITY BAR.",
+          "objective": "Chuyển nhanh giữa các nhóm công cụ.",
+          "visualConcept": "VÙNG 02 · ACTIVITY BAR | Chuyển nhanh giữa các nhóm công cụ."
+        },
+        {
+          "section": 1,
+          "number": 9,
+          "title": "Explorer · quản lý cấu trúc dự án",
+          "minutes": 3,
+          "message": "Làm việc với đúng file trong đúng thư mục.",
+          "cards": [
+            {
+              "title": "Cây thư mục",
+              "text": "Mở / thu gọn folder; Xem cấu trúc và vị trí file.",
+              "points": [
+                "Mở / thu gọn folder",
+                "Xem cấu trúc và vị trí file"
+              ]
+            },
+            {
+              "title": "Tạo và sắp xếp",
+              "text": "Tạo file / folder; đổi tên; Di chuyển / xóa đúng vị trí.",
+              "points": [
+                "Tạo file / folder; đổi tên",
+                "Di chuyển / xóa đúng vị trí"
+              ]
+            },
+            {
+              "title": "Mở file và Open Editors",
+              "text": "Chọn để xem; nhấp đúp giữ tab; Open Editors: danh sách file mở.",
+              "points": [
+                "Chọn để xem; nhấp đúp giữ tab",
+                "Open Editors: danh sách file mở"
+              ]
+            },
+            {
+              "title": "Đường dẫn và terminal",
+              "text": "Copy Path / Relative Path; Mở Terminal tại folder đã chọn.",
+              "points": [
+                "Copy Path / Relative Path",
+                "Mở Terminal tại folder đã chọn"
+              ]
+            },
+            {
+              "title": "Outline · Cấu trúc trong file",
+              "text": "Xem hàm, lớp, symbol; Nhảy tới mục; tùy ngôn ngữ / extension.",
+              "points": [
+                "Xem hàm, lớp, symbol",
+                "Nhảy tới mục; tùy ngôn ngữ / extension"
+              ]
+            },
+            {
+              "title": "Timeline · Lịch sử file",
+              "text": "Xem Git / Local History; Mở mốc cũ, đối chiếu thay đổi.",
+              "points": [
+                "Xem Git / Local History",
+                "Mở mốc cũ, đối chiếu thay đổi"
+              ]
+            }
+          ],
+          "visual": "workspace-region",
+          "note": "Giảng viên minh họa bằng dự án quản lý yêu cầu. Học viên giải thích thao tác và đưa minh chứng thay vì chỉ xác nhận đã bấm nút.",
+          "verify": "Giải thích và thực hiện được các thao tác chính của VÙNG 03 · EXPLORER.",
+          "objective": "Làm việc với đúng file trong đúng thư mục.",
+          "visualConcept": "VÙNG 03 · EXPLORER | Làm việc với đúng file trong đúng thư mục."
+        },
+        {
+          "section": 1,
+          "number": 10,
+          "title": "Editor · đọc và chỉnh sửa mã",
+          "minutes": 3,
+          "message": "Soạn thảo, điều hướng và kiểm tra thay đổi.",
+          "cards": [
+            {
+              "title": "Tab và nhóm editor",
+              "text": "Mở / ghim tab; chia editor; Đọc và sửa nhiều file cạnh nhau.",
+              "points": [
+                "Mở / ghim tab; chia editor",
+                "Đọc và sửa nhiều file cạnh nhau"
+              ]
+            },
+            {
+              "title": "IntelliSense · Gợi ý mã",
+              "text": "Gợi ý tên, tham số, tài liệu; Tùy ngôn ngữ / extension.",
+              "points": [
+                "Gợi ý tên, tham số, tài liệu",
+                "Tùy ngôn ngữ / extension"
+              ]
+            },
+            {
+              "title": "Find / Replace trong file",
+              "text": "Tìm / thay thế trong file; Hoa thường; nguyên từ; regex.",
+              "points": [
+                "Tìm / thay thế trong file",
+                "Hoa thường; nguyên từ; regex"
+              ]
+            },
+            {
+              "title": "Multi-cursor · Sửa nhiều chỗ",
+              "text": "Thêm con trỏ / chọn từ trùng; Sửa nhiều vị trí cùng lúc.",
+              "points": [
+                "Thêm con trỏ / chọn từ trùng",
+                "Sửa nhiều vị trí cùng lúc"
+              ]
+            },
+            {
+              "title": "Format và Code Actions",
+              "text": "Format file / vùng chọn; Quick Fix / refactor khi hỗ trợ.",
+              "points": [
+                "Format file / vùng chọn",
+                "Quick Fix / refactor khi hỗ trợ"
+              ]
+            },
+            {
+              "title": "Điều hướng và so sánh",
+              "text": "Definition / References / breadcrumbs; Xem diff: dòng nào đã đổi.",
+              "points": [
+                "Definition / References / breadcrumbs",
+                "Xem diff: dòng nào đã đổi"
+              ]
+            }
+          ],
+          "visual": "workspace-region",
+          "note": "Giảng viên minh họa bằng dự án quản lý yêu cầu. Học viên giải thích thao tác và đưa minh chứng thay vì chỉ xác nhận đã bấm nút.",
+          "verify": "Giải thích và thực hiện được các thao tác chính của VÙNG 04 · EDITOR.",
+          "objective": "Soạn thảo, điều hướng và kiểm tra thay đổi.",
+          "visualConcept": "VÙNG 04 · EDITOR | Soạn thảo, điều hướng và kiểm tra thay đổi."
+        },
+        {
+          "section": 1,
+          "number": 11,
+          "title": "Terminal & Panel · chạy và chẩn đoán",
+          "minutes": 3,
+          "message": "Chạy tác vụ và đọc đúng loại thông tin trả về.",
+          "cards": [
+            {
+              "title": "Terminal · Chạy lệnh",
+              "text": "Chạy lệnh trong shell tích hợp; Kiểm tra folder và scripts trước.",
+              "points": [
+                "Chạy lệnh trong shell tích hợp",
+                "Kiểm tra folder và scripts trước"
+              ]
+            },
+            {
+              "title": "Nhiều terminal và profile",
+              "text": "Tạo / chia / đổi tên terminal; Chọn shell; Ctrl+C dừng tiến trình.",
+              "points": [
+                "Tạo / chia / đổi tên terminal",
+                "Chọn shell; Ctrl+C dừng tiến trình"
+              ]
+            },
+            {
+              "title": "Log và đường dẫn",
+              "text": "Đọc / tìm lỗi trong log; Mở link file hoặc localhost.",
+              "points": [
+                "Đọc / tìm lỗi trong log",
+                "Mở link file hoặc localhost"
+              ]
+            },
+            {
+              "title": "Problems · Lỗi và cảnh báo",
+              "text": "Xem lỗi và cảnh báo; Chọn lỗi để tới dòng tương ứng.",
+              "points": [
+                "Xem lỗi và cảnh báo",
+                "Chọn lỗi để tới dòng tương ứng"
+              ]
+            },
+            {
+              "title": "Output & Debug Console",
+              "text": "Output: log theo kênh; Debug Console: xem / đánh giá biểu thức.",
+              "points": [
+                "Output: log theo kênh",
+                "Debug Console: xem / đánh giá biểu thức"
+              ]
+            },
+            {
+              "title": "Ports · Cổng ứng dụng",
+              "text": "Xem / chuyển tiếp cổng nếu hỗ trợ; Tab Panel, không phải lệnh shell.",
+              "points": [
+                "Xem / chuyển tiếp cổng nếu hỗ trợ",
+                "Tab Panel, không phải lệnh shell"
+              ]
+            }
+          ],
+          "visual": "workspace-region",
+          "note": "Giảng viên minh họa bằng dự án quản lý yêu cầu. Học viên giải thích thao tác và đưa minh chứng thay vì chỉ xác nhận đã bấm nút.",
+          "verify": "Giải thích và thực hiện được các thao tác chính của VÙNG 05 · TERMINAL / PANEL.",
+          "objective": "Chạy tác vụ và đọc đúng loại thông tin trả về.",
+          "visualConcept": "VÙNG 05 · TERMINAL / PANEL | Chạy tác vụ và đọc đúng loại thông tin trả về."
+        },
+        {
+          "section": 1,
+          "number": 12,
+          "title": "Làm việc cùng AI",
+          "minutes": 3,
+          "message": "Giao việc có ngữ cảnh, rồi đọc và kiểm tra kết quả.",
+          "cards": [
+            {
+              "title": "Đặt yêu cầu cụ thể",
+              "text": "Nêu mục tiêu và phạm vi sửa; Đặt tiêu chí hoàn thành.",
+              "points": [
+                "Nêu mục tiêu và phạm vi sửa",
+                "Đặt tiêu chí hoàn thành"
+              ]
+            },
+            {
+              "title": "Bổ sung ngữ cảnh",
+              "text": "Gắn file / đoạn code liên quan; Thêm ảnh tham chiếu khi cần.",
+              "points": [
+                "Gắn file / đoạn code liên quan",
+                "Thêm ảnh tham chiếu khi cần"
+              ]
+            },
+            {
+              "title": "Đọc và giải thích dự án",
+              "text": "Giải thích luồng; tìm file liên quan; Phân tích lỗi; đề xuất cách làm.",
+              "points": [
+                "Giải thích luồng; tìm file liên quan",
+                "Phân tích lỗi; đề xuất cách làm"
+              ]
+            },
+            {
+              "title": "Sửa mã và chạy kiểm tra",
+              "text": "Sửa file / chạy lệnh theo quyền; Theo dõi kết quả kiểm tra.",
+              "points": [
+                "Sửa file / chạy lệnh theo quyền",
+                "Theo dõi kết quả kiểm tra"
+              ]
+            },
+            {
+              "title": "Đọc bản sửa",
+              "text": "Xem diff; đối chiếu yêu cầu; Thử app; chỉ rõ phần cần sửa tiếp.",
+              "points": [
+                "Xem diff; đối chiếu yêu cầu",
+                "Thử app; chỉ rõ phần cần sửa tiếp"
+              ]
+            },
+            {
+              "title": "Quyền và hội thoại",
+              "text": "Kiểm tra yêu cầu cấp quyền; Tiếp tục chat / mở hội thoại mới.",
+              "points": [
+                "Kiểm tra yêu cầu cấp quyền",
+                "Tiếp tục chat / mở hội thoại mới"
+              ]
+            }
+          ],
+          "visual": "workspace-region",
+          "note": "Giảng viên minh họa bằng dự án quản lý yêu cầu. Học viên giải thích thao tác và đưa minh chứng thay vì chỉ xác nhận đã bấm nút.",
+          "verify": "Giải thích và thực hiện được các thao tác chính của VÙNG 06 · TRỢ LÝ AI.",
+          "objective": "Giao việc có ngữ cảnh, rồi đọc và kiểm tra kết quả.",
+          "visualConcept": "VÙNG 06 · TRỢ LÝ AI | Giao việc có ngữ cảnh, rồi đọc và kiểm tra kết quả."
+        }
+      ]
+    },
+    {
+      "section": 1,
+      "number": 5,
+      "title": "Phím tắt thường dùng trong VS Code",
+      "minutes": 5,
+      "message": "Phím tắt mặc định trên Windows · dùng ngay khi làm việc với VS Code",
+      "cards": [
+        {
+          "title": "Lưu file",
+          "text": "Ctrl + S"
+        },
+        {
+          "title": "Hoàn tác",
+          "text": "Ctrl + Z"
+        },
+        {
+          "title": "Mở nhanh file",
+          "text": "Ctrl + P"
+        },
+        {
+          "title": "Mở Command Palette",
+          "text": "Ctrl + Shift + P"
+        },
+        {
+          "title": "Tìm trong toàn dự án",
+          "text": "Ctrl + Shift + F"
+        },
+        {
+          "title": "Ẩn / hiện Terminal",
+          "text": "Ctrl + `"
+        },
+        {
+          "title": "Bật / tắt comment dòng",
+          "text": "Ctrl + /"
+        },
+        {
+          "title": "Định dạng tài liệu",
+          "text": "Shift + Alt + F"
+        }
+      ],
+      "visual": "vscode-shortcuts",
+      "note": "Nguồn: https://code.visualstudio.com/docs/configure/keybindings ; https://code.visualstudio.com/shortcuts/keyboard-shortcuts-windows.pdf . Phím mặc định Windows; keymap, extension và cấu hình cá nhân có thể thay đổi. Định dạng tài liệu cần formatter phù hợp.",
+      "verify": "Mở Keyboard Shortcuts, tìm Toggle Terminal và xem phím đang được gán trên máy.",
+      "objective": "Dùng phím tắt cho các thao tác thường gặp và tự tra cứu phím trên máy.",
+      "visualConcept": "Font Inter nhúng giống slide trước, tiêu đề navy 36px/800 với gạch vàng, nền kem lưới nhẹ và viền EIU. Tám phím tắt chia hai cột, bốn hàng; khung navy hướng dẫn Keyboard Shortcuts bên phải. Không link trong slide. Các tổ hợp phím lơ lửng chậm chu kỳ 3–3.6 giây, lệch pha, biên độ nhỏ; chữ mô tả và khung đứng yên, tắt khi reduced motion. Khung hướng dẫn bên phải rộng 480px; tên thao tác và tổ hợp phím giữ trên một dòng. Dòng Keyboard Shortcuts tách có chủ đích; đường menu nằm trọn một hàng."
+    },
+    {
+      "section": 1,
+      "number": 6,
+      "title": "AI nào được tích hợp để làm việc trong VS CODE",
+      "minutes": 6,
+      "message": "Chọn trợ lý phù hợp với cách làm việc và kiểm tra mã do AI tạo.",
+      "cards": [
+        {
+          "title": "Claude",
+          "text": "Trợ lý Claude làm việc với file và vùng mã đang chọn."
+        },
+        {
+          "title": "Antigravity",
+          "text": "Extension chính thức đưa agent của Google vào VS Code."
+        },
+        {
+          "title": "Codex",
+          "text": "Agent hỗ trợ đọc project, sửa mã và review."
+        }
+      ],
+      "visual": "workspace-ai-alternatives",
+      "note": "Giảng viên minh họa bằng dự án quản lý yêu cầu. Học viên giải thích thao tác và đưa minh chứng thay vì chỉ xác nhận đã bấm nút.",
+      "verify": "Chọn một công cụ và giải thích ưu điểm, điểm cần cân nhắc.",
+      "objective": "So sánh bốn trợ lý AI tích hợp VS Code.",
+      "visualConcept": "Ba lựa chọn Claude, Antigravity, Codex xếp dọc trong cột 280px; bảng chi tiết rộng bên phải. GitHub Copilot và Cline chuyển xuống dải logo chạy tự động. Giữ popup, bàn phím và reduced motion; tên và nhãn không ngắt dòng vụn.",
+      "layoutNumber": 5
+    },
+    {
+      "section": 1,
+      "number": 7,
+      "title": "",
+      "minutes": 1,
+      "message": "Node.js, Git và GitHub",
+      "cards": [],
+      "visual": "tool-icons",
+      "note": "Ba biểu tượng công cụ xuất hiện độc lập, không kèm nhãn chữ.",
+      "verify": "Nhận diện biểu tượng Node.js, Git và GitHub.",
+      "objective": "Nhận diện các công cụ nền tảng cho phát triển web.",
+      "visualConcept": "Dùng cùng phong cách nền navy tràn khung và bố cục căn giữa. Ba icon Node.js, Git, GitHub đặt thành một hàng, kích thước cân nhau và chuyển động lơ lửng nhẹ. Khi hover hoặc focus, icon sáng lên và tên công cụ hiện lớn, rõ bên dưới. Tôn trọng prefers-reduced-motion."
+    },
+    {
+      "section": 1,
+      "number": 8,
+      "title": "Giới thiệu · Node.js, Git & GitHub",
+      "visual": "git-intro-overview",
+      "message": "Node.js chạy ứng dụng, Git lưu lịch sử trên máy, GitHub chia sẻ mã nguồn từ xa.",
+      "cards": [
+        {
+          "label": "Node.js",
+          "logo": "Node.js",
+          "title": "Định nghĩa",
+          "text": "Môi trường chạy JavaScript ngoài trình duyệt."
+        },
+        {
+          "label": "Node.js",
+          "logo": "Node.js",
+          "title": "Chức năng chính",
+          "text": "Chạy ứng dụng và công cụ phát triển. Xây dựng server và API. Quản lý thư viện qua npm.",
+          "points": [
+            "Chạy ứng dụng và công cụ phát triển.",
+            "Xây dựng server và API.",
+            "Quản lý thư viện qua npm."
+          ]
+        },
+        {
+          "label": "Git",
+          "logo": "Git",
+          "title": "Định nghĩa",
+          "text": "Hệ thống quản lý phiên bản mã nguồn trên máy."
+        },
+        {
+          "label": "Git",
+          "logo": "Git",
+          "title": "Chức năng chính",
+          "text": "Theo dõi và so sánh thay đổi. Lưu phiên bản bằng Commit. Tạo nhánh và gộp thay đổi.",
+          "points": [
+            "Theo dõi và so sánh thay đổi.",
+            "Lưu phiên bản bằng Commit.",
+            "Tạo nhánh và gộp thay đổi."
+          ]
+        },
+        {
+          "label": "GitHub",
+          "logo": "GitHub",
+          "title": "Định nghĩa",
+          "text": "Nền tảng lưu trữ mã nguồn và cộng tác trực tuyến."
+        },
+        {
+          "label": "GitHub",
+          "logo": "GitHub",
+          "title": "Chức năng chính",
+          "text": "Lưu và chia sẻ repository. Review thay đổi qua Pull Request. Theo dõi công việc bằng Issues.",
+          "points": [
+            "Lưu và chia sẻ repository.",
+            "Review thay đổi qua Pull Request.",
+            "Theo dõi công việc bằng Issues."
+          ]
+        }
+      ],
+      "minutes": 8,
+      "note": "Giới thiệu ngắn mỗi ứng dụng: một định nghĩa và ba chức năng chính. Không có link, lệnh hoặc hướng dẫn chi tiết.",
+      "objective": "Phân biệt chạy app bằng Node.js, lưu Commit bằng Git và chia sẻ repo qua GitHub; biết chiều Push và Pull/Clone.",
+      "verify": "Phân biệt chạy app bằng Node.js, lưu Commit bằng Git và chia sẻ repo qua GitHub; biết chiều Push và Pull/Clone.",
+      "visualConcept": "Ba khung chọn ứng dụng nền kem, giữ hover và popup. Mỗi popup gọn hai cột cân đối: Định nghĩa bên trái, Chức năng chính bên phải với ba bullet ngắn. Chữ lớn, khoảng cách thoáng, không có link hướng dẫn và không cuộn. Giữ sơ đồ phối hợp bên ngoài. Bỏ ba nhãn Mở nội dung; toàn bộ khung ứng dụng vẫn mở popup. Ba logo 96px căn giữa phía trên tên app, mô tả gồm hai dòng ngắn trọn ý. Popup dùng định nghĩa ngắn, cân dòng, ba chức năng mỗi ý trên một dòng khi đủ chỗ. Sơ đồ phối hợp hai hàng cùng icon Node.js/Git/GitHub: chiều đi từ trái sang phải, chiều về từ phải sang trái với mô tả riêng. Push nhấn navy–vàng, Pull nhấn xanh sáng; glow, vệt sáng và mũi tên chạy đúng chiều, reduced motion giữ tĩnh.",
+      "layoutNumber": 6
+    },
+    {
+      "section": 1,
+      "number": 9,
+      "title": "Cài đặt · VS Code, Node.js, Git & GitHub",
+      "visual": "git-intro-setup-overview",
+      "message": "Tải và cài công cụ trước, rồi mở Terminal trong VS Code để kiểm tra một lượt.",
+      "cards": [
+        {
+          "label": "VS Code",
+          "logo": "VS Code",
+          "title": "Tải và cài",
+          "text": "Tải User Installer cho Windows. Chạy bộ cài và bật Add to PATH nếu có.",
+          "link": "https://code.visualstudio.com/download",
+          "linkLabel": "Tải VS Code"
+        },
+        {
+          "label": "Node.js",
+          "logo": "Node.js",
+          "title": "Cài Node.js LTS",
+          "text": "Tải Windows Installer (.msi) bản LTS. Cài theo hướng dẫn, giữ npm và PATH.",
+          "link": "https://nodejs.org/en/download",
+          "linkLabel": "Tải Node.js LTS"
+        },
+        {
+          "label": "Git",
+          "logo": "Git",
+          "title": "Tải và cài Git",
+          "text": "Tải Git for Windows. Cho phép dùng Git từ command line và giữ Git Credential Manager.",
+          "installationOption": "Git from the command line and also from 3rd-party software\nGit Credential Manager",
+          "link": "https://git-scm.com/install/windows",
+          "linkLabel": "Tải Git for Windows"
+        },
+        {
+          "label": "Cấu hình Git",
+          "logo": "Git",
+          "title": "Đặt tên và email",
+          "text": "Nhập tên và email GitHub đã xác minh hoặc email noreply. Lệnh tự cập nhật theo thông tin của bạn.",
+          "code": "git config --global user.name \"Ten cua ban\"\ngit config --global user.email \"ban@example.com\"\ngit config --global init.defaultBranch main",
+          "output": "Không có dòng kết quả; dấu nhắc Terminal xuất hiện lại.",
+          "detail": "Không có kết quả là bình thường. Đây là tên tác giả Commit; --global áp dụng cho tài khoản trên máy."
+        },
+        {
+          "label": "Cấu hình Git",
+          "logo": "Git",
+          "title": "Đọc lại cấu hình",
+          "text": "Chạy lệnh để đọc lại tên, email và nhánh mặc định. Kết quả phải khớp thông tin vừa đặt.",
+          "code": "git config --global --get user.name\ngit config --global --get user.email\ngit config --global --get init.defaultBranch",
+          "output": "Ten cua ban\nban@example.com\nmain",
+          "detail": "Nếu trống hoặc sai, đặt lại giá trị tương ứng. Chưa cần tạo repository."
+        },
+        {
+          "label": "GitHub",
+          "logo": "Google",
+          "title": "Tạo tài khoản",
+          "text": "Đăng ký GitHub và xác minh email. Đã có tài khoản thì đăng nhập.",
+          "detail": "Dùng trên trình duyệt; không cần cài GitHub Desktop hoặc extension GitHub.",
+          "link": "https://github.com/signup",
+          "linkLabel": "Đăng ký GitHub"
+        },
+        {
+          "label": "Kiểm tra",
+          "logo": "Terminal",
+          "title": "Kiểm tra phiên bản một lượt",
+          "text": "Trong VS Code, mở Terminal → New Terminal → PowerShell. Dán khối lệnh và chạy.",
+          "code": "powershell -NoProfile -Command \"Write-Output '========== DEVELOPMENT ENVIRONMENT =========='; Write-Output ''; Write-Output ('VS Code  : ' + (code --version | Select-Object -First 1)); Write-Output ('Node.js  : ' + (node --version)); Write-Output ('npm      : ' + (npm.cmd --version)); Write-Output ('Git      : ' + ((git --version) -replace '^git version ', '')); Write-Output ('GCM      : ' + ((git credential-manager --version) -replace '\\+.*$', '')); Write-Output ''; Write-Output '============================================='\"",
+          "output": "========== DEVELOPMENT ENVIRONMENT ==========\n\nVS Code  : 1.143.1\nNode.js  : v24.19.0\nnpm      : 11.17.0\nGit      : 2.55.0.windows.5\nGCM      : 2.9.1",
+          "detail": "Các số phiên bản chỉ là ví dụ, đạt khi mọi lệnh đều trả về phiên bản, không báo \"not recognized\"."
+        }
+      ],
+      "minutes": 23,
+      "note": "Cài công cụ trước; dùng một khối lệnh chung để kiểm tra. GitHub giữ nội dung tài khoản và xác thực.",
+      "objective": "Cài VS Code, Node.js, Git; đăng ký GitHub; kiểm tra phiên bản rồi cấu hình tác giả Commit.",
+      "verify": "Cài VS Code, Node.js, Git; đăng ký GitHub; kiểm tra phiên bản rồi cấu hình tác giả Commit.",
+      "visualConcept": "Bốn khung VS Code/Node.js/Git/GitHub nền kem đồng nhất, lưới 2×2, cao 196px, logo 84px bên trái và nội dung ngắn bên phải. Footer đóng khung riêng gồm Windows, thứ tự cài đặt và Terminal VS Code / PowerShell, có thể xuống dòng trong đúng vùng. Giữ popup cài đặt và hover. Popup đặt tên/email có hai ô nhập và khung lệnh cập nhật trực tiếp, nút copy chỉ bật khi hợp lệ; giữ dữ liệu khi chuyển bước trong popup. Lệnh dùng chuỗi literal PowerShell có escape dấu nháy đơn.",
+      "layoutNumber": 7
+    },
+    {
+      "section": 1,
+      "number": 10,
+      "title": "Antigravity",
+      "visual": "git-intro-ai-antigravity",
+      "message": "Lập kế hoạch và chỉnh sửa ngay trong VS Code.",
+      "cards": [
+        {
+          "label": "Ưu điểm",
+          "title": "Chủ động với kế hoạch",
+          "text": "Xem kế hoạch tương tác trước khi sửa. Giao agent thực hiện tác vụ nhiều bước.",
+          "points": [
+            "Xem kế hoạch tương tác trước khi sửa.",
+            "Giao agent thực hiện tác vụ nhiều bước."
+          ]
+        },
+        {
+          "label": "Ưu điểm",
+          "title": "Review ngay trong editor",
+          "text": "Chat với agent trong sidebar. Xem diff từng phần và phản hồi cạnh mã.",
+          "points": [
+            "Chat với agent trong sidebar.",
+            "Xem diff từng phần và phản hồi cạnh mã."
+          ]
+        },
+        {
+          "label": "Ưu điểm",
+          "title": "Linh hoạt giữa các model",
+          "text": "Đổi model theo tác vụ và gói sử dụng. Tiếp tục làm việc trong cùng hội thoại.",
+          "points": [
+            "Đổi model theo tác vụ và gói sử dụng.",
+            "Tiếp tục làm việc trong cùng hội thoại."
+          ]
+        },
+        {
+          "label": "Model",
+          "title": "Gemini 3.8 Flash",
+          "text": "Free, Plus, Pro, Ultra và Enterprise."
+        },
+        {
+          "label": "Model",
+          "title": "Claude Sonnet 5.5",
+          "text": "Thinking · Pro trả phí, Ultra, Enterprise."
+        },
+        {
+          "label": "Model",
+          "title": "Claude Opus 5.5",
+          "text": "Thinking · Pro trả phí, Ultra, Enterprise."
+        },
+        {
+          "label": "Model",
+          "title": "Gemini 4 Argon",
+          "text": "Ultra / Enterprise · app, CLI, extension; không có trong IDE riêng."
+        }
+      ],
+      "minutes": 4,
+      "note": "Pro dùng Sonnet/Opus 5.5 cần thuê bao không dùng thử. Model và hạn mức tùy gói; kiểm tra trong model picker.",
+      "objective": "Nhận biết ưu điểm Antigravity và một số model khả dụng theo gói.",
+      "verify": "Nêu được ưu điểm và kiểm tra model thực tế trong tài khoản.",
+      "visualConcept": "Toàn slide theo phong cách Antigravity: nền trắng lạnh, ánh xanh lam/tím, logo chính chủ, typography lớn thoáng và nét bốn màu Google. Ưu điểm bên trái, danh sách model hiện tại và điều kiện truy cập bên phải. Không khung EIU/navy–vàng. Nguồn chính thức kiểm tra 15/10/2026. Bỏ toàn bộ link hiển thị và tiêu đề/ngày snapshot của phần model. Cân giữa hai cột; tên model lớn: Antigravity chuyển sắc xanh–tím và nổi nhẹ; Codex ánh mint theo nhịp với cursor terminal. Tắt animation khi reduced motion. Cột trái: mô tả một dòng; ba ưu điểm trong khung riêng có badge 01–03, tiêu đề một dòng, mô tả hai ý trên hai dòng có chủ đích. Antigravity dùng khung trắng/xanh–tím, Codex khung graphite viền mint. Không cắt chữ hoặc ngắt cụm nghĩa.",
+      "layoutNumber": 8
+    },
+    {
+      "section": 1,
+      "number": 11,
+      "title": "Codex",
+      "visual": "git-intro-ai-codex",
+      "message": "Đọc project, sửa mã và review cùng agent.",
+      "cards": [
+        {
+          "label": "Ưu điểm",
+          "title": "Hiểu ngữ cảnh đang mở",
+          "text": "Dùng file và vùng mã đang chọn. Giải thích project hoặc sửa đúng phần.",
+          "points": [
+            "Dùng file và vùng mã đang chọn.",
+            "Giải thích project hoặc sửa đúng phần."
+          ]
+        },
+        {
+          "label": "Ưu điểm",
+          "title": "Review rõ từng thay đổi",
+          "text": "Đọc tóm tắt và đối chiếu diff. Yêu cầu chỉnh tiếp trong cùng hội thoại.",
+          "points": [
+            "Đọc tóm tắt và đối chiếu diff.",
+            "Yêu cầu chỉnh tiếp trong cùng hội thoại."
+          ]
+        },
+        {
+          "label": "Ưu điểm",
+          "title": "Làm việc local hoặc cloud",
+          "text": "Sửa nhanh trên máy khi cần tương tác. Giao tác vụ dài lên cloud, quay lại review.",
+          "points": [
+            "Sửa nhanh trên máy khi cần tương tác.",
+            "Giao tác vụ dài lên cloud, quay lại review."
+          ]
+        },
+        {
+          "label": "Model",
+          "title": "GPT-6 Astra",
+          "text": "Tác vụ khó, nhiều bước và cần suy luận sâu.",
+          "detail": "gpt-6-astra"
+        },
+        {
+          "label": "Model",
+          "title": "GPT-6.1 Sol",
+          "text": "Công việc phức tạp, kéo dài; chi phí thấp hơn Astra.",
+          "detail": "gpt-6.1-sol"
+        },
+        {
+          "label": "Model",
+          "title": "GPT-6 Luna",
+          "text": "Tác vụ rõ phạm vi, lặp lại và cần hiệu quả.",
+          "detail": "gpt-6-luna"
+        }
+      ],
+      "minutes": 4,
+      "note": "Model tùy gói, ứng dụng, đăng nhập và đợt triển khai. Enterprise/Edu có thể cần quản trị viên bật.",
+      "objective": "Nhận biết ưu điểm Codex và vai trò của Astra, Sol, Luna.",
+      "verify": "Chọn model phù hợp tác vụ từ danh sách thực tế trong tài khoản.",
+      "visualConcept": "Toàn slide theo phong cách Codex: nền graphite gần đen, chữ trắng, accent mint, nhãn monospace và đường kẻ mảnh. Ưu điểm bên trái; danh sách Astra, Sol, Luna bên phải. Không khung EIU hoặc viền vàng. Nguồn chính thức kiểm tra 15/10/2026. Bỏ toàn bộ link hiển thị và tiêu đề/ngày snapshot của phần model. Cân giữa hai cột; tên model lớn: Antigravity chuyển sắc xanh–tím và nổi nhẹ; Codex ánh mint theo nhịp với cursor terminal. Tắt animation khi reduced motion. Cột trái: mô tả một dòng; ba ưu điểm trong khung riêng có badge 01–03, tiêu đề một dòng, mô tả hai ý trên hai dòng có chủ đích. Antigravity dùng khung trắng/xanh–tím, Codex khung graphite viền mint. Không cắt chữ hoặc ngắt cụm nghĩa.",
+      "layoutNumber": 9
+    },
+    {
+      "section": 1,
+      "number": 12,
+      "layoutNumber": 26,
+      "title": "Claude",
+      "visual": "git-intro-ai-claude",
+      "minutes": 4,
+      "message": "Đọc ngữ cảnh, lập kế hoạch và sửa mã trong VS Code.",
+      "cards": [
+        {
+          "label": "Ưu điểm",
+          "title": "Hiểu ngữ cảnh dự án",
+          "text": "",
+          "points": [
+            "Đính kèm file bằng @ và vùng mã chọn.",
+            "Trao đổi ngay trong editor."
+          ]
+        },
+        {
+          "label": "Ưu điểm",
+          "title": "Lập kế hoạch trước khi sửa",
+          "text": "",
+          "points": [
+            "Xem và góp ý kế hoạch trước khi làm.",
+            "Chọn chế độ quyền phù hợp tác vụ."
+          ]
+        },
+        {
+          "label": "Ưu điểm",
+          "title": "Review từng thay đổi",
+          "text": "",
+          "points": [
+            "Đối chiếu mã gốc và bản sửa qua diff.",
+            "Chấp nhận hoặc yêu cầu chỉnh tiếp."
+          ]
+        },
+        {
+          "label": "Model",
+          "title": "Claude Sonnet",
+          "text": "Cân bằng cho công việc phát triển hằng ngày.",
+          "detail": "sonnet"
+        },
+        {
+          "label": "Model",
+          "title": "Claude Opus",
+          "text": "Dành cho tác vụ phức tạp, cần suy luận sâu.",
+          "detail": "opus"
+        },
+        {
+          "label": "Model",
+          "title": "Claude Haiku",
+          "text": "Nhanh, hiệu quả với tác vụ đơn giản.",
+          "detail": "haiku"
+        }
+      ],
+      "note": "Model và hạn mức tùy tài khoản, nhà cung cấp và chính sách tổ chức. Kiểm tra danh sách trong model picker.",
+      "objective": "Nhận biết Claude Code trong VS Code và chọn model theo tác vụ.",
+      "verify": "Nêu cách đính kèm ngữ cảnh, xem kế hoạch và review diff.",
+      "visualConcept": "Dùng chung logic và lưới thiết kế của Antigravity/Codex: logo float, ba khung ưu điểm bên trái, ba họ model bên phải. Claude dùng nền kem ấm, accent terracotta. Hai dòng hero có chủ đích, mỗi ý một dòng; reduced motion dừng hiệu ứng. Nguồn: https://code.claude.com/docs/en/vs-code ; https://code.claude.com/docs/en/model-config (17/10/2026)."
+    },
+    {
+      "section": 1,
+      "number": 13,
+      "title": "Lab 3",
+      "minutes": 1,
+      "message": "Thực hành thiết kế website và đẩy mã nguồn lên GitHub.",
+      "cards": [],
+      "visual": "lab-divider",
+      "note": "Mở đầu Lab 3: thực hành thiết kế website, kiểm tra trên máy và đẩy mã nguồn lên GitHub.",
+      "verify": "Website chạy được và mã nguồn được lưu trên GitHub.",
+      "objective": "Thực hành thiết kế website và đẩy mã nguồn lên GitHub.",
+      "visualConcept": "Theo mẫu Lab người dùng cung cấp: nền xanh navy, khung bo góc viền vàng mờ, nhãn khóa học vàng, Lab 3 màu trắng cỡ lớn, mô tả xám sáng, các vòng tròn và đường cong nét đứt trang trí. Animation: vòng nét đứt xoay chậm, vòng đồng tâm co giãn lệch nhịp, nét đứt chạy dọc đường cong, điểm sáng và vòng dưới trôi nhẹ. Lab 3 nhấn bằng phóng nhẹ 2.5%, ánh vàng và gạch chân sáng theo nhịp 4.2 giây; hỗ trợ prefers-reduced-motion.",
+      "layoutNumber": 10
+    },
+    {
+      "section": 1,
+      "number": 14,
+      "title": "Cài trợ lý AI trong VS Code",
+      "visual": "git-intro-ai-setup",
+      "message": "Cài extension từ bảng Extensions, rồi đăng nhập và mở project để bắt đầu.",
+      "cards": [
+        {
+          "title": "Cài Codex",
+          "text": "Mở Extensions bằng Ctrl+Shift+X. Tìm Codex, kiểm tra nhà phát hành OpenAI rồi chọn Install.",
+          "detail": "Click icon Codex trong vùng chat của VS Code, rồi đăng nhập bằng tài khoản ChatGPT.",
+          "logo": "AI Codex",
+          "points": [
+            "Mở được bảng chat Codex trong VS Code.",
+            "Hoàn tất đăng nhập trước khi gửi yêu cầu."
+          ],
+          "summary": [
+            "Tìm Codex của OpenAI.",
+            "Chọn Install.",
+            "Mở icon Codex trong vùng chat.",
+            "Đăng nhập tài khoản ChatGPT."
+          ]
+        },
+        {
+          "title": "Cài Antigravity",
+          "text": "Trong Extensions, tìm Google Antigravity. Kiểm tra nhà phát hành Google rồi chọn Install.",
+          "detail": "Mở icon Antigravity ở Activity Bar, chọn Sign In và hoàn tất đăng nhập tài khoản Google. Thực hiện phần thiết lập xuất hiện trong extension.",
+          "logo": "AI Antigravity",
+          "points": [
+            "Mở được bảng chat Antigravity trong VS Code.",
+            "Hoàn tất đăng nhập và thiết lập ban đầu."
+          ],
+          "summary": [
+            "Tìm Google Antigravity.",
+            "Kiểm tra nhà phát hành Google.",
+            "Chọn Install, mở Antigravity.",
+            "Đăng nhập tài khoản Google."
+          ]
+        },
+        {
+          "title": "Cài Claude",
+          "logo": "AI Claude Code",
+          "text": "Trong Extensions, tìm Claude Code. Kiểm tra nhà phát hành Anthropic rồi chọn Install.",
+          "summary": [
+            "Tìm Claude Code.",
+            "Nhà phát hành: Anthropic.",
+            "Chọn Install để cài extension."
+          ]
+        }
+      ],
+      "minutes": 5,
+      "note": "Nhiều agent cùng sửa các file trong một thư mục có thể ghi đè thay đổi hoặc tạo xung đột mã nguồn. Khi đổi trợ lý, dừng lượt đang chạy và xem lại diff trước.",
+      "objective": "Cài extension từ bảng Extensions, rồi đăng nhập và mở project để bắt đầu.",
+      "verify": "Cài extension và đăng nhập; chỉ một trợ lý/model sửa project tại một thời điểm.",
+      "visualConcept": "Bước chung Mở Extensions ở phía trên; ba khung kem Codex, Antigravity, Claude ngang hàng. Logo 56px, tiêu đề 26px, hướng dẫn 20px chia dòng theo bước. Claude chỉ hướng dẫn cài extension chính chủ Anthropic, không thêm CLI hay đăng nhập. Giữ lưu ý bên dưới và reduced motion.",
+      "layoutNumber": 11
+    },
+    {
+      "section": 1,
+      "number": 15,
+      "layoutNumber": 29,
+      "title": "AI Agent · chọn mức quyền thực thi",
+      "visual": "git-intro-agent-permissions",
+      "minutes": 5,
+      "message": "Bạn giao việc; chế độ bạn chọn quyết định AI được tự làm đến đâu và khi nào cần hỏi.",
+      "cards": [
+        {
+          "title": "Codex",
+          "logo": "AI Codex",
+          "text": "IDE: menu quyền dưới ô chat. CLI: /permissions.",
+          "modes": [
+            {
+              "title": "Ask for approval",
+              "text": "Tự sửa và chạy trong dự án. Cần thêm quyền thì hỏi bạn."
+            },
+            {
+              "title": "Approve for me · Auto-review",
+              "text": "AI tự xem xét yêu cầu cấp quyền thay bạn; phạm vi làm việc giữ nguyên."
+            },
+            {
+              "title": "Full access",
+              "text": "AI được truy cập file và mạng rộng hơn, ít phải dừng hỏi quyền.",
+              "wide": true
+            },
+            {
+              "title": "Custom (config.toml)",
+              "text": "Bạn tự đặt giới hạn: chỉ đọc, được sửa gì và khi nào phải hỏi."
+            }
+          ],
+          "points": [
+            "Trong IDE: mở menu quyền ở bên dưới ô chat.",
+            "Chọn chế độ phù hợp với công việc bạn muốn AI làm.",
+            "Nếu dùng CLI: nhập /permissions để mở phần chọn quyền."
+          ]
+        },
+        {
+          "title": "Antigravity",
+          "logo": "AI Antigravity",
+          "text": "Settings → General / Projects → Permission Settings; Windows: Terminal execution.",
+          "modes": [
+            {
+              "title": "Default",
+              "text": "AI tự làm trong vùng cho phép; muốn làm ngoài vùng đó thì hỏi bạn."
+            },
+            {
+              "title": "Request Review",
+              "text": "AI hỏi trước khi chạy lệnh, trừ những lệnh bạn đã cho phép."
+            },
+            {
+              "title": "Turbo / Turbo mode",
+              "text": "AI tự chạy lệnh, truy cập file và mạng rộng hơn; vẫn theo quy tắc đã đặt.",
+              "wide": true
+            },
+            {
+              "title": "Always Proceed · Windows",
+              "text": "AI tự chạy lệnh Terminal. Quyền truy cập ngoài dự án được cài riêng."
+            }
+          ],
+          "points": [
+            "Mở Settings → General / Projects → Permission Settings.",
+            "Chọn Default, Request Review hoặc Turbo.",
+            "Trên Windows: chọn chính sách chạy lệnh tại Terminal execution; quyền truy cập ngoài thư mục dự án được cài riêng."
+          ]
+        },
+        {
+          "title": "Claude Code",
+          "logo": "AI Claude Code",
+          "text": "Chọn mode dưới ô chat VS Code; Bypass cần bật trong Settings.",
+          "modes": [
+            {
+              "title": "Manual",
+              "text": "Bạn duyệt các thao tác cần quyền trước khi AI thực hiện."
+            },
+            {
+              "title": "Edit automatically",
+              "text": "AI tự sửa file; khi chạy một số lệnh vẫn cần bạn đồng ý."
+            },
+            {
+              "title": "Plan",
+              "text": "AI đọc và đề xuất cách làm, chưa chỉnh sửa mã nguồn."
+            },
+            {
+              "title": "Auto",
+              "text": "AI tự đánh giá thao tác để duyệt, giảm số lần hỏi bạn."
+            },
+            {
+              "title": "Bypass permissions",
+              "text": "AI bỏ qua phần lớn lần hỏi quyền và tự làm; dùng trong môi trường cô lập.",
+              "wide": true
+            }
+          ],
+          "points": [
+            "Trong VS Code: bấm phần chọn mode bên dưới ô chat.",
+            "Chọn Manual, Edit automatically, Plan hoặc Auto.",
+            "Để hiện Bypass permissions: bật Allow dangerously skip permissions trong Settings của extension."
+          ]
+        }
+      ],
+      "note": "Chỉ là slide mô tả, không thay đổi quyền thực tế của công cụ. Đối chiếu tài liệu chính thức ngày 20/10/2026. Codex: https://learn.chatgpt.com/docs/permission-modes ; https://learn.chatgpt.com/docs/agent-approvals-security ; https://learn.chatgpt.com/docs/permissions . UI hiện tại Ask for approval / Approve for me / Full access / Custom; phiên bản cũ có thể dùng Auto, Agent (full access), Read-only. Auto-review là đổi người duyệt, không mở rộng sandbox. Full access vẫn chịu yêu cầu quản trị và quyền hệ điều hành. Antigravity: https://www.antigravity.google/docs/permissions ; https://www.antigravity.google/docs/settings ; https://www.antigravity.google/docs/sandbox . Preset Default, Request Review, Turbo theo docs hiện tại; Windows có Terminal execution policy và Outside of folder file access riêng. Always Proceed chỉ mô tả tự chạy lệnh; không đồng nghĩa tự cấp quyền ngoài project. Rule Deny/Ask/Allow vẫn có thể hạn chế Turbo. Các UI cũ có thể ghi Turbo mode, Require Review, Proceed in Sandbox hoặc Full machine. Claude: https://code.claude.com/docs/en/permission-modes . VS Code hiển thị Manual (default), Edit automatically (acceptEdits), Plan (plan), Auto (auto), Bypass permissions (bypassPermissions). dontAsk là chế độ CLI: từ chối tác vụ chưa được cho phép thay vì hỏi, không phải cấp toàn quyền. Auto phụ thuộc phiên bản, model và chính sách; Bypass cần Allow dangerously skip permissions trong extension Settings, vẫn còn ngoại lệ và không thay quyền OS/GitHub. Không thêm cờ CLI để vô hiệu hóa quyền; người học chọn mức phù hợp và vẫn xem diff, kết quả test/build trước commit/push.",
+      "objective": "Nhận biết các chế độ cho AI sửa file, chạy lệnh và tự duyệt; phân biệt Auto-review/Auto với quyền truy cập rộng.",
+      "verify": "Chỉ đúng nơi chọn chế độ trong mỗi công cụ và giải thích Full access, Turbo, Bypass không thay quyền GitHub hoặc xác thực.",
+      "visualConcept": "Ba cột kem có header icon AI lớn 58px trong nút 76px, tên AI không có chú thích. Bấm icon mở popup hướng dẫn chọn mode, đóng bằng nút, Escape hoặc nền và trả focus. Không hiện footer hướng dẫn hay link. Danh sách mode tận dụng chiều cao còn lại; Full access, Turbo và Bypass phóng nhẹ kèm viền sáng lệch nhịp. Icon tiếp tục nổi nhẹ. Tắt animation theo reduced motion; giữ font 16px và canvas 1280×720."
+    },
+    {
+      "section": 1,
+      "number": 16,
+      "title": "Project mẫu · Khởi tạo & Mở project",
+      "visual": "git-intro-starter",
+      "message": "Tải bộ mẫu Lumi Studio, giải nén rồi mở trong VS Code.",
+      "cards": [
+        {
+          "title": "Tải project mẫu",
+          "logo": "ZIP",
+          "text": "Bộ mã nguồn mẫu tinh gọn đã tích hợp sẵn AGENTS.md, mã nguồn Lumi Studio và kiểm tra tự động.",
+          "link": "/downloads/eiu-advertising-starter.zip",
+          "linkLabel": "Tải project .ZIP",
+          "points": [
+            "Mã nguồn Lumi Studio.",
+            "Có sẵn AGENTS.md.",
+            "Giải nén ZIP vào máy."
+          ]
+        }
+      ],
+      "minutes": 5,
+      "note": "Thao tác trên project quảng cáo đã mở; xác nhận kết quả trước khi tiếp tục.",
+      "objective": "Nắm vững cấu trúc prompt chuẩn để AI tạo web app và mở được project mẫu có sẵn AGENTS.md cho AI Agent.",
+      "verify": "Hiểu 4 thành phần thiết yếu của prompt và mở được project mẫu trong VS Code.",
+      "visualConcept": "Bỏ hero Lumi Studio. Hai cột cao 570px: prompt bên trái có ô sửa mô tả website, sao chép lấy nội dung mới nhất. Footer có 16 icon tròn không nhãn: VS Code, Claude, Codex, Antigravity và đủ 12 AI trong dải logo slide 6. Icon rơi, nảy, tách nhau khi chạm; rê chuột hoặc chạm hất lên rồi rơi xuống trong vùng riêng, dừng khi đứng yên. Nút tải mẫu có animation bên phải. Bốn thành phần có mô tả 18px. Giữ popup tải ZIP, cấu trúc dự án và reduced motion.",
+      "prompt": "Tạo một starter project hoàn chỉnh để thực hành workflow:\n\nGiai đoạn 1: VS Code → Node.js/npm → Git → GitHub\nGiai đoạn 2 (sau này): Supabase → Vercel\n\nYêu cầu:\n1. Sử dụng Next.js App Router, React, JavaScript, CSS thuần và npm, tương thích Node.js 24.\n2. Xây dựng website hiện đại, responsive, có giao diện đẹp, nội dung mẫu và các chức năng tương tác cơ bản.\n3. Dữ liệu tạm lưu bằng localStorage, chưa tích hợp database hoặc dịch vụ bên ngoài.\n4. Cấu trúc chuẩn gồm app/, components/, data/, lib/, tests/, public/, package.json, package-lock.json, .gitignore, AGENTS.md và README.md.\n5. Code sạch, dễ hiểu, ít dependencies, tách biệt giao diện, dữ liệu và logic, có unit tests.\n6. README tiếng Việt hướng dẫn đầy đủ quy trình Node.js/npm → Git → GitHub trên VS Code Windows CMD.\n7. Kiến trúc dễ mở rộng Supabase và Vercel sau này nhưng chưa tích hợp.\n8. Chạy test/build, sửa lỗi và đóng gói toàn bộ source thành file ZIP, loại trừ node_modules, .git, .next, .env và file thừa.\n9. Không thay đổi project hiện có, không tự push GitHub hoặc deploy.\nƯu tiên: Đơn giản, chuyên nghiệp, dễ thực hành, dễ mở rộng và tiết kiệm token. Thực hiện trực tiếp, chỉ báo kết quả, đường dẫn ZIP và cách chạy project.",
+      "layoutNumber": 12
+    },
+    {
+      "section": 1,
+      "number": 17,
+      "title": "Chạy app · mở bản thử nghiệm",
+      "visual": "git-intro-dev",
+      "message": "Trong VS Code: Terminal → New Terminal. Chạy từng lệnh, chờ xong rồi sang bước tiếp theo.",
+      "cards": [
+        {
+          "title": "Cài thư viện",
+          "logo": "Node.js",
+          "text": "Terminal phải ở folder có package.json.",
+          "code": "npm.cmd install"
+        },
+        {
+          "title": "Khởi động app",
+          "logo": "Node.js",
+          "text": "Chạy server phát triển trong cùng Terminal.",
+          "code": "npm.cmd run dev"
+        },
+        {
+          "title": "Chọn nơi mở app",
+          "logo": "Browser",
+          "text": "Chờ Terminal báo Ready, rồi chọn một cách bên dưới.",
+          "output": "Local: http://localhost:3000\n✓ Ready in ...",
+          "link": "http://localhost:3000",
+          "linkLabel": "Mở bằng trình duyệt",
+          "detail": "Thử tab, chọn gói, FAQ và form đăng ký; thu nhỏ cửa sổ để kiểm tra.",
+          "points": [
+            "Chrome · Edge · Cốc Cốc…",
+            "Giữ Ctrl và click vào http://localhost:3000"
+          ]
+        }
+      ],
+      "minutes": 8,
+      "note": "localhost:3000 là cổng mặc định cho dự án đầu tiên. Khi chạy thêm dự án song song, mở Terminal riêng, dùng cổng khác và truy cập đúng URL Terminal báo.",
+      "objective": "Trong VS Code: Terminal → New Terminal. Chạy từng lệnh, chờ xong rồi sang bước tiếp theo.",
+      "verify": "App hiện trong trình duyệt và các tương tác hoạt động.",
+      "visualConcept": "Luồng chạy app, cài thư viện và mở localhost:3000; nút Chạy nhiều dự án? mở popup với một ví dụ localhost:3001, lệnh có nút copy và hướng dẫn đổi cổng thành 3002 cho Terminal/project tiếp theo. Mỗi project dùng Terminal riêng. Popup đóng bằng nút, Escape hoặc backdrop và trả focus về nút.",
+      "layoutNumber": 13,
+      "multiProjectPopup": {
+        "buttonLabel": "Chạy nhiều dự án?",
+        "title": "Chạy nhiều dự án song song",
+        "message": "localhost:3000 là cổng mặc định cho dự án đầu tiên. Để mở dự án khác cùng lúc, mở Terminal mới tại đúng folder dự án đó và dùng một cổng riêng.",
+        "exampleLabel": "Ví dụ · dự án thứ hai",
+        "url": "http://localhost:3001",
+        "command": "npm.cmd run dev -- --port 3001",
+        "note": "Muốn chạy dự án tiếp theo? Mở Terminal mới trong folder dự án đó, đổi 3001 thành 3002 rồi chạy lại lệnh. Tiếp tục tăng cổng cho các dự án sau; mỗi Terminal giữ một app đang chạy."
+      }
+    },
+    {
+      "section": 1,
+      "number": 18,
+      "title": "Đổi text · tìm, sửa và xem ngay",
+      "visual": "git-intro-prompt-structure",
+      "message": "Với tiêu đề, tên thương hiệu hoặc nhãn nút, bạn có thể sửa trực tiếp trong VS Code.",
+      "cards": [
+        {
+          "title": "Tìm đoạn chữ",
+          "logo": "VS Code",
+          "text": "Nhập đoạn chữ muốn đổi vào ô Search."
+        },
+        {
+          "title": "Sửa nội dung",
+          "logo": "VS Code",
+          "text": "Thay text cũ bằng nội dung mới."
+        },
+        {
+          "title": "Lưu và xem lại",
+          "logo": "Browser",
+          "text": "Lưu file rồi refresh trang localhost đang mở."
+        }
+      ],
+      "minutes": 8,
+      "note": "Chỉ đổi phần chữ cần thiết. Với thay đổi giao diện lớn hơn, mô tả ý tưởng cho AI ở bước tiếp theo.",
+      "objective": "Với tiêu đề, tên thương hiệu hoặc nhãn nút, bạn có thể sửa trực tiếp trong VS Code.",
+      "verify": "Text mới hiện trên localhost sau khi lưu.",
+      "visualConcept": "Slide 15 hiện tại: bỏ chú thích dưới ba khung và dải ghi chú cuối slide. Ba bước cùng cao 360px; icon phía trên, tiêu đề một dòng, nhãn thao tác và mô tả căn hàng, căn giữa. Cả ba khung nền kem đồng nhất, tiêu đề navy và điểm nhấn vàng. Giữ font Inter, viền EIU, hướng dẫn Ctrl+Shift+F và Ctrl+S, không thêm ví dụ hoặc popup.",
+      "layoutNumber": 14
+    },
+    {
+      "section": 1,
+      "number": 19,
+      "title": "Bạn mô tả · AI thực hiện · Bạn quyết định",
+      "visual": "git-intro-ai-edit",
+      "message": "Bạn nêu yêu cầu, AI sửa và kiểm tra; bạn đánh giá kết quả trước khi đi tiếp.",
+      "cards": [
+        {
+          "title": "Bạn mô tả yêu cầu",
+          "logo": "VS Code",
+          "text": "Nêu kết quả mong muốn, chức năng cần có và những phần cần giữ.",
+          "points": [
+            "Mô tả kết quả mong muốn.",
+            "Nêu chức năng cần có, phần cần giữ."
+          ],
+          "detail": "Mô tả bằng ngôn ngữ tự nhiên: giao diện trông ra sao, người dùng làm gì và ứng dụng cần xử lý thế nào."
+        },
+        {
+          "title": "AI thực hiện thay đổi",
+          "logo": "AI Codex",
+          "text": "AI đọc project, sửa giao diện và logic xử lý, chạy kiểm tra rồi báo kết quả.",
+          "points": [
+            "Đọc project, sửa giao diện và logic.",
+            "Chạy kiểm tra, báo kết quả."
+          ],
+          "prompt": "Đổi website Lumi Studio thành trang workshop nhiếp ảnh “Light Lab”.\nDùng nền kem, chữ navy, điểm nhấn vàng; bố cục thoáng trên điện thoại.\nNút chính: “Đăng ký workshop”. Giữ tab, chọn gói, FAQ, form và cách lưu dữ liệu.\nHãy đọc project, sửa giao diện và logic liên quan; chạy kiểm tra, báo kết quả và phần chưa kiểm tra.\nDừng để tôi xem giao diện và thử chức năng. Tôi sẽ quyết định chỉnh tiếp hay sang bước kế tiếp."
+        },
+        {
+          "title": "Bạn kiểm tra & quyết định",
+          "logo": "Browser",
+          "text": "Xem giao diện, thử chức năng. Chưa đúng ý → chỉnh tiếp; hợp lý → sang bước kế tiếp.",
+          "points": [
+            "Xem giao diện, thử chức năng.",
+            "Chưa đúng ý → yêu cầu chỉnh tiếp.",
+            "Hợp lý → sang bước tiếp theo."
+          ],
+          "detail": "Bạn quyết định thay đổi đã hợp lý và chức năng đã đúng nhu cầu chưa. Phản hồi cụ thể cho AI nếu còn điểm cần sửa."
+        }
+      ],
+      "minutes": 12,
+      "note": "AI đảm nhiệm việc tìm file, sửa mã, điều chỉnh giao diện và logic xử lý, chạy kiểm tra và báo cáo. Người dùng đánh giá kết quả thực tế và quyết định chỉnh tiếp hay chuyển bước.",
+      "objective": "Phân biệt vai trò: bạn mô tả nhu cầu và quyết định; AI thực hiện thay đổi và kiểm tra kỹ thuật.",
+      "verify": "Tự xem giao diện, thử chức năng theo yêu cầu; xác nhận đã phù hợp hoặc gửi phản hồi để AI chỉnh tiếp.",
+      "visualConcept": "Cột trái rộng 420px, tiêu đề và từng bullet nằm trên một dòng; bước quyết định tách thành ba bullet. Prompt navy bên phải cho sửa toàn bộ và sao chép nội dung mới nhất, tắt spellcheck và nền xanh vùng chọn. Bốn icon Git, GitHub, VS Code, Node.js nền trong suốt ở góc dưới phải khung prompt, dùng chung vật lý rơi/nảy và rê chuột hất lên của slide 15; không che chữ, dừng theo reduced motion. Font Inter 18px, khung cao 490px. Giữ vai trò Bạn mô tả → AI thực hiện → Bạn kiểm tra và quyết định.",
+      "layoutNumber": 15
+    },
+    {
+      "section": 1,
+      "number": 20,
+      "title": "AI có thể tạo kết quả khác nhau",
+      "visual": "git-intro-model-outcomes",
+      "message": "Cùng một yêu cầu, mỗi model hoặc mỗi lượt chạy có thể cho một phương án khác.",
+      "cards": [
+        {
+          "title": "Kết quả có thể khác",
+          "text": "Bố cục, nội dung và cách viết mã có thể khác, kể cả khi dùng lại cùng một model.",
+          "points": [
+            "Bố cục, nội dung và cách viết mã có thể khác, kể cả khi dùng lại cùng một model."
+          ]
+        },
+        {
+          "title": "Tự sửa lỗi tùy model",
+          "text": "Một số model có thể tự tìm và sửa lỗi khi có công cụ và quyền phù hợp; không phải tất cả model đều làm được.",
+          "points": [
+            "Một số model có thể tự tìm và sửa lỗi khi có công cụ và quyền phù hợp.",
+            "Không phải tất cả model đều có thể tự sửa lỗi."
+          ]
+        },
+        {
+          "title": "AI vẫn có thể sai",
+          "text": "Tốc độ xử lý tùy AI model; chờ lâu thường gặp hơn ở free tier và ít gặp hơn với model mới. Dù nhanh, website vẫn có thể thiếu nội dung, hiểu sai yêu cầu hoặc còn lỗi chức năng.",
+          "points": [
+            "Tốc độ xử lý tùy AI model; chờ lâu thường gặp hơn ở free tier và ít gặp hơn với model mới.",
+            "Dù nhanh, website vẫn có thể thiếu nội dung, hiểu sai yêu cầu hoặc còn lỗi chức năng."
+          ]
+        }
+      ],
+      "minutes": 2,
+      "note": "",
+      "objective": "Biết kết quả và khả năng tự sửa của AI có thể khác nhau.",
+      "verify": "Biết kết quả và khả năng tự sửa của AI có thể khác nhau.",
+      "visualConcept": "Ba khung thông tin ngắn hiển thị trực tiếp; không popup, không giao nhiệm vụ kiểm thử.",
+      "layoutNumber": 16
+    },
+    {
+      "section": 1,
+      "number": 21,
+      "layoutNumber": 22,
+      "title": "Từ kiểm tra đến cập nhật GitHub",
+      "minutes": 2,
+      "message": "Quy trình thực tế",
+      "cards": [
+        {
+          "title": "Kiểm tra app",
+          "text": "Chạy test/build và thử phần vừa sửa.",
+          "logo": "Node.js"
+        },
+        {
+          "title": "Lưu bằng Git",
+          "text": "Xem diff, chọn thay đổi và commit.",
+          "logo": "Git"
+        },
+        {
+          "title": "Đưa lên GitHub",
+          "text": "Đẩy commit lên repository.",
+          "logo": "GitHub"
+        },
+        {
+          "title": "Cập nhật sau sửa",
+          "text": "Kiểm tra lại, commit và push bản mới.",
+          "logo": "Git"
+        }
+      ],
+      "visual": "git-intro-workflow-summary",
+      "note": "",
+      "objective": "Nắm quy trình kiểm tra ứng dụng, lưu phiên bản và cập nhật GitHub.",
+      "verify": "Giải thích được luồng kiểm tra → Git commit → GitHub push và lặp lại sau khi sửa.",
+      "visualConcept": "Centered animated heading, Inter 46px, navy, weight 800; preserve the four workflow steps and reduced-motion support."
+    },
+    {
+      "section": 1,
+      "number": 22,
+      "title": "Kiểm tra app · trước khi lưu phiên bản",
+      "visual": "git-intro-build",
+      "message": "Mở Terminal mới trong VS Code, chạy kiểm tra rồi đọc kết quả.",
+      "cards": [
+        {
+          "title": "Chạy test & build",
+          "logo": "Node.js",
+          "text": "Test kiểm tra chức năng; build kiểm tra việc đóng gói website. Test đạt thì tự chạy build.",
+          "code": "npm.cmd test && npm.cmd run build"
+        },
+        {
+          "title": "ĐẠT · chuyển sang lưu phiên bản",
+          "logo": "Git",
+          "text": "Ví dụ: 3 kiểm tra đạt, 0 lỗi. Build chạy đến cuối, hiện danh sách trang và không báo lỗi → sang Git commit.",
+          "code": "ℹ pass 3\nℹ fail 0\n✓ Compiled successfully\nRoute (app)"
+        },
+        {
+          "title": "LỖI · sửa rồi chạy lại",
+          "logo": "AI Codex",
+          "text": "Ví dụ: fail lớn hơn 0, hoặc build báo Error và kết thúc lỗi. Gửi lỗi cho AI sửa, rồi chạy lại; chưa commit.",
+          "code": "Test lỗi:  ℹ fail 1\nhoặc build lỗi:\nError: Module not found"
+        }
+      ],
+      "minutes": 12,
+      "note": "",
+      "objective": "Chạy test và build, phân biệt kết quả đạt hoặc lỗi trước khi lưu phiên bản.",
+      "verify": "Test đạt mới tự chạy build qua &&; nếu test hoặc build lỗi, nhờ AI sửa và chạy lại trước khi commit.",
+      "visualConcept": "Một khung lệnh test && build phía trên, có nút sao chép. Bên dưới là hai khung ví dụ đạt và lỗi cân đối ngang nhau; nhấn xanh và đỏ nhẹ. Không có bước dừng app hay mở bản đã build. Giữ nền kem, navy, viền vàng và chữ dễ đọc, không tràn khung.",
+      "layoutNumber": 17
+    },
+    {
+      "section": 1,
+      "number": 23,
+      "title": "Lưu phiên bản đầu tiên bằng Git",
+      "visual": "git-intro-initialize",
+      "message": "Thực hiện trong folder project đang mở. Git lưu một mốc để bạn có thể xem lại.",
+      "cards": [
+        {
+          "title": "1. Khởi tạo Git",
+          "logo": "Git",
+          "text": "Thành công: Git báo đã tạo kho lưu phiên bản và liệt kê các file chưa được theo dõi.",
+          "code": "git init -b main && git status"
+        },
+        {
+          "title": "2. Chọn file để lưu",
+          "logo": "Git",
+          "text": "Thành công: hiện danh sách file và số dòng thay đổi, sẵn sàng để lưu phiên bản.",
+          "code": "git add . && git diff --cached --stat"
+        },
+        {
+          "title": "3. Lưu phiên bản",
+          "logo": "Git",
+          "text": "Thành công: hiện mã phiên bản vừa lưu; working tree clean nghĩa là không còn thay đổi chưa lưu.",
+          "code": "git commit -m \"Save website\" && git status"
+        }
+      ],
+      "minutes": 6,
+      "note": "",
+      "objective": "Thực hiện trong folder project đang mở. Git lưu một mốc để bạn có thể xem lại.",
+      "verify": "File .env, node_modules và .next cần được loại trừ trong .gitignore.",
+      "visualConcept": "Một khung nền kem gom ba hàng gọn theo thứ tự 01 → 02 → 03. Mỗi hàng có số bước và tiêu đề bên trái; vùng lệnh navy cùng nút sao chép bên phải, dấu hiệu thành công nằm ngay dưới lệnh. Viền vàng nhẹ, góc bo đồng bộ, Inter dễ đọc. Giảm khoảng trống giữa tên bước và nội dung, không thêm thông tin riêng của project. Giữ nguyên lệnh CMD ghép &&, mỗi lệnh một dòng và không tràn khung.",
+      "layoutNumber": 18
+    },
+    {
+      "section": 1,
+      "number": 24,
+      "title": "Đưa mã nguồn lên GitHub",
+      "visual": "git-intro-publish",
+      "message": "Tạo repository trống, nối địa chỉ rồi gửi phiên bản đã lưu lên GitHub.",
+      "cards": [
+        {
+          "title": "Tạo repository",
+          "logo": "GitHub",
+          "text": "Đặt tên repo, chọn Public hoặc Private rồi Create.",
+          "link": "https://github.com/new",
+          "linkLabel": "Tạo repo trên GitHub"
+        },
+        {
+          "title": "Nối địa chỉ repo",
+          "logo": "Git",
+          "text": "Dán địa chỉ HTTPS của repository vừa tạo, rồi sao chép lệnh để kết nối.",
+          "code": "git remote add origin https://github.com/USERNAME/REPO.git && git remote -v"
+        },
+        {
+          "title": "Gửi mã nguồn",
+          "logo": "GitHub",
+          "text": "Chạy Push, đăng nhập nếu có yêu cầu.",
+          "code": "git push -u origin main && git status"
+        }
+      ],
+      "minutes": 7,
+      "note": "",
+      "objective": "Tạo repository trống, nối địa chỉ rồi gửi phiên bản đã lưu lên GitHub.",
+      "verify": "Push đưa mã nguồn lên GitHub. Bản app thử nghiệm vẫn chạy trên localhost.",
+      "visualConcept": "Giữ nguyên tiêu đề, câu dẫn, nội dung ba bước và câu lệnh. Ba khung kem viền vàng xếp dọc: tạo repository có nút Hướng dẫn bên phải; nối địa chỉ repo có ô URL HTTPS phía dưới hướng dẫn, preview lệnh và nút copy cạnh nhau; gửi mã nguồn có khung lệnh navy và copy bên phải. Không thêm số bước. Font Inter, tiêu đề 24px, nội dung 18px, lệnh Push 19px. Giữ popup, link GitHub, kiểm tra URL hợp lệ và snapshot sao chép; toàn bộ vừa canvas, không cuộn.",
+      "layoutNumber": 19
+    },
+    {
+      "section": 1,
+      "number": 25,
+      "title": "Chiều ngược lại · Pull hoặc Clone",
+      "visual": "git-intro-pull",
+      "message": "",
+      "cards": [
+        {
+          "title": "Pull bản mới về máy",
+          "text": "Chỉ Pull khi đã Commit phần cần giữ và working tree clean; lấy main sau cập nhật trên GitHub.",
+          "detail": "--ff-only dừng nếu lịch sử đã phân kỳ. Sau Pull, nếu package-lock.json thay đổi thì npm install; chạy lại test/build trước khi sửa tiếp.",
+          "logo": "Git",
+          "code": "git status\ngit switch main\ngit pull --ff-only origin main\ngit log -3 --oneline",
+          "summary": [
+            "Cập nhật repository local.",
+            "Kiểm tra trước khi Pull."
+          ]
+        },
+        {
+          "title": "Khi không Pull được",
+          "text": "Có file chưa Commit: Commit phần cần giữ trước. Lịch sử phân kỳ: dừng, xem log và nhờ hướng dẫn merge/rebase.",
+          "detail": "Nếu có conflict, chọn nội dung cần giữ, bỏ dấu conflict, test rồi Commit. Không reset/force hoặc ghi đè file để né lỗi.",
+          "logo": "Git",
+          "code": "git status\ngit log --oneline --graph --all -10",
+          "summary": [
+            "Đọc trạng thái và lịch sử.",
+            "Xử lý khác biệt trước."
+          ]
+        },
+        {
+          "title": "Clone trên máy mới",
+          "text": "Mở Terminal ở folder cha. Nhập URL GitHub và tên thư mục, rồi sao chép lệnh để Clone và mở project.",
+          "detail": "Clone tải code và lịch sử, tự nối origin. Repo private cần quyền và xác thực; sau đó npm install → npm run dev.",
+          "logo": "GitHub",
+          "code": "git clone https://github.com/USERNAME/eiu-advertising-starter.git\ncd eiu-advertising-starter\ngit remote -v\nnpm install\nnpm run dev",
+          "summary": [
+            "Tải repo trên máy mới.",
+            "Cài thư viện và chạy app."
+          ]
+        }
+      ],
+      "minutes": 7,
+      "note": "Thao tác trên project quảng cáo đã mở; xác nhận kết quả trước khi tiếp tục.",
+      "objective": "Đã có repo local thì Pull; máy mới chưa có repo thì Clone.",
+      "verify": "Đã có repo local thì Pull; máy mới chưa có repo thì Clone.",
+      "visualConcept": "Giữ tiêu đề và không hiện câu dẫn. Hai khung Pull xếp dọc trong cột trái 460px; khung Clone rộng bên phải trải hai hàng, tổng cao 520px. Clone có hai ô URL GitHub HTTPS và tên thư mục; lệnh git clone chỉ rõ thư mục đích, cd dùng cùng tên, quote an toàn cho PowerShell. Preview và copy cập nhật theo dữ liệu, chỉ bật khi hợp lệ; thay dữ liệu tạo snapshot copy mới. Không hiện dòng nhắc nhập URL mặc định; vẫn báo lỗi dữ liệu sai. Tắt spellcheck bằng boolean và nền xanh vùng chọn. Font Inter, nền kem và khối lệnh navy; không tràn canvas.",
+      "layoutNumber": 21
+    },
+    {
+      "section": 1,
+      "number": 26,
+      "layoutNumber": 32,
+      "title": "Với sự phát triển của các mô hình GenAI hiện tại",
+      "visual": "git-intro-genai-purpose",
+      "minutes": 5,
+      "message": "Bạn chỉ cần hiểu rõ mình muốn gì",
+      "cards": [],
+      "prompt": "",
+      "note": "",
+      "objective": "Explain a clear purpose when working with GenAI.",
+      "verify": "Describe the intended outcome clearly.",
+      "visualConcept": "Title at top, centered Inter 46px navy, kept on one line; main statement on one line at 56px, with the gold purpose phrase stationary. A thin horizontal pencil underline draws left to right beneath only the purpose phrase, holds, fades and repeats every 4.2 seconds. No circle and no text float. Keep the 15 AI icons bouncing in a staggered horizontal row; reduced motion shows a static underline and static icons. Preserve all other slides and display binding."
+    },
+    {
+      "section": 1,
+      "number": 27,
+      "layoutNumber": 28,
+      "title": "Bạn ra yêu cầu · AI tạo thành phẩm",
+      "visual": "git-intro-agent-full-flow",
+      "minutes": 5,
+      "message": "Từ yêu cầu rõ ràng đến website đã kiểm tra và mã nguồn trên GitHub.",
+      "cards": [
+        {
+          "title": "Bạn ra yêu cầu",
+          "text": "Nêu mục tiêu cần đạt",
+          "detail": "Chỉ rõ repo và nhánh",
+          "points": [
+            "“Commit rồi push”"
+          ]
+        },
+        {
+          "title": "Kiểm tra & sửa lỗi",
+          "logo": "Node.js",
+          "text": ""
+        },
+        {
+          "title": "Lưu lên GitHub",
+          "logo": "Git",
+          "text": ""
+        },
+        {
+          "title": "Nhận mã & chạy app",
+          "logo": "GitHub",
+          "text": ""
+        },
+        {
+          "title": "Sản phẩm hoàn chỉnh",
+          "text": "Website đã kiểm tra",
+          "detail": "Mã nguồn trên GitHub",
+          "points": [
+            "Bạn xem và nghiệm thu"
+          ]
+        }
+      ],
+      "prompt": "",
+      "note": "Xác minh 21/10/2026: https://git-scm.com/docs/git-push và https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide . Git push cập nhật remote từ lịch sử local; không tự tạo commit từ working tree. Không tìm thấy bằng chứng chính thức cho quy luật model mạnh thường tự commit còn model thấp không làm; đây không phải kết luận so sánh đã kiểm chứng. Hành vi agent phụ thuộc ngữ cảnh, chỉ dẫn, công cụ và quyền. Ví dụ trên là prompt gửi AI, không thực thi Git. AI có thể hỗ trợ các thao tác của slide 22–26 khi có đủ công cụ/quyền; người học vẫn xác thực và đánh giá kết quả.",
+      "objective": "Hiểu luồng người dùng ra yêu cầu, AI kiểm tra/sửa app, lưu và đồng bộ mã nguồn, rồi bàn giao sản phẩm để nghiệm thu.",
+      "verify": "Nêu được ba nhóm việc AI có thể xử lý và đầu ra cần kiểm tra.",
+      "visualConcept": "Một flow ngang: người dùng (icon users) → khối AI → sản phẩm hoàn chỉnh (minh họa trình duyệt có dấu kiểm). Khối AI navy có ba hàng kem tổng hợp slide 22–26: kiểm tra/sửa lỗi, lưu lên GitHub, nhận mã/chạy app. Mũi tên nối rõ chiều, chuyển động nhẹ opacity/transform và reduced motion. Cụm nội dung ngắn không xuống dòng vụn; tiêu đề sản phẩm chủ đích chia hai dòng. Không thêm footer, không prompt input hay nút copy; giữ EIU kem–navy–vàng và canvas 1280×720."
+    },
+    {
+      "section": 1,
+      "number": 28,
+      "layoutNumber": 31,
+      "adminOnly": true,
+      "title": "Thực hành thiết kế tự do với AI",
+      "minutes": 15,
+      "message": "Áp dụng AI để tự do thiết kế một website theo ý tưởng của bạn trong VS Code.",
+      "cards": [],
+      "visual": "ai-free-design-practice",
+      "note": "Slide chỉ dành cho admin. Bộ đếm bắt đầu khi bấm Bắt đầu; hỗ trợ tạm dừng, tiếp tục và đặt lại thời lượng đã chọn (1–45 phút). Hết giờ: 96 icon AI/công cụ bung ra phủ kín mặt đồng hồ rồi đứng yên. Đặt lại xóa các icon.",
+      "objective": "Áp dụng AI để hiện thực hóa ý tưởng thiết kế website.",
+      "verify": "Hoàn thành một bản thiết kế thử nghiệm trong VS Code.",
+      "visualConcept": "Đồng bộ slide 20: nền kem, chữ navy, viền vàng mảnh và cạnh trái vàng 4px, góc bo 24px, không gradient/shadow nặng. Câu dẫn phía trên; ba thẻ AI bên trái và đồng hồ 128px bên phải. Bỏ AI DESIGN LAB và hàng icon công cụ bên dưới. 96 icon bung từ giữa mặt đồng hồ ra lưới chồng kín khung khi hết giờ, dừng hẳn và giữ nguyên; nút điều khiển nằm ngoài lớp icon. Đặt lại xóa icon. Chỉ transform/opacity một lượt, giải phóng animation khi xong, reduced motion fade tại chỗ. Chỉ admin thấy slide."
+    },
+    {
+      "section": 1,
+      "number": 29,
+      "layoutNumber": 31,
+      "title": "Chia sẻ bài làm với giảng viên",
+      "visual": "git-intro-submission",
+      "minutes": 5,
+      "message": "Dán link HTTPS của website hoặc bản demo để giảng viên xem bài.",
+      "cards": [],
+      "note": "Giao diện tái sử dụng ShowcaseSlide của Applied Agentic AI, gắn theo sectionId/courseId thực tế trong viewer. Form dùng danh tính phiên học từ server, lưu nguyên tử vào access_audit_logs của Supabase cùng thông tin course/section và link. Không thực thi mạng bên trong JS sandbox. Bảng được tải bởi thành phần React có xác thực; admin có thể ẩn cục bộ mà bài vẫn được giữ để export.",
+      "objective": "Nộp link bài làm đúng course và section, dùng thông tin học viên đã đăng nhập.",
+      "verify": "Gửi link HTTPS và thấy bài xuất hiện trên bảng; admin xuất được học viên và bài làm theo course/section.",
+      "visualConcept": "Slide 29 sau hướng dẫn localhost. Dùng nguyên logic bảng chia sẻ, form nộp HTTPS, tự lấy tên/email, tải lại, ẩn bài cho admin và giữ dữ liệu để export. Native ShowcaseSlide hiển thị trong viewer thay placeholder cùng tỷ lệ16:9; placeholder vẫn có nội dung dễ hiểu khi tải JS/offline. Phần nhập liệu Section1 tắt spellcheck và selection trong suốt.",
+      "guideSlide": {
+        "section": 1,
+        "number": 29,
+        "layoutNumber": 30,
+        "title": "Chia sẻ localhost · lưu ý rủi ro Public",
+        "visual": "git-intro-localhost-share",
+        "minutes": 5,
+        "message": "Gửi link demo qua Ports của VS Code. Chỉ bật Public khi đã kiểm tra nội dung app.",
+        "cards": [
+          {
+            "title": "Chạy app",
+            "logo": "Node.js",
+            "text": "Xem cổng trong Terminal, ví dụ 3000.",
+            "code": "npm.cmd run dev"
+          },
+          {
+            "title": "Mở Ports",
+            "logo": "VS Code",
+            "text": "Ctrl+Shift+P → Ports: Focus on Ports View",
+            "detail": "Forward a Port → nhập cổng; đăng nhập nếu cần."
+          },
+          {
+            "title": "Bật Public và gửi link",
+            "logo": "Browser",
+            "text": "Chuột phải cổng → Port Visibility → Public.",
+            "detail": "Copy Forwarded Address rồi gửi link demo."
+          },
+          {
+            "title": "PUBLIC = CÓ RỦI RO",
+            "text": "Ai có link đều vào được app.",
+            "detail": "Link có thể bị chuyển tiếp cho người lạ.",
+            "summary": [
+              "Chỉ dùng dữ liệu giả khi demo.",
+              "Không chia sẻ dữ liệu nhạy cảm.",
+              "Xong demo: dừng chuyển tiếp."
+            ],
+            "modes": [
+              {
+                "title": "Lộ dữ liệu",
+                "text": "Dữ liệu app hiển thị có thể bị xem, tải về."
+              },
+              {
+                "title": "Lạm dụng API",
+                "text": "Có thể bị lạm dụng nếu thiếu phân quyền."
+              }
+            ],
+            "points": [
+              "Mở tab Ports ở bảng phía dưới VS Code.",
+              "Chuột phải cổng đang chia sẻ, ví dụ 3000.",
+              "Chọn Stop Forwarding Port; cổng sẽ rời danh sách."
+            ]
+          }
+        ],
+        "note": "Xác minh 21/10/2026: https://code.visualstudio.com/docs/debugtest/port-forwarding . Port Forwarding có sẵn trong VS Code qua Microsoft dev tunnels, không cần extension. Chạy app ở local, Ports: Focus on Ports View, Forward a Port, đăng nhập GitHub nếu cần và nhập đúng port ứng dụng. Mặc định Private yêu cầu cùng tài khoản; đổi Port Visibility > Public để người có link truy cập không đăng nhập. Không chia sẻ dịch vụ hoặc dữ liệu nhạy cảm qua cổng Public. Đây là hướng dẫn, không bật tunnel thực tế. Giữ app, VS Code, máy tính và kết nối internet trong buổi demo; dừng chuyển tiếp khi xong. Có thể kiểm tra link bằng điện thoại dùng mạng di động hoặc cửa sổ riêng tư. Port 3000 chỉ là ví dụ, lấy port thực tế trong Terminal. Link demo không thay thế hosting lâu dài. Redesign nhấn rủi ro: nguồn VS Code xác nhận ai có link Public đều truy cập được dịch vụ, khuyên tránh dữ liệu bí mật/dịch vụ không an toàn. Hai hệ quả về dữ liệu app hiển thị và API thiếu phân quyền là suy luận theo phạm vi dịch vụ được đưa ra ngoài; không khẳng định toàn bộ máy, source code hay file .env tự bị công khai. Public bỏ đăng nhập của tunnel, không tự vô hiệu hóa đăng nhập/phân quyền riêng của app. Xác minh nhãn Stop Forwarding Port và hành vi đóng tunnel: https://github.com/microsoft/vscode/blob/main/src/vs/workbench/contrib/remote/browser/tunnelView.ts . Nút Cách dừng chỉ mở hướng dẫn, không tác động kết nối thật.",
+        "objective": "Biết chia sẻ app local qua Ports và hiểu rủi ro khi Public bỏ lớp đăng nhập của tunnel.",
+        "verify": "Nêu được ai truy cập được link Public, hai rủi ro ở ứng dụng và cách dừng chia sẻ.",
+        "visualConcept": "Hai cột EIU trên canvas 1280×720: ba bước chia sẻ ngắn bên trái (khung kem, icon, lệnh copy), khung rủi ro lớn navy bên phải. Tiêu đề cảnh báo màu coral, icon tam giác và nhãn Public; câu Ai có link đều vào được app là điểm nhấn 28px. Hai rủi ro cụ thể và hai hành động giảm rủi ro nằm trong cùng khung. Bỏ bảng Ports minh họa và nội dung phụ. Chữ lớn, từng câu giữ dòng hoàn chỉnh; không footer, không cuộn. Không thay thứ tự slide hoặc tạo tunnel thật. Icon cảnh báo và tiêu đề PUBLIC = CÓ RỦI RO dùng đỏ #ff8178, chớp nhẹ bằng opacity 0.58–1 theo chu kỳ 2.8 giây ease-in-out. Giữ chữ/icon đứng yên, không ẩn hẳn; prefers-reduced-motion giữ tĩnh ở opacity 1. Khung cảnh báo nhấn icon tam giác 44px trong badge 64px, giữ nhịp đỏ đã có. Hai hàng rủi ro có icon database/download và shield/code 30px trong badge 48px, tiêu đề vàng 20px và mô tả 18px. Khung cuối chuyển thành ba bullet points HTML ul/li, chữ không ngắt dòng vụn. Nút Cách dừng nằm cạnh bullet cuối, mở popup ba bước dừng Ports; hỗ trợ Escape, backdrop, nút đóng, focus trap và trả focus về nút. Icon cảnh báo 50px/badge72; icon dữ liệu/API 36px trên badge kem56, viền vàng và nét đỏ tương phản rõ. Giữ nhịp đỏ nhẹ và reduced motion. Ba icon trong khung rủi ro chuyển động riêng bằng transform theo chu kỳ 3.4 giây, lệch pha 0/−1.1/−2.2 giây: icon tam giác nghiêng ±5°, nhấc 3px/phóng 6%; dữ liệu và API nghiêng ±4°, nhấc 3px/phóng 8%. Badge và chữ đứng yên; giữ nhịp đỏ hiện có, tắt toàn bộ khi reduced motion."
+      }
+    },
+    {
+      "section": 1,
+      "number": 30,
+      "layoutNumber": 33,
+      "title": "Quiz time!",
+      "minutes": 5,
+      "message": "10 câu hỏi ôn tập Section 1",
+      "cards": [],
+      "visual": "git-intro-section-quiz",
+      "note": "Native authenticated quiz uses the same QuizSlide UI as Applied Agentic AI, with a dedicated course/section-scoped endpoint. Admin and section teachers can open it; learners complete ten questions, receive a score and submit feedback. Scores are graded on the server and saved with course, section and signed learner identity.",
+      "objective": "Review the key concepts from Section 1.",
+      "verify": "Complete ten questions and save the result and feedback.",
+      "visualConcept": "Reuse the Applied Agentic AI native quiz interface. Waiting screen before opening, teacher launch and completion list, learner multiple choice, score and inline feedback after completion. No API calls from the sandbox."
+    },
+    {
+      "section": 2,
+      "number": 1,
+      "title": "Triển khai website & Lưu dữ liệu",
+      "minutes": 3,
+      "message": "Triển khai website với Vercel và lưu dữ liệu với Supabase.",
+      "cards": [
+        {
+          "title": "Triển khai",
+          "text": "Đưa website lên mạng với Vercel.",
+          "logo": "Vercel"
+        },
+        {
+          "title": "Lưu dữ liệu",
+          "text": "Lưu dữ liệu ứng dụng trong Supabase.",
+          "logo": "Supabase"
+        }
+      ],
+      "visual": "launch-cover",
+      "note": "",
+      "verify": "Website có URL truy cập và dữ liệu được lưu trong database.",
+      "objective": "Triển khai website với Vercel và lưu dữ liệu với Supabase.",
+      "visualConcept": "Cover đồng bộ Section 1: nền gradient navy, tiêu đề trắng–vàng Triển khai website & Lưu dữ liệu, subtitle Vercel · Supabase. Không có câu dẫn. Hai thanh Triển khai và Lưu dữ liệu bên trái được đôn lên, top 250px trong openingcopy. Hai logo Vercel/Supabase bên phải xoay đối diện 180 độ, chu kỳ 25 giây, counter-rotate giữ thẳng; reduced motion giữ hai vị trí tĩnh. Không Google Drive trên slide này. Inter, canvas 1280×720, không footer."
+    },
+    {
+      "section": 2,
+      "number": 2,
+      "title": "Mở lại project và chạy website",
+      "minutes": 5,
+      "message": "",
+      "cards": [
+        {
+          "title": "Mở folder trong VS Code",
+          "text": "Folder đã thực hành ở Section 1",
+          "logo": "VS Code"
+        },
+        {
+          "title": "Chạy trong Terminal",
+          "text": "npm run dev"
+        },
+        {
+          "title": "Mở website",
+          "text": "http://localhost:3000"
+        }
+      ],
+      "visual": "launch-local-flow",
+      "note": "Chỉ hướng dẫn mở lại folder và chạy dev server; không thêm yêu cầu test/build hoặc đối chiếu GitHub. Terminal phải ở folder chứa package.json. Nếu cổng 3000 đang được sử dụng, xem URL thực tế trong Terminal hoặc dừng dev server cũ trước khi chạy lại trên cổng 3000.",
+      "verify": "Website đã thực hành ở Section 1 mở được tại http://localhost:3000.",
+      "objective": "Mở đúng folder project trong VS Code và chạy npm run dev để truy cập http://localhost:3000.",
+      "visualConcept": "Flow ba icon ngang gọn, nền kem full frame không viền bao/bo góc/inset shadow. Tiêu đề căn giữa cả ngang và dọc trong vùng trống phía trên flow (header 300px). Ba bước thẳng hàng: mở folder VS Code → npm run dev kèm nút Sao chép ngay cạnh, dùng style vàng nổi và phản hồi Section 1 → http://localhost:3000. Không checklist hoặc khung kết quả. Inter, canvas 1280×720."
+    },
+    {
+      "section": 2,
+      "number": 3,
+      "title": "Supabase",
+      "minutes": 5,
+      "message": "",
+      "cards": [
+        {
+          "title": "Backend cho website.",
+          "label": "Bắt đầu từ dữ liệu.",
+          "logo": "Supabase",
+          "text": "Nền tảng PostgreSQL, sẵn các dịch vụ cho ứng dụng.",
+          "points": [
+            "Database · lưu và truy vấn dữ liệu",
+            "Auth · đăng ký, đăng nhập, phân quyền",
+            "Storage · lưu file; Realtime · cập nhật trực tiếp",
+            "Edge Functions · xử lý logic phía server"
+          ]
+        },
+        {
+          "title": "Free",
+          "label": "$0",
+          "points": [
+            "500 MB database · 2 project hoạt động",
+            "Tạm dừng sau 1 tuần không hoạt động"
+          ]
+        },
+        {
+          "title": "Pro",
+          "label": "Từ $25",
+          "points": [
+            "8 GB disk/project · backup hằng ngày",
+            "Phù hợp khi đưa ứng dụng vào sử dụng"
+          ]
+        },
+        {
+          "title": "Team",
+          "label": "Từ $599",
+          "points": [
+            "SSO Dashboard · quản lý quyền nhóm",
+            "Hỗ trợ ưu tiên và yêu cầu tuân thủ"
+          ]
+        }
+      ],
+      "visual": "launch-supabase-intro",
+      "note": "Xác minh 23/10/2026: https://supabase.com/ ; https://supabase.com/pricing ; https://supabase.com/docs/guides/platform/billing-on-supabase . Free: $0, 500 MB database, 2 active projects, pause after 1 week inactivity. Pro from $25/month, Team from $599/month. Giá subscription theo organization; compute/add-ons/overage có thể phát sinh, không hứa giá trọn gói. Enterprise báo giá riêng. Không thay kế hoạch tài khoản người học.",
+      "verify": "Supabase là nơi lưu và xử lý dữ liệu của ứng dụng.",
+      "objective": "Nhận biết Supabase cung cấp database, Auth, Storage, Realtime và Edge Functions; phân biệt các gói phổ biến.",
+      "visualConcept": "Theme Supabase graphite/emerald #3ECF8E, logo chính chủ nổi nhẹ, headline lớn, bốn bullet chức năng có icon bên trái; ba card giá Free/Pro/Team bên phải. Free được khoanh oval sáng chuyển động rõ hơn, dải tín hiệu nhỏ chạy ngang; reduced motion giữ tĩnh. Full frame, Inter, 1280×720, không viền ngoài hay footer. Không hiển thị link, ngày xác minh hoặc ghi chú chi phí. Oval nhấn gói miễn phí pulse/scale nhẹ 2 giây và nét sáng chạy quanh 3 giây; reduced motion giữ vòng tĩnh."
+    },
+    {
+      "section": 2,
+      "number": 4,
+      "title": "Vercel",
+      "minutes": 5,
+      "message": "",
+      "cards": [
+        {
+          "title": "Từ mã nguồn.",
+          "label": "Đến website online.",
+          "logo": "Vercel",
+          "text": "Nền tảng build, triển khai và phục vụ ứng dụng web.",
+          "points": [
+            "Git → deploy · cập nhật từ repository",
+            "Preview · xem thử từng phiên bản",
+            "CDN · phân phối nội dung toàn cầu",
+            "Functions · chạy logic phía server"
+          ]
+        },
+        {
+          "title": "Hobby",
+          "label": "$0",
+          "points": [
+            "Cho cá nhân, phi thương mại",
+            "Deploy từ Git · có giới hạn sử dụng"
+          ]
+        },
+        {
+          "title": "Pro",
+          "label": "Từ $20",
+          "points": [
+            "1 seat deploy · $20 usage credit/tháng",
+            "Cộng tác nhóm, dùng cho thương mại"
+          ]
+        },
+        {
+          "title": "Enterprise",
+          "label": "Báo giá riêng",
+          "points": [
+            "Kiểm soát truy cập, bảo mật nâng cao",
+            "SLA và hỗ trợ theo thỏa thuận"
+          ]
+        }
+      ],
+      "visual": "launch-vercel-intro",
+      "note": "Xác minh 23/10/2026: https://vercel.com/pricing ; https://vercel.com/docs/plans/pro-plan ; https://vercel.com/docs/plans/hobby ; https://vercel.com/docs/git . Pro platform fee $20/month includes 1 deploying seat and $20 usage credit. Additional deploying seats $20/month each; usage/add-ons extra. Hobby restricted to personal non-commercial use. Project của bạn trong khóa là bài demo học tập, không triển khai kinh doanh thật trên Hobby. Không nhầm gói Vercel hosting với v0.",
+      "verify": "Vercel build và phục vụ website; Supabase quản lý dữ liệu.",
+      "objective": "Nhận biết chức năng triển khai Vercel và phân biệt Hobby, Pro, Enterprise.",
+      "visualConcept": "Theme Vercel đen/trắng tối giản, lưới mảnh, logo tam giác trắng và typography lớn. Chức năng bên trái bằng bullet/icon, Hobby/Pro/Enterprise bên phải, Hobby được khoanh oval sáng chuyển động rõ hơn và logo float; reduced motion dừng hiệu ứng. Full frame, Inter, 1280×720, không viền ngoài hay footer. Không hiển thị link, ngày xác minh hoặc ghi chú chi phí. Oval nhấn gói miễn phí pulse/scale nhẹ 2 giây và nét sáng chạy quanh 3 giây; reduced motion giữ vòng tĩnh."
+    },
+    {
+      "section": 2,
+      "minutes": 6,
+      "visual": "launch-guide-supabase-setup",
+      "note": "Official references verified 2026-10-23: https://supabase.com/docs/guides/getting-started/quickstarts/nextjs ; https://supabase.com/docs/guides/getting-started/api-keys ; https://supabase.com/docs/guides/database/postgres/row-level-security ; https://vercel.com/docs/git/vercel-for-github ; https://vercel.com/docs/environment-variables . Next.js env placement verified in bundled documentation. Menu labels may vary with dashboard updates.",
+      "verify": "Đăng nhập Dashboard; có project của bạn và đúng URL/Publishable key.",
+      "objective": "Đăng ký Supabase, tạo organization và project, lấy URL cùng Publishable key.",
+      "visualConcept": "Expanded popup with original screenshot and numbered image markers, all three numbered parts visible together with bullet lists. No visible image caption; provenance kept in source metadata.",
+      "number": 5,
+      "title": "Supabase · đăng ký và thiết lập",
+      "message": "",
+      "cards": [
+        {
+          "title": "Đăng ký",
+          "text": "Đăng nhập bằng GitHub đã tạo ở Section 1.",
+          "logo": "Supabase"
+        },
+        {
+          "title": "Organization",
+          "text": "Tạo nơi quản lý project và chọn gói Free.",
+          "logo": "Supabase"
+        },
+        {
+          "title": "Project của bạn",
+          "text": "Đặt tên, tạo mật khẩu database và chọn region.",
+          "logo": "Supabase"
+        },
+        {
+          "title": "Project URL & key",
+          "text": "Lấy địa chỉ API và Publishable key để kết nối ứng dụng.",
+          "logo": "Supabase"
+        }
+      ],
+      "regionDetails": [
+        {
+          "section": 2,
+          "number": 0,
+          "minutes": 6,
+          "visual": "launch-guide-setup-detail",
+          "title": "Supabase · đăng ký bằng GitHub",
+          "message": "",
+          "cards": [
+            {
+              "title": "Mở trang đăng ký",
+              "points": [
+                "Mở trang đăng ký Supabase.",
+                "Dùng tài khoản GitHub đã tạo ở Section 1."
+              ]
+            },
+            {
+              "title": "Tiếp tục với GitHub",
+              "points": [
+                "Chọn Continue with GitHub.",
+                "Đăng nhập GitHub đã tạo; xác nhận cấp quyền nếu được hỏi."
+              ]
+            },
+            {
+              "title": "Hoàn tất tài khoản",
+              "points": [
+                "Đã có tài khoản: chọn đăng nhập bằng GitHub.",
+                "Vào Dashboard, sẵn sàng tạo organization và project."
+              ]
+            }
+          ],
+          "note": "Hướng dẫn đăng ký tài khoản nền tảng bằng GitHub, không phải cấu hình GitHub OAuth cho website. Nếu đã có tài khoản, đăng nhập bằng GitHub. Xác minh trang chính thức ngày 23/10/2026: https://supabase.com/dashboard/sign-up ; https://vercel.com/signup ; https://vercel.com/docs/plans/hobby . Tạo project Supabase và import repository của bạn ở các bước tiếp theo.",
+          "verify": "Supabase · đăng ký bằng GitHub",
+          "objective": "Supabase · đăng ký bằng GitHub",
+          "visualConcept": "Khung minh họa native bên trái, ba nhóm hướng dẫn đầy đủ bên phải; giữ cụm từ liền nghĩa.",
+          "referenceImage": {
+            "asset": "Supabase Signup Native",
+            "width": 600,
+            "height": 558,
+            "markers": []
+          }
+        },
+        {
+          "section": 2,
+          "minutes": 6,
+          "visual": "launch-guide-6",
+          "note": "Minh họa biểu mẫu bằng HTML/CSS, cùng kiểu khung với hướng dẫn Connect; các giá trị là ví dụ.",
+          "verify": "Sẵn sàng tạo project Supabase cho ứng dụng của bạn.",
+          "objective": "Organization là nơi quản lý project và gói sử dụng của bạn.",
+          "visualConcept": "Inter, cream/navy/gold, full frame 1280x720. Fixed step navigation and detail panel; code copy; keyboard focus retained; reduced motion.",
+          "number": 6,
+          "title": "Supabase · tạo organization",
+          "message": "Organization là nơi quản lý project và gói sử dụng của bạn.",
+          "cards": [
+            {
+              "title": "Nhập tên organization",
+              "points": [
+                "Chọn New organization.",
+                "Name: nhập tên nhóm hoặc project của bạn."
+              ]
+            },
+            {
+              "title": "Chọn Personal và Free",
+              "points": [
+                "Type / Type of organization: chọn Personal.",
+                "Plan: chọn Free ($0/tháng)."
+              ]
+            },
+            {
+              "title": "Create organization",
+              "points": [
+                "Bấm Create organization để hoàn tất.",
+                "Đã có organization phù hợp: chọn lại để tạo project."
+              ]
+            }
+          ],
+          "referenceImage": {
+            "asset": "Supabase Organization Native",
+            "width": 640,
+            "height": 558,
+            "markers": []
+          }
+        },
+        {
+          "section": 2,
+          "minutes": 6,
+          "visual": "launch-guide-7",
+          "note": "Minh họa biểu mẫu bằng HTML/CSS, cùng kiểu khung với hướng dẫn Connect; các giá trị là ví dụ.",
+          "verify": "Có Dashboard của project bạn vừa tạo, không chỉ trang organization.",
+          "objective": "Mỗi project có database, địa chỉ API và bộ khóa riêng.",
+          "visualConcept": "Inter, cream/navy/gold, full frame 1280x720. Fixed step navigation and detail panel; code copy; keyboard focus retained; reduced motion.",
+          "number": 7,
+          "title": "Supabase · tạo project của bạn",
+          "message": "Mỗi project có database, địa chỉ API và bộ khóa riêng.",
+          "cards": [
+            {
+              "title": "Chọn organization & tên",
+              "points": [
+                "Organization: chọn nơi vừa tạo.",
+                "Project name: nhập tên project của bạn; có thể bỏ qua GitHub (optional)."
+              ]
+            },
+            {
+              "title": "Password & Region",
+              "points": [
+                "Generate a password: tạo mật khẩu và lưu riêng.",
+                "Region: chọn gần người dùng, ví dụ Singapore."
+              ]
+            },
+            {
+              "title": "Create new project",
+              "points": [
+                "Bật Data API khi dùng supabase-js.",
+                "Bấm Create new project và chờ khởi tạo; thiết lập RLS ở phần bảng."
+              ]
+            }
+          ],
+          "referenceImage": {
+            "asset": "Supabase Project Native",
+            "width": 640,
+            "height": 558,
+            "markers": []
+          }
+        },
+        {
+          "section": 2,
+          "minutes": 6,
+          "visual": "launch-guide-8",
+          "note": "Minh họa native theo ảnh tham chiếu: mở Connect trong project, chọn Server và sao chép SUPABASE_URL cùng SUPABASE_PUBLISHABLE_KEY. Giá trị là ví dụ.",
+          "verify": "Bài dùng SUPABASE_URL và SUPABASE_PUBLISHABLE_KEY ở phía server.",
+          "objective": "Trong project: Connect → Server → copy URL và Publishable key.",
+          "visualConcept": "Inter, cream/navy/gold, full frame 1280x720. Fixed step navigation and detail panel; code copy; keyboard focus retained; reduced motion.",
+          "number": 8,
+          "title": "Supabase · lấy đúng URL và khóa",
+          "message": "Trong project: Connect → Server → copy URL và Publishable key.",
+          "cards": [
+            {
+              "title": "Connect → Server",
+              "points": [
+                "Mở project Supabase, bấm Connect.",
+                "Chọn Server → Set environment variables.",
+                "Copy SUPABASE_URL: địa chỉ API của project."
+              ]
+            },
+            {
+              "title": "Copy Publishable key",
+              "points": [
+                "Copy SUPABASE_PUBLISHABLE_KEY, bắt đầu bằng sb_publishable_.",
+                "URL và key phải thuộc cùng project.",
+                "Có thể tìm lại khóa ở Settings → API Keys."
+              ]
+            },
+            {
+              "title": "Dùng đúng thông tin kết nối",
+              "points": [
+                "Không copy Database connection string hoặc Secret key; bước này chưa cần JWKS URL.",
+                "Tự dán URL và Publishable key vào .env.local ở phần sau."
+              ]
+            }
+          ],
+          "referenceImage": {
+            "asset": "Supabase Connect Native",
+            "width": 640,
+            "height": 558,
+            "markers": []
+          }
+        }
+      ]
+    },
+    {
+      "section": 2,
+      "number": 6,
+      "minutes": 8,
+      "visual": "launch-guide-vercel-setup",
+      "title": "Vercel · đăng ký và thiết lập",
+      "message": "",
+      "cards": [
+        {
+          "title": "Đăng ký",
+          "text": "Dùng GitHub để đăng nhập và chọn gói phù hợp.",
+          "logo": "Vercel"
+        },
+        {
+          "title": "Import GitHub",
+          "text": "Chọn repository đã có mã nguồn của bạn.",
+          "logo": "Vercel"
+        },
+        {
+          "title": "Cấu hình",
+          "text": "Kiểm tra framework, thư mục và biến môi trường.",
+          "logo": "Vercel"
+        },
+        {
+          "title": "Deploy",
+          "text": "Triển khai, mở URL và kiểm tra ứng dụng.",
+          "logo": "Vercel"
+        }
+      ],
+      "regionDetails": [
+        {
+          "section": 2,
+          "number": 0,
+          "minutes": 6,
+          "visual": "launch-guide-setup-detail",
+          "title": "Vercel · đăng ký bằng GitHub",
+          "message": "",
+          "cards": [
+            {
+              "title": "Mở trang đăng ký",
+              "points": [
+                "Mở trang đăng ký Vercel.",
+                "Dùng tài khoản GitHub đã tạo ở Section 1."
+              ]
+            },
+            {
+              "title": "Tiếp tục với GitHub",
+              "points": [
+                "Chọn Continue with GitHub.",
+                "Dùng cùng tài khoản GitHub; hoàn tất các bước xác minh nếu có."
+              ]
+            },
+            {
+              "title": "Hoàn tất tài khoản",
+              "points": [
+                "Đã có tài khoản: chọn đăng nhập bằng GitHub.",
+                "Dùng Hobby cho bài thực hành cá nhân, phi thương mại; hoàn tất onboarding nếu được hỏi."
+              ]
+            }
+          ],
+          "note": "Nguồn chính thức, xác minh 27/10/2026: https://vercel.com/signup ; https://vercel.com/docs/plans/hobby",
+          "verify": "Vercel · đăng ký bằng GitHub",
+          "objective": "Vercel · đăng ký bằng GitHub",
+          "visualConcept": "Khung minh họa native bên trái, ba nhóm hướng dẫn đầy đủ bên phải; giữ cụm từ liền nghĩa.",
+          "referenceImage": {
+            "asset": "Vercel Signup Native",
+            "width": 600,
+            "height": 558,
+            "markers": []
+          }
+        },
+        {
+          "section": 2,
+          "number": 0,
+          "minutes": 6,
+          "visual": "launch-guide-setup-detail",
+          "title": "Vercel · import repository GitHub",
+          "message": "",
+          "cards": [
+            {
+              "title": "Tạo project mới",
+              "points": [
+                "Từ Dashboard, chọn Add New → Project.",
+                "Chọn GitHub trong Import Git Repository."
+              ]
+            },
+            {
+              "title": "Cấp quyền cho repository",
+              "points": [
+                "Kết nối hoặc cài Vercel GitHub App nếu được yêu cầu.",
+                "Chỉ cấp quyền repository cần dùng; không thấy repo thì kiểm tra quyền truy cập."
+              ]
+            },
+            {
+              "title": "Import đúng mã nguồn",
+              "points": [
+                "Chọn repository đã push ở Section 1, bấm Import.",
+                "Đối chiếu tên repo và tài khoản GitHub trước khi cấu hình."
+              ]
+            }
+          ],
+          "note": "Tài liệu chính thức Vercel, xác minh 27/10/2026: https://vercel.com/signup ; https://vercel.com/academy/vercel-foundations/vercel-account-setup ; https://vercel.com/docs/git/vercel-for-github ; https://vercel.com/docs/environment-variables/managing-environment-variables ; https://vercel.com/docs/plans/hobby . Minh họa dựng bằng HTML/CSS; giá trị là ví dụ.",
+          "verify": "Vercel · import repository GitHub",
+          "objective": "Vercel · import repository GitHub",
+          "visualConcept": "Khung minh họa native bên trái, ba nhóm hướng dẫn đầy đủ bên phải; giữ cụm từ liền nghĩa.",
+          "referenceImage": {
+            "asset": "Vercel Import Native",
+            "width": 600,
+            "height": 558,
+            "markers": []
+          }
+        },
+        {
+          "section": 2,
+          "number": 0,
+          "minutes": 6,
+          "visual": "launch-guide-setup-detail",
+          "title": "Vercel · cấu hình project",
+          "message": "",
+          "cards": [
+            {
+              "title": "Kiểm tra cấu hình build",
+              "points": [
+                "Kiểm tra Project Name và Framework Preset; Vercel thường tự nhận Next.js.",
+                "Root Directory: chọn thư mục chứa package.json; giữ mặc định nếu ở gốc repo."
+              ]
+            },
+            {
+              "title": "Thêm biến môi trường",
+              "points": [
+                "Mở Environment Variables, thêm đúng tên biến code đang dùng.",
+                "Bài này dùng SUPABASE_URL và SUPABASE_PUBLISHABLE_KEY; điền giá trị cùng project Supabase."
+              ]
+            },
+            {
+              "title": "Chọn môi trường áp dụng",
+              "points": [
+                "Áp dụng cho Production; thêm Preview nếu cần chạy bản xem thử.",
+                "Không commit .env.local lên GitHub; không đưa Secret key vào biến công khai."
+              ]
+            }
+          ],
+          "note": "Tài liệu chính thức Vercel, xác minh 27/10/2026: https://vercel.com/signup ; https://vercel.com/academy/vercel-foundations/vercel-account-setup ; https://vercel.com/docs/git/vercel-for-github ; https://vercel.com/docs/environment-variables/managing-environment-variables ; https://vercel.com/docs/plans/hobby . Minh họa dựng bằng HTML/CSS; giá trị là ví dụ.",
+          "verify": "Vercel · cấu hình project",
+          "objective": "Vercel · cấu hình project",
+          "visualConcept": "Khung minh họa native bên trái, ba nhóm hướng dẫn đầy đủ bên phải; giữ cụm từ liền nghĩa.",
+          "referenceImage": {
+            "asset": "Vercel Configure Native",
+            "width": 600,
+            "height": 558,
+            "markers": []
+          }
+        },
+        {
+          "section": 2,
+          "number": 0,
+          "minutes": 6,
+          "visual": "launch-guide-setup-detail",
+          "title": "Vercel · deploy và xác nhận kết quả",
+          "message": "",
+          "cards": [
+            {
+              "title": "Bấm Deploy",
+              "points": [
+                "Kiểm tra lại repo, framework và biến môi trường rồi bấm Deploy.",
+                "Theo dõi build; nếu lỗi, mở log để tìm nguyên nhân trước khi sửa."
+              ]
+            },
+            {
+              "title": "Mở website và kiểm tra",
+              "points": [
+                "Khi trạng thái Ready, mở URL được Vercel cấp.",
+                "Thử luồng chính và tải lại trang; cần lưu dữ liệu thì kiểm tra bản ghi trên Supabase."
+              ]
+            },
+            {
+              "title": "Cập nhật những lần sau",
+              "points": [
+                "Push lên nhánh đã kết nối để tạo deployment mới; nhánh production cập nhật website chính.",
+                "Đổi biến môi trường: Save rồi Redeploy; deployment cũ không tự nhận giá trị mới."
+              ]
+            }
+          ],
+          "note": "Tài liệu chính thức Vercel, xác minh 27/10/2026: https://vercel.com/signup ; https://vercel.com/academy/vercel-foundations/vercel-account-setup ; https://vercel.com/docs/git/vercel-for-github ; https://vercel.com/docs/environment-variables/managing-environment-variables ; https://vercel.com/docs/plans/hobby . Minh họa dựng bằng HTML/CSS; giá trị là ví dụ.",
+          "verify": "Vercel · deploy và xác nhận kết quả",
+          "objective": "Vercel · deploy và xác nhận kết quả",
+          "visualConcept": "Khung minh họa native bên trái, ba nhóm hướng dẫn đầy đủ bên phải; giữ cụm từ liền nghĩa.",
+          "referenceImage": {
+            "asset": "Vercel Deploy Native",
+            "width": 600,
+            "height": 558,
+            "markers": []
+          }
+        }
+      ],
+      "note": "Tài liệu chính thức Vercel, xác minh 27/10/2026: https://vercel.com/signup ; https://vercel.com/academy/vercel-foundations/vercel-account-setup ; https://vercel.com/docs/git/vercel-for-github ; https://vercel.com/docs/environment-variables/managing-environment-variables ; https://vercel.com/docs/plans/hobby . Minh họa dựng bằng HTML/CSS; giá trị là ví dụ.",
+      "verify": "Có deployment Ready, URL mở được và tính năng chính hoạt động.",
+      "objective": "Đăng ký, import GitHub, cấu hình và triển khai website trên Vercel.",
+      "visualConcept": "Expanded popup with original screenshot and numbered image markers, all three numbered parts visible together with bullet lists. No visible image caption; provenance kept in source metadata."
+    },
+    {
+      "section": 2,
+      "minutes": 6,
+      "visual": "launch-guide-9",
+      "note": "Official references verified 2026-10-23: https://supabase.com/docs/guides/getting-started/quickstarts/nextjs ; https://supabase.com/docs/guides/getting-started/api-keys ; https://supabase.com/docs/guides/database/postgres/row-level-security ; https://vercel.com/docs/git/vercel-for-github ; https://vercel.com/docs/environment-variables . Next.js env placement verified in bundled documentation. Menu labels may vary with dashboard updates.",
+      "verify": "Bảng sẵn sàng; bước tiếp theo cấu hình quyền tối thiểu.",
+      "objective": "Chọn bảng và cột theo tính năng thực tế; registrations bên dưới là ví dụ form đăng ký.",
+      "visualConcept": "Inter, cream/navy/gold, full frame 1280x720. Fixed step navigation and detail panel; code copy; keyboard focus retained; reduced motion.",
+      "number": 7,
+      "title": "Supabase · tạo bảng cho dữ liệu của bạn",
+      "message": "Chọn bảng và cột theo tính năng thực tế; registrations bên dưới là ví dụ form đăng ký.",
+      "cards": [
+        {
+          "title": "Hiểu các cột",
+          "logo": "Supabase",
+          "points": [
+            "Xem tính năng cần lưu dữ liệu trong project của bạn; liệt kê đúng các trường.",
+            "Ví dụ form đăng ký có name, email, plan, goal; database thêm id và created_at.",
+            "Tên bảng/cột phải theo dữ liệu thật; project khác có thể dùng các trường khác."
+          ],
+          "detail": "Nhờ AI đọc code hiện có trước khi đề xuất schema; giữ UI và chức năng của bạn."
+        },
+        {
+          "title": "Ví dụ SQL cho form đăng ký",
+          "points": [
+            "SQL dưới đây dành cho ví dụ registrations; chỉ áp dụng nếu đúng dữ liệu của bạn.",
+            "Supabase → SQL Editor → New query → kiểm tra bảng/cột trước khi Run; không tạo trùng bảng."
+          ],
+          "code": "create table public.registrations (\n  id uuid primary key default gen_random_uuid(),\n  name text not null, email text not null,\n  plan text not null, goal text,\n  created_at timestamptz not null default now()\n);\nalter table public.registrations enable row level security;",
+          "detail": "Project có dữ liệu khác: yêu cầu AI tạo SQL tương ứng, không dùng nguyên mẫu."
+        },
+        {
+          "title": "Kiểm tra Table Editor",
+          "points": [
+            "Table Editor → public → mở bảng bạn vừa tạo; ví dụ registrations.",
+            "Đối chiếu cột, kiểu dữ liệu và RLS với tính năng trong project của bạn.",
+            "Bảng đã có dữ liệu: kiểm tra trước khi sửa; không xóa để khớp ví dụ."
+          ],
+          "detail": "Bảng sẵn sàng; bước tiếp theo cấu hình quyền tối thiểu."
+        }
+      ]
+    },
+    {
+      "section": 2,
+      "minutes": 6,
+      "visual": "launch-guide-10",
+      "note": "Official references verified 2026-10-23: https://supabase.com/docs/guides/getting-started/quickstarts/nextjs ; https://supabase.com/docs/guides/getting-started/api-keys ; https://supabase.com/docs/guides/database/postgres/row-level-security ; https://vercel.com/docs/git/vercel-for-github ; https://vercel.com/docs/environment-variables . Next.js env placement verified in bundled documentation. Menu labels may vary with dashboard updates.",
+      "verify": "Prompt cuối yêu cầu AI đề xuất quyền theo tính năng và dữ liệu của project bạn.",
+      "objective": "Xác định ai được thêm, đọc, sửa, xóa; ví dụ dưới đây chỉ nhận đăng ký công khai.",
+      "visualConcept": "Inter, cream/navy/gold, full frame 1280x720. Fixed step navigation and detail panel; code copy; keyboard focus retained; reduced motion.",
+      "number": 8,
+      "title": "Supabase · thiết lập quyền theo tính năng",
+      "message": "Xác định ai được thêm, đọc, sửa, xóa; ví dụ dưới đây chỉ nhận đăng ký công khai.",
+      "cards": [
+        {
+          "title": "Luồng của bài học",
+          "points": [
+            "Chọn tính năng cần kết nối; frontend gửi dữ liệu đến endpoint server của project.",
+            "Ví dụ form đăng ký: POST /api/registrations → validation → Supabase INSERT.",
+            "Nếu có đăng nhập hoặc dữ liệu cá nhân: thiết kế quyền theo người dùng, không mở đọc công khai."
+          ],
+          "detail": "Khóa dùng ở server vẫn chịu RLS; không tự có quyền quản trị."
+        },
+        {
+          "title": "Quyền INSERT tối thiểu",
+          "logo": "Supabase",
+          "points": [
+            "SQL dành cho ví dụ registrations ở slide trước, không phải policy chung cho mọi app.",
+            "Chỉ chạy khi đúng bảng và nhu cầu nhận form công khai; project khác cần policy phù hợp."
+          ],
+          "code": "revoke all on public.registrations from anon;\ngrant usage on schema public to anon;\ngrant insert (name,email,plan,goal)\n  on public.registrations to anon;\ncreate policy \"lab_insert_only\"\n  on public.registrations for insert to anon\n  with check (length(trim(name)) > 0\n    and position('@' in email) > 1);",
+          "detail": "Đây là cấu hình lab; policy INSERT không tự ngăn bot hoặc spam."
+        },
+        {
+          "title": "Xác nhận đúng hành vi",
+          "points": [
+            "Validate các trường thực tế của project; bổ sung chống lạm dụng trước khi public.",
+            "Với form chỉ có quyền INSERT: không nối .select() vì khách không được đọc bản ghi trả về.",
+            "Tính năng cần đọc/sửa dữ liệu: thiết lập xác thực và policy phù hợp; không tắt RLS để hết lỗi."
+          ],
+          "detail": "Prompt cuối yêu cầu AI đề xuất quyền theo tính năng và dữ liệu của project bạn."
+        }
+      ]
+    },
+    {
+      "section": 2,
+      "minutes": 6,
+      "visual": "launch-guide-11",
+      "note": "Official references verified 2026-10-23: https://supabase.com/docs/guides/getting-started/quickstarts/nextjs ; https://supabase.com/docs/guides/getting-started/api-keys ; https://supabase.com/docs/guides/database/postgres/row-level-security ; https://vercel.com/docs/git/vercel-for-github ; https://vercel.com/docs/environment-variables . Next.js env placement verified in bundled documentation. Menu labels may vary with dashboard updates.",
+      "verify": "Ghi nhớ repository và tên nhánh chính để cấu hình Vercel.",
+      "objective": "Repository lưu code và lịch sử thay đổi để Vercel lấy về triển khai.",
+      "visualConcept": "Inter, cream/navy/gold, full frame 1280x720. Fixed step navigation and detail panel; code copy; keyboard focus retained; reduced motion.",
+      "number": 9,
+      "title": "GitHub · dùng lại repository Section 1",
+      "message": "Repository lưu code và lịch sử thay đổi để Vercel lấy về triển khai.",
+      "cards": [
+        {
+          "title": "Tìm đúng repository",
+          "logo": "GitHub",
+          "points": [
+            "Mở GitHub → ảnh đại diện → Your repositories.",
+            "Chọn repository của project bạn đã làm và push ở Section 1.",
+            "Kiểm tra có package.json và các file của website hiện tại."
+          ],
+          "link": "https://github.com",
+          "linkLabel": "Mở GitHub",
+          "detail": "Repository có thể mang tên bất kỳ; chọn đúng mã nguồn của project bạn."
+        },
+        {
+          "title": "Đối chiếu folder local",
+          "points": [
+            "Trong VS Code, mở Terminal tại folder chứa package.json.",
+            "Chạy hai lệnh bên dưới; URL origin phải trỏ về repository vừa mở."
+          ],
+          "code": "git remote -v\ngit branch --show-current",
+          "detail": "Nếu origin sai hoặc chưa có: nhờ AI kiểm tra rồi cấu hình đúng repo; không ghi đè vội."
+        },
+        {
+          "title": "Xác định nhánh chính",
+          "points": [
+            "Trên GitHub, xem nhánh mặc định trong bộ chọn nhánh.",
+            "Bài minh họa dùng main; nếu repo dùng tên khác, thay tên đó ở các bước sau.",
+            "Giữ Private nếu repo đã dùng Private; Vercel vẫn kết nối được khi có quyền."
+          ],
+          "detail": "Ghi nhớ repository và tên nhánh chính để cấu hình Vercel."
+        }
+      ]
+    },
+    {
+      "section": 2,
+      "minutes": 6,
+      "visual": "launch-guide-12",
+      "note": "Official references verified 2026-10-23: https://supabase.com/docs/guides/getting-started/quickstarts/nextjs ; https://supabase.com/docs/guides/getting-started/api-keys ; https://supabase.com/docs/guides/database/postgres/row-level-security ; https://vercel.com/docs/git/vercel-for-github ; https://vercel.com/docs/environment-variables . Next.js env placement verified in bundled documentation. Menu labels may vary with dashboard updates.",
+      "verify": "Không chép giá trị khóa vào thông điệp commit hoặc ảnh minh chứng.",
+      "objective": ".gitignore chỉ dẫn Git bỏ qua file; không xóa file đã từng được theo dõi.",
+      "visualConcept": "Inter, cream/navy/gold, full frame 1280x720. Fixed step navigation and detail panel; code copy; keyboard focus retained; reduced motion.",
+      "number": 10,
+      "title": "GitHub · chặn file cấu hình khỏi commit",
+      "message": ".gitignore chỉ dẫn Git bỏ qua file; không xóa file đã từng được theo dõi.",
+      "cards": [
+        {
+          "title": "Mở .gitignore",
+          "logo": "GitHub",
+          "points": [
+            "Trong VS Code Explorer, mở .gitignore ở thư mục gốc project.",
+            "Thêm các dòng mẫu nếu chưa có; dấu ! cho phép giữ file mẫu trên GitHub."
+          ],
+          "code": ".env*\n!.env.example\nnode_modules/\n.next/",
+          "detail": ".env.local chứa giá trị thật; .env.example chỉ chứa tên biến và giá trị mẫu."
+        },
+        {
+          "title": "Kiểm tra trước khi push",
+          "points": [
+            "Chạy git status: .env.local không được xuất hiện trong danh sách sắp commit.",
+            "Lệnh check-ignore phải cho biết rule đang bỏ qua .env.local."
+          ],
+          "code": "git status\ngit check-ignore -v .env.local\ngit ls-files .env.local",
+          "detail": "git ls-files .env.local phải không trả tên file; file có thể chưa được tạo ở bước này."
+        },
+        {
+          "title": "Nếu file đã lên Git",
+          "points": [
+            "Nếu đã tracked: dùng git rm --cached .env.local để ngừng theo dõi, giữ file trên máy.",
+            "Commit thay đổi .gitignore và việc bỏ theo dõi file.",
+            "Nếu lộ secret hoặc mật khẩu: thay/thu hồi ở dịch vụ; xóa file khỏi commit mới chưa xóa lịch sử."
+          ],
+          "detail": "Không chép giá trị khóa vào thông điệp commit hoặc ảnh minh chứng."
+        }
+      ]
+    },
+    {
+      "section": 2,
+      "minutes": 6,
+      "visual": "launch-guide-13",
+      "note": "Official references verified 2026-10-23: https://supabase.com/docs/guides/getting-started/quickstarts/nextjs ; https://supabase.com/docs/guides/getting-started/api-keys ; https://supabase.com/docs/guides/database/postgres/row-level-security ; https://vercel.com/docs/git/vercel-for-github ; https://vercel.com/docs/environment-variables . Next.js env placement verified in bundled documentation. Menu labels may vary with dashboard updates.",
+      "verify": "GitHub đã có đúng phiên bản; .env.local vẫn chỉ ở máy bạn.",
+      "objective": "Vercel triển khai code trên GitHub; thay đổi chỉ ở máy chưa được triển khai.",
+      "visualConcept": "Inter, cream/navy/gold, full frame 1280x720. Fixed step navigation and detail panel; code copy; keyboard focus retained; reduced motion.",
+      "number": 11,
+      "title": "GitHub · commit và push đúng code",
+      "message": "Vercel triển khai code trên GitHub; thay đổi chỉ ở máy chưa được triển khai.",
+      "cards": [
+        {
+          "title": "Xem thay đổi",
+          "logo": "VS Code",
+          "points": [
+            "Mở Source Control trong VS Code; xem từng file đã đổi.",
+            "Chỉ Stage các file code, tài liệu và file mẫu cần gửi.",
+            "Không Stage .env.local, node_modules hoặc .next."
+          ],
+          "detail": "Dùng tên commit mô tả rõ thay đổi, ví dụ Prepare Supabase setup."
+        },
+        {
+          "title": "Commit → Sync",
+          "points": [
+            "Nhập thông điệp → Commit để lưu phiên bản local.",
+            "Chọn Sync Changes / Push để gửi commit lên GitHub.",
+            "Nếu có thay đổi từ xa, đọc thông báo và giải quyết trước; không Force Push để bỏ qua lỗi."
+          ],
+          "detail": "Commit lưu phiên bản; Push mới gửi phiên bản đó lên repository từ xa."
+        },
+        {
+          "title": "Kiểm tra trên GitHub",
+          "logo": "GitHub",
+          "points": [
+            "Reload trang repository; xem commit mới nhất và tên nhánh.",
+            "Mở file vừa sửa để đối chiếu nội dung đã lên đúng.",
+            "Lưu mã commit ngắn để so với deployment Vercel sau này."
+          ],
+          "detail": "GitHub đã có đúng phiên bản; .env.local vẫn chỉ ở máy bạn."
+        }
+      ]
+    },
+    {
+      "section": 2,
+      "minutes": 6,
+      "visual": "launch-guide-14",
+      "note": "Official references verified 2026-10-23: https://supabase.com/docs/guides/getting-started/quickstarts/nextjs ; https://supabase.com/docs/guides/getting-started/api-keys ; https://supabase.com/docs/guides/database/postgres/row-level-security ; https://vercel.com/docs/git/vercel-for-github ; https://vercel.com/docs/environment-variables . Next.js env placement verified in bundled documentation. Menu labels may vary with dashboard updates.",
+      "verify": "Hiểu vị trí và ý nghĩa trước; thực hiện đầy đủ sau khi AI tạo file ở slide cuối.",
+      "objective": "Đây là file văn bản cấu hình cho Next.js chạy trên máy, không phải thư mục.",
+      "visualConcept": "Inter, cream/navy/gold, full frame 1280x720. Fixed step navigation and detail panel; code copy; keyboard focus retained; reduced motion.",
+      "number": 12,
+      "title": ".env.local là gì · đặt ở đâu?",
+      "message": "Đây là file văn bản cấu hình cho Next.js chạy trên máy, không phải thư mục.",
+      "cards": [
+        {
+          "title": "Đặt ở gốc project",
+          "logo": "VS Code",
+          "points": [
+            "Tạo file tên chính xác .env.local, có dấu chấm đầu tên.",
+            "Đặt ngang hàng package.json; không đặt trong app/, src/ hay public/.",
+            "Tên env.local thiếu dấu chấm sẽ không được nạp như .env.local."
+          ],
+          "code": "your-project/\n  package.json\n  .env.local\n  .env.example\n  app/",
+          "detail": "Nếu project dùng src/app, file .env.local vẫn ở gốc cạnh package.json."
+        },
+        {
+          "title": "Tên biến = giá trị",
+          "points": [
+            "Mỗi dòng là TEN_BIEN=gia_tri; code đọc qua process.env.TEN_BIEN.",
+            "Bài dùng SUPABASE_URL và SUPABASE_PUBLISHABLE_KEY trong code server.",
+            "NEXT_PUBLIC_ đưa giá trị vào mã trình duyệt; không dùng tiền tố này cho secret."
+          ],
+          "code": "SUPABASE_URL=https://your-project.supabase.co\nSUPABASE_PUBLISHABLE_KEY=your_publishable_key",
+          "detail": "Đây là giá trị mẫu, không dùng nguyên mẫu để kết nối."
+        },
+        {
+          "title": "Local khác Vercel",
+          "points": [
+            "Next.js nạp file khi khởi động; sửa xong hãy dừng và chạy lại npm run dev.",
+            "File local không tự gửi lên Vercel; trên Vercel phải khai báo cùng tên biến.",
+            "Nếu chưa có cấu trúc file, dùng prompt cuối bài để AI tạo trước khi dán giá trị."
+          ],
+          "detail": "Hiểu vị trí và ý nghĩa trước; thực hiện đầy đủ sau khi AI tạo file ở slide cuối."
+        }
+      ]
+    },
+    {
+      "section": 2,
+      "minutes": 6,
+      "visual": "launch-guide-15",
+      "note": "Official references verified 2026-10-23: https://supabase.com/docs/guides/getting-started/quickstarts/nextjs ; https://supabase.com/docs/guides/getting-started/api-keys ; https://supabase.com/docs/guides/database/postgres/row-level-security ; https://vercel.com/docs/git/vercel-for-github ; https://vercel.com/docs/environment-variables . Next.js env placement verified in bundled documentation. Menu labels may vary with dashboard updates.",
+      "verify": "Thấy thông báo trên web chưa đủ; cần đối chiếu bản ghi trong database.",
+      "objective": "Lấy giá trị ở Supabase rồi dán trực tiếp trong VS Code, không gửi vào chat AI.",
+      "visualConcept": "Inter, cream/navy/gold, full frame 1280x720. Fixed step navigation and detail panel; code copy; keyboard focus retained; reduced motion.",
+      "number": 13,
+      "title": ".env.local · tự dán giá trị Supabase",
+      "message": "Lấy giá trị ở Supabase rồi dán trực tiếp trong VS Code, không gửi vào chat AI.",
+      "cards": [
+        {
+          "title": "Điền Project URL",
+          "logo": "Supabase",
+          "points": [
+            "Supabase project → Connect → Copy Project URL.",
+            "VS Code → .env.local → thay giá trị bên phải dấu = của SUPABASE_URL.",
+            "Chỉ dán URL API HTTPS; không dùng chuỗi kết nối postgresql://."
+          ],
+          "detail": "URL và Publishable key phải được lấy từ cùng một project."
+        },
+        {
+          "title": "Điền Publishable key",
+          "points": [
+            "Copy Publishable key ở Connect hoặc Settings → API Keys.",
+            "Dán sau SUPABASE_PUBLISHABLE_KEY=; một biến trên một dòng.",
+            "Lưu file bằng Ctrl + S. .env.example giữ placeholder, không chép khóa thật vào đó."
+          ],
+          "code": "SUPABASE_URL=https://your-project.supabase.co\nSUPABASE_PUBLISHABLE_KEY=sb_publishable_REPLACE_ME",
+          "detail": "Thay toàn bộ giá trị mẫu bằng giá trị của bạn, không thêm dấu < >."
+        },
+        {
+          "title": "Nạp lại và thử local",
+          "logo": "VS Code",
+          "points": [
+            "Sau khi có code kết nối từ prompt cuối: Terminal → Ctrl + C → npm run dev.",
+            "Mở localhost:3000; thực hiện tính năng ghi dữ liệu bằng dữ liệu thử.",
+            "Supabase → Table Editor → bảng tương ứng: tìm đúng dòng vừa ghi."
+          ],
+          "detail": "Thấy thông báo trên web chưa đủ; cần đối chiếu bản ghi trong database."
+        }
+      ]
+    },
+    {
+      "section": 2,
+      "minutes": 6,
+      "visual": "launch-guide-16",
+      "note": "Official references verified 2026-10-23: https://supabase.com/docs/guides/getting-started/quickstarts/nextjs ; https://supabase.com/docs/guides/getting-started/api-keys ; https://supabase.com/docs/guides/database/postgres/row-level-security ; https://vercel.com/docs/git/vercel-for-github ; https://vercel.com/docs/environment-variables . Next.js env placement verified in bundled documentation. Menu labels may vary with dashboard updates.",
+      "verify": "Repo có app ở gốc thì để root mặc định; monorepo phải chọn đúng thư mục con.",
+      "objective": "Đăng nhập bằng GitHub và cấp quyền repository là hai thao tác riêng.",
+      "visualConcept": "Inter, cream/navy/gold, full frame 1280x720. Fixed step navigation and detail panel; code copy; keyboard focus retained; reduced motion.",
+      "number": 14,
+      "title": "Vercel · kết nối GitHub và import repo",
+      "message": "Đăng nhập bằng GitHub và cấp quyền repository là hai thao tác riêng.",
+      "cards": [
+        {
+          "title": "Add New → Project",
+          "logo": "Vercel",
+          "points": [
+            "Mở Vercel Dashboard bằng tài khoản đã tạo.",
+            "Chọn Add New… → Project → Import Git Repository.",
+            "Ở nguồn GitHub, chọn tài khoản sở hữu repository của project bạn."
+          ],
+          "link": "https://vercel.com/new",
+          "linkLabel": "Mở trang import Vercel",
+          "detail": "Không upload folder thủ công; dùng GitHub để có tự động deploy sau mỗi push."
+        },
+        {
+          "title": "Cấp quyền đúng repo",
+          "logo": "GitHub",
+          "points": [
+            "Nếu repo chưa xuất hiện, chọn Install / Configure GitHub App.",
+            "Ở GitHub, chọn Only select repositories → repo của bài học → Install / Save.",
+            "Nếu repo thuộc organization, có thể cần chủ organization phê duyệt."
+          ],
+          "detail": "Đăng nhập GitHub thành công không có nghĩa Vercel đã được đọc mọi repository."
+        },
+        {
+          "title": "Import & cấu hình build",
+          "points": [
+            "Bấm Import cạnh đúng repo; đặt Project name theo project của bạn, ví dụ your-project.",
+            "Framework Preset: Next.js. Root Directory: thư mục chứa package.json.",
+            "Giữ lệnh build theo package.json và cấu hình Next.js được nhận diện; chưa bấm Deploy trước khi thêm env."
+          ],
+          "detail": "Repo có app ở gốc thì để root mặc định; monorepo phải chọn đúng thư mục con."
+        }
+      ]
+    },
+    {
+      "section": 2,
+      "minutes": 6,
+      "visual": "launch-guide-17",
+      "note": "Official references verified 2026-10-23: https://supabase.com/docs/guides/getting-started/quickstarts/nextjs ; https://supabase.com/docs/guides/getting-started/api-keys ; https://supabase.com/docs/guides/database/postgres/row-level-security ; https://vercel.com/docs/git/vercel-for-github ; https://vercel.com/docs/environment-variables . Next.js env placement verified in bundled documentation. Menu labels may vary with dashboard updates.",
+      "verify": "Development trên Vercel không tự cập nhật file .env.local đang có trên máy.",
+      "objective": "Cùng tên và giá trị với local; nhập trong Vercel thay vì upload .env.local.",
+      "visualConcept": "Inter, cream/navy/gold, full frame 1280x720. Fixed step navigation and detail panel; code copy; keyboard focus retained; reduced motion.",
+      "number": 15,
+      "title": "Vercel · nhập biến môi trường",
+      "message": "Cùng tên và giá trị với local; nhập trong Vercel thay vì upload .env.local.",
+      "cards": [
+        {
+          "title": "Mở Environment Variables",
+          "logo": "Vercel",
+          "points": [
+            "Ở màn hình import: mở mục Environment Variables trước khi Deploy.",
+            "Nếu project đã tạo: Settings → Environment Variables → Add.",
+            "Nhập từng cặp Name và Value; giá trị lấy trực tiếp từ Supabase."
+          ],
+          "detail": "Tên biến phân biệt hoa/thường và phải trùng tên code đang đọc."
+        },
+        {
+          "title": "Thêm đủ hai biến",
+          "points": [
+            "Name: SUPABASE_URL → Value: Project URL của bạn.",
+            "Name: SUPABASE_PUBLISHABLE_KEY → Value: Publishable key của cùng project.",
+            "Không dán cả dòng TEN_BIEN=gia_tri vào ô Value; không dùng mật khẩu database."
+          ],
+          "code": "Name:  SUPABASE_URL\nValue: https://your-project.supabase.co\n\nName:  SUPABASE_PUBLISHABLE_KEY\nValue: sb_publishable_REPLACE_ME",
+          "detail": "Các giá trị trên chỉ là mẫu minh họa; thay bằng project của bạn."
+        },
+        {
+          "title": "Chọn phạm vi và Save",
+          "points": [
+            "Chọn Production cho bản chính; thêm Preview nếu muốn thử nhánh riêng.",
+            "Bài lab có thể dùng cùng project với dữ liệu giả; sản phẩm thật nên tách database thử nghiệm.",
+            "Save. Thay đổi env áp dụng cho deployment mới; bản đã chạy cần Redeploy."
+          ],
+          "detail": "Development trên Vercel không tự cập nhật file .env.local đang có trên máy."
+        }
+      ]
+    },
+    {
+      "section": 2,
+      "minutes": 6,
+      "visual": "launch-guide-18",
+      "note": "Official references verified 2026-10-23: https://supabase.com/docs/guides/getting-started/quickstarts/nextjs ; https://supabase.com/docs/guides/getting-started/api-keys ; https://supabase.com/docs/guides/database/postgres/row-level-security ; https://vercel.com/docs/git/vercel-for-github ; https://vercel.com/docs/environment-variables . Next.js env placement verified in bundled documentation. Menu labels may vary with dashboard updates.",
+      "verify": "Người nhận cần mở được URL; nếu bị chặn, kiểm tra Deployment Protection.",
+      "objective": "Sau khi áp dụng prompt cuối và push code, thực hiện chuỗi triển khai này.",
+      "visualConcept": "Inter, cream/navy/gold, full frame 1280x720. Fixed step navigation and detail panel; code copy; keyboard focus retained; reduced motion.",
+      "number": 16,
+      "title": "Vercel · deploy bản đầu tiên",
+      "message": "Sau khi áp dụng prompt cuối và push code, thực hiện chuỗi triển khai này.",
+      "cards": [
+        {
+          "title": "Kiểm tra trước Deploy",
+          "logo": "VS Code",
+          "points": [
+            "Đảm bảo code đã có phần kết nối Supabase và env đã nhập đủ.",
+            "Trong Terminal: chạy npm test nếu có script test, rồi npm run build.",
+            "Commit và Push file code mới, kiểm tra đúng nhánh trên GitHub."
+          ],
+          "detail": "Nếu chưa có code kết nối, hoàn thành prompt cuối rồi quay lại bước này."
+        },
+        {
+          "title": "Deploy → xem build",
+          "logo": "Vercel",
+          "points": [
+            "Ở trang import, bấm Deploy; nếu đã import, mở Deployments để xem lần build từ push.",
+            "Mở deployment đang chạy; kiểm tra đúng commit rồi đọc Build Logs.",
+            "Đợi trạng thái Ready; nếu Error, đọc lỗi đầu tiên của app trước khi thử lại."
+          ],
+          "detail": "Build lỗi thì chưa có bản mới thành công; không coi bấm Deploy là đã xong."
+        },
+        {
+          "title": "Visit → thử website",
+          "points": [
+            "Bấm Visit; mở URL vercel.app ở tab mới.",
+            "Thử các trang và tính năng hiện có trong project của bạn bằng dữ liệu giả.",
+            "Vào Supabase Table Editor đối chiếu dòng ghi từ URL online; kiểm tra trên mobile."
+          ],
+          "detail": "Người nhận cần mở được URL; nếu bị chặn, kiểm tra Deployment Protection."
+        }
+      ]
+    },
+    {
+      "section": 2,
+      "minutes": 6,
+      "visual": "launch-guide-19",
+      "note": "Official references verified 2026-10-23: https://supabase.com/docs/guides/getting-started/quickstarts/nextjs ; https://supabase.com/docs/guides/getting-started/api-keys ; https://supabase.com/docs/guides/database/postgres/row-level-security ; https://vercel.com/docs/git/vercel-for-github ; https://vercel.com/docs/environment-variables . Next.js env placement verified in bundled documentation. Menu labels may vary with dashboard updates.",
+      "verify": "Luồng: sửa → commit → push → Vercel build → Ready → website cập nhật.",
+      "objective": "Vercel Git integration nhận sự kiện push và tự build; bài này chưa cần GitHub Actions.",
+      "visualConcept": "Inter, cream/navy/gold, full frame 1280x720. Fixed step navigation and detail panel; code copy; keyboard focus retained; reduced motion.",
+      "number": 17,
+      "title": "Automation · thiết lập nhánh Production",
+      "message": "Vercel Git integration nhận sự kiện push và tự build; bài này chưa cần GitHub Actions.",
+      "cards": [
+        {
+          "title": "Kiểm tra liên kết Git",
+          "logo": "Vercel",
+          "points": [
+            "Vercel project → Settings → Git: xác nhận đang nối đúng GitHub repo.",
+            "Kiểm tra Production Branch trong cấu hình Git / Production environment.",
+            "Đặt nhánh chính là main nếu repo dùng main; nếu khác, chọn tên nhánh thực tế."
+          ],
+          "detail": "Production Branch quyết định push nào cập nhật bản website chính."
+        },
+        {
+          "title": "Đẩy một thay đổi nhỏ",
+          "logo": "GitHub",
+          "points": [
+            "Trong VS Code, sửa một câu dễ nhận biết trên project của bạn.",
+            "Kiểm tra local → Commit → Push lên nhánh chính.",
+            "Không cần bấm Deploy thủ công sau mỗi push khi Git integration hoạt động."
+          ],
+          "detail": "Chỉ thay đổi code được commit và push mới kích hoạt build từ repository."
+        },
+        {
+          "title": "Theo dõi luồng tự động",
+          "points": [
+            "Mở Vercel → Deployments: phải có deployment gắn đúng commit vừa push.",
+            "Đợi Ready rồi mở URL Production để xem câu đã sửa.",
+            "Nếu build lỗi, bản Production thành công trước đó thường vẫn phục vụ; sửa lỗi rồi push commit mới."
+          ],
+          "detail": "Luồng: sửa → commit → push → Vercel build → Ready → website cập nhật."
+        }
+      ]
+    },
+    {
+      "section": 2,
+      "minutes": 6,
+      "visual": "launch-guide-20",
+      "note": "Official references verified 2026-10-23: https://supabase.com/docs/guides/getting-started/quickstarts/nextjs ; https://supabase.com/docs/guides/getting-started/api-keys ; https://supabase.com/docs/guides/database/postgres/row-level-security ; https://vercel.com/docs/git/vercel-for-github ; https://vercel.com/docs/environment-variables . Next.js env placement verified in bundled documentation. Menu labels may vary with dashboard updates.",
+      "verify": "Push nhánh thử không đồng nghĩa website Production đã được cập nhật.",
+      "objective": "Preview là bản thử theo nhánh, giúp kiểm tra trước khi cập nhật Production.",
+      "visualConcept": "Inter, cream/navy/gold, full frame 1280x720. Fixed step navigation and detail panel; code copy; keyboard focus retained; reduced motion.",
+      "number": 18,
+      "title": "Automation · Preview trước, merge sau",
+      "message": "Preview là bản thử theo nhánh, giúp kiểm tra trước khi cập nhật Production.",
+      "cards": [
+        {
+          "title": "Tạo nhánh feature",
+          "logo": "GitHub",
+          "points": [
+            "VS Code → bộ chọn nhánh → Create new branch, ví dụ feature/supabase-setup.",
+            "Sửa code → Commit → Publish Branch / Push để gửi nhánh lên GitHub.",
+            "Vercel tạo Preview khi cấu hình deploy nhánh cho phép và quyền Git hợp lệ."
+          ],
+          "detail": "Preview phải có env ở phạm vi Preview; env Production không tự áp dụng sang đó."
+        },
+        {
+          "title": "Mở Pull Request",
+          "points": [
+            "GitHub → Compare & pull request; base là main, compare là feature/supabase-setup.",
+            "Mở link Preview trong Checks / Vercel deployment.",
+            "Thử tính năng vừa sửa và UI bằng dữ liệu giả; chờ kiểm tra đạt trước khi merge."
+          ],
+          "detail": "Dùng database thử riêng khi có dữ liệu thật; Preview cùng DB vẫn ghi vào cùng dữ liệu."
+        },
+        {
+          "title": "Merge → Production",
+          "logo": "Vercel",
+          "points": [
+            "Trên Pull Request, xem diff rồi Merge vào nhánh chính.",
+            "Merge tạo thay đổi trên main; Vercel tự build deployment Production.",
+            "Mở URL chính và đối chiếu commit; ở máy local chuyển về main rồi Pull để đồng bộ."
+          ],
+          "detail": "Push nhánh thử không đồng nghĩa website Production đã được cập nhật."
+        }
+      ]
+    },
+    {
+      "section": 2,
+      "minutes": 6,
+      "visual": "launch-guide-21",
+      "note": "Official references verified 2026-10-23: https://supabase.com/docs/guides/getting-started/quickstarts/nextjs ; https://supabase.com/docs/guides/getting-started/api-keys ; https://supabase.com/docs/guides/database/postgres/row-level-security ; https://vercel.com/docs/git/vercel-for-github ; https://vercel.com/docs/environment-variables . Next.js env placement verified in bundled documentation. Menu labels may vary with dashboard updates.",
+      "verify": "Code cần validation và kiểm soát lạm dụng; chỉ RLS không đủ cho mọi rủi ro.",
+      "objective": "Luồng deploy code và luồng lưu dữ liệu là hai quy trình khác nhau.",
+      "visualConcept": "Inter, cream/navy/gold, full frame 1280x720. Fixed step navigation and detail panel; code copy; keyboard focus retained; reduced motion.",
+      "number": 19,
+      "title": "Kiểm tra flow · từ thao tác đến database",
+      "message": "Luồng deploy code và luồng lưu dữ liệu là hai quy trình khác nhau.",
+      "cards": [
+        {
+          "title": "Thử tính năng ghi dữ liệu",
+          "points": [
+            "Mở URL Production; chọn tính năng vừa kết nối Supabase trong project của bạn.",
+            "Nhập dữ liệu thử hợp lệ → gửi/lưu; quan sát trạng thái đang xử lý.",
+            "Chỉ báo thành công khi server nhận xác nhận ghi từ Supabase."
+          ],
+          "detail": "Không fallback localStorage rồi vẫn thông báo đã lưu online."
+        },
+        {
+          "title": "Đối chiếu Table Editor",
+          "logo": "Supabase",
+          "points": [
+            "Supabase → Table Editor → bảng của tính năng vừa thử → Refresh.",
+            "Tìm dòng bằng dữ liệu thử hoặc ID; đối chiếu trường và thời điểm ghi.",
+            "Một lần thao tác cần tạo đúng kết quả mong đợi; thử thêm thao tác lặp."
+          ],
+          "detail": "Chủ project xem được Table Editor không chứng minh khách có quyền đọc database."
+        },
+        {
+          "title": "Thử lỗi và quyền",
+          "points": [
+            "Thử thiếu trường bắt buộc: server phải từ chối, không ghi dữ liệu sai.",
+            "Thử tài khoản hoặc vai trò không có quyền: không được xem/sửa dữ liệu riêng.",
+            "Thử lỗi kết nối ở môi trường thử: hiện lỗi rõ, không báo thành công giả."
+          ],
+          "detail": "Code cần validation và kiểm soát lạm dụng; chỉ RLS không đủ cho mọi rủi ro."
+        }
+      ]
+    },
+    {
+      "section": 2,
+      "minutes": 6,
+      "visual": "launch-guide-22",
+      "note": "Official references verified 2026-10-23: https://supabase.com/docs/guides/getting-started/quickstarts/nextjs ; https://supabase.com/docs/guides/getting-started/api-keys ; https://supabase.com/docs/guides/database/postgres/row-level-security ; https://vercel.com/docs/git/vercel-for-github ; https://vercel.com/docs/environment-variables . Next.js env placement verified in bundled documentation. Menu labels may vary with dashboard updates.",
+      "verify": "Không chữa lỗi bằng cách tắt RLS hoặc đưa Secret key vào frontend.",
+      "objective": "Chỉ gửi log đã che thông tin nhạy cảm cho AI; sửa đúng nguyên nhân.",
+      "visualConcept": "Inter, cream/navy/gold, full frame 1280x720. Fixed step navigation and detail panel; code copy; keyboard focus retained; reduced motion.",
+      "number": 20,
+      "title": "Sửa lỗi · đọc log đúng nơi",
+      "message": "Chỉ gửi log đã che thông tin nhạy cảm cho AI; sửa đúng nguyên nhân.",
+      "cards": [
+        {
+          "title": "Build lỗi trên Vercel",
+          "logo": "Vercel",
+          "points": [
+            "Deployments → chọn bản lỗi → Build Logs.",
+            "Đối chiếu commit, Root Directory, script build và lỗi đầu tiên của code.",
+            "Sửa ở local → npm run build → Commit → Push; xem deployment mới."
+          ],
+          "detail": "Đừng thay framework hoặc tạo lại project chỉ vì một lỗi import/file."
+        },
+        {
+          "title": "Local được, online lỗi",
+          "points": [
+            "Settings → Environment Variables: so đúng hai tên biến và phạm vi Production/Preview.",
+            "Kiểm tra URL và key thuộc cùng project, không dính khoảng trắng khi copy.",
+            "Nếu vừa đổi env: tạo deployment mới hoặc Redeploy rồi thử lại URL."
+          ],
+          "detail": "Không in giá trị env vào log; chỉ kiểm tra có cấu hình hay chưa."
+        },
+        {
+          "title": "Tính năng không ghi dữ liệu",
+          "logo": "Supabase",
+          "points": [
+            "Mở Runtime Logs của Vercel và phản hồi endpoint tương ứng trong Network.",
+            "Kiểm tra bảng/cột, quyền INSERT, RLS và dữ liệu đầu vào.",
+            "Nếu lỗi quyền: so policy với vai trò người dùng; chỉ gọi .select() khi được phép đọc."
+          ],
+          "detail": "Không chữa lỗi bằng cách tắt RLS hoặc đưa Secret key vào frontend."
+        }
+      ]
+    },
+    {
+      "section": 2,
+      "minutes": 6,
+      "visual": "launch-guide-23",
+      "note": "Official references verified 2026-10-23: https://supabase.com/docs/guides/getting-started/quickstarts/nextjs ; https://supabase.com/docs/guides/getting-started/api-keys ; https://supabase.com/docs/guides/database/postgres/row-level-security ; https://vercel.com/docs/git/vercel-for-github ; https://vercel.com/docs/environment-variables . Next.js env placement verified in bundled documentation. Menu labels may vary with dashboard updates.",
+      "verify": "Nếu đã chạy SQL ở slide 7–8, AI phải kiểm tra và tránh tạo trùng bảng/policy.",
+      "objective": "Khóa nằm trong cấu hình; code đọc tên biến để kết nối dịch vụ.",
+      "visualConcept": "Inter, cream/navy/gold, full frame 1280x720. Fixed step navigation and detail panel; code copy; keyboard focus retained; reduced motion.",
+      "number": 21,
+      "title": "Bản đồ file · AI sẽ tạo gì cho bạn?",
+      "message": "Khóa nằm trong cấu hình; code đọc tên biến để kết nối dịch vụ.",
+      "cards": [
+        {
+          "title": "File cấu hình ở gốc",
+          "logo": "VS Code",
+          "points": [
+            ".env.local: bạn tự dán hai giá trị thật; Git bỏ qua file này.",
+            ".env.example: cùng tên biến nhưng chỉ chứa placeholder; có thể commit.",
+            ".gitignore: chặn file env thật, cho phép .env.example."
+          ],
+          "detail": "Biến cấu hình Vercel được nhập trong Dashboard, không tạo một thư mục chứa khóa."
+        },
+        {
+          "title": "Mã kết nối và endpoint",
+          "points": [
+            "lib/supabase/server.js: ví dụ client đọc process.env, chỉ import ở server.",
+            "Endpoint API theo tính năng thật; /api/registrations chỉ là ví dụ form đăng ký.",
+            "AI phải chọn schema, đường dẫn và đuôi file theo cấu trúc app/src và JS/TS của bạn."
+          ],
+          "code": ".env.local\n.env.example\nlib/supabase/server.js\napp/api/registrations/route.js\nsupabase/migrations/<timestamp>_registrations.sql",
+          "detail": "Cây file minh họa cho Next.js JavaScript; áp dụng theo cấu trúc project thực tế."
+        },
+        {
+          "title": "SQL và thứ tự thực hiện",
+          "points": [
+            "File migration lưu SQL tạo bảng/quyền để đọc lại; push file này không tự chạy SQL trên Supabase.",
+            "Prompt cuối tạo code/file mẫu → tự điền env → kiểm tra SQL còn thiếu → thử local.",
+            "Tiếp theo: nhập env Vercel → push code → kiểm tra deployment và dòng dữ liệu."
+          ],
+          "detail": "Nếu đã chạy SQL ở slide 7–8, AI phải kiểm tra và tránh tạo trùng bảng/policy."
+        }
+      ]
+    },
+    {
+      "section": 2,
+      "minutes": 6,
+      "visual": "launch-guide-final",
+      "note": "Official references verified 2026-10-23: https://supabase.com/docs/guides/getting-started/quickstarts/nextjs ; https://supabase.com/docs/guides/getting-started/api-keys ; https://supabase.com/docs/guides/database/postgres/row-level-security ; https://vercel.com/docs/git/vercel-for-github ; https://vercel.com/docs/environment-variables . Next.js env placement verified in bundled documentation. Menu labels may vary with dashboard updates.",
+      "verify": "Xem SQL, thử form local → push → kiểm tra bản online theo slide 16–19.",
+      "objective": "Dán vào AI trong VS Code tại folder project của bạn; tự điền URL/key sau khi có file mẫu.",
+      "visualConcept": "Inter, cream/navy/gold, full frame 1280x720. Fixed step navigation and detail panel; code copy; keyboard focus retained; reduced motion.",
+      "number": 22,
+      "title": "Prompt cuối · tạo cấu trúc và nối Supabase",
+      "message": "Dán vào AI trong VS Code tại folder project của bạn; tự điền URL/key sau khi có file mẫu.",
+      "cards": [
+        {
+          "title": "1 · Gửi prompt",
+          "text": "Cho AI đọc project và tạo các file còn thiếu; giữ UI hiện tại."
+        },
+        {
+          "title": "2 · Tự điền cấu hình",
+          "text": "Dán URL + Publishable key vào .env.local và env của Vercel."
+        },
+        {
+          "title": "3 · Thử rồi deploy",
+          "text": "Xem SQL, thử form local → push → kiểm tra bản online theo slide 16–19."
+        }
+      ],
+      "prompt": "Đọc project của tôi, giữ UI/chức năng. Xác định tính năng cần lưu và schema theo dữ liệu thực tế; không áp mẫu cố định. Tạo file còn thiếu theo cấu trúc JS/TS, app/src hiện có: .env.local và .env.example với SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY để trống; giữ nguyên env đã có, cập nhật .gitignore. Tạo Supabase client chỉ ở server và endpoint phù hợp. Đề xuất RLS/quyền theo tính năng, xác thực nếu cần; không công khai dữ liệu riêng. Tạo migration không trùng bảng/policy, chưa tự chạy. Validate, xử lý lỗi; chỉ báo thành công khi ghi thật. Không dùng secret/service_role, không hỏi khóa trong chat. Chỉ nơi tôi tự dán URL/key và env Vercel; bổ sung chống lạm dụng. Chạy test/build có sẵn, báo phần chưa kiểm tra; hướng dẫn push để Vercel tự deploy."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+.lead { position: relative; z-index: 2; margin: 10px 0 0 24px; color: #526779; font-size: 17px; line-height: 1.4; }
+.main { position: relative; z-index: 2; margin-top: 26px; display: flex; align-items: stretch; gap: 14px; height: 336px; }
+.chat, .file { box-sizing: border-box; border: 1px solid rgba(8, 41, 69, .13); border-radius: 18px; background: #fff; box-shadow: 0 16px 36px rgba(8, 41, 69, .11); }
+.chat { width: 196px; flex: none; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.models { display: flex; flex-wrap: wrap; gap: 6px; }
+.models span { padding: 4px 10px; border: 1px solid #d5bd94; border-radius: 999px; background: #fbfaf7; color: #082945; font-size: 12px; font-weight: 700; }
+.prompt { margin: 0; align-self: flex-end; padding: 11px 13px; border-radius: 14px 14px 4px 14px; background: #082945; color: #f4dfb0; font-size: 13px; line-height: 1.45; }
+.reply { margin: 0; padding: 11px 13px; border-radius: 14px 14px 14px 4px; background: #f3f5f8; color: #17324a; font-size: 13px; line-height: 1.45; }
+.reply b { margin-right: 6px; color: #9d7944; }
+.arrow { align-self: center; color: #b79a5b; font-size: 26px; }
+.file { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow: hidden; }
+.bar { height: 38px; flex: none; padding: 0 12px; display: flex; align-items: center; gap: 9px; border-bottom: 1px solid #e5e9ee; background: #f3f5f8; color: #082945; font-size: 14px; }
+.badge { padding: 2px 7px; border-radius: 6px; background: #082945; color: #f4dfb0; font-size: 10px; font-weight: 800; letter-spacing: .04em; }
+.code { flex: 1; margin: 0; padding: 12px 14px; overflow: hidden; background: #0b2238; color: #d7e3ee; font: 11.5px/1.5 ui-monospace, "Cascadia Code", Consolas, monospace; white-space: pre; }
+.k { color: #f2b880; }
+.f { color: #8fd3ff; }
+.s { color: #a8dba8; }
+.t { color: inherit; }
+.role { flex: none; padding: 9px 12px; border-top: 1px solid #e5e9ee; color: #526779; font-size: 12.5px; font-weight: 700; }

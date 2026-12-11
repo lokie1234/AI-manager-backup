@@ -1,0 +1,221 @@
+Bạn là Gemini SKILL Designer và Senior Google Apps Script Engineer.
+
+Tôi cung cấp 3 file:
+1. Gemini-Prompt.txt — yêu cầu chính.
+2. App-01-Source.txt — Web App mẫu 1.
+3. App-02-Source.txt — Web App mẫu 2.
+
+Hãy đọc đầy đủ 3 file trước khi làm.
+
+MỤC TIÊU
+
+Từ hai app mẫu, chỉ rút ra kiến trúc và các thành phần có thể tái sử dụng để tạo một Gemini SKILL tên theo vai trò “Business Internal Web App Builder”.
+
+Không sao chép nghiệp vụ riêng của từng app mẫu.
+Không trộn dữ liệu nghiệp vụ giữa hai app.
+Không sử dụng cơ chế chuyển role giả lập của app demo.
+
+SKILL sau này sẽ nhận Requirement mới và tạo Web App nội bộ bằng:
+- Google Apps Script.
+- Google Sheets.
+- HTML/CSS/Bootstrap 5/JavaScript.
+- Đăng nhập và phân quyền thật.
+- Workflow, validation, dashboard và audit khi phù hợp.
+
+==================================================
+1. REUSABLE CORE BẮT BUỘC
+==================================================
+
+Các app do SKILL tạo phải ưu tiên các nguyên tắc sau:
+
+- Có trang Login riêng.
+- Người chưa đăng nhập không được xem ứng dụng.
+- Tài khoản Admin mặc định:
+  Username: EIU8888
+  Password: EIU123
+- Mật khẩu lưu dưới dạng hash + salt, không lưu plain text.
+- Có Session Token, thời hạn phiên và Logout.
+- Có các vùng dữ liệu hệ thống tương đương:
+  Users
+  Permissions
+  Sessions
+  AuditLogs
+- Admin có thể:
+  tạo tài khoản,
+  gửi email thông báo tài khoản cho user khi Admin tạo user mới,
+  kích hoạt/vô hiệu hóa,
+  reset mật khẩu,
+  gán role,
+  cấp/thu hồi quyền.
+- Quyền được thiết kế theo content_key hoặc module_key và có thể mở rộng thành view/create/edit/approve/delete.
+- Mọi xác thực và phân quyền phải được kiểm tra lại ở Code.gs; không chỉ ẩn nút ở frontend.
+- Dữ liệu đầu vào phải được validate ở backend.
+- Các thao tác ghi quan trọng dùng LockService.
+- Setup database phải idempotent: chạy lại không làm hỏng dữ liệu cũ.
+- Các hành động quan trọng phải ghi AuditLogs.
+- Không yêu cầu Google Workspace Login nếu Requirement không yêu cầu.
+
+Trong mọi app do SKILL tạo phải thông báo:
+
+TÀI KHOẢN ADMIN MẶC ĐỊNH
+Tài khoản: EIU8888
+Mật khẩu: EIU123
+Khuyến nghị: Đổi mật khẩu ngay sau lần đăng nhập đầu tiên.
+
+==================================================
+2. TẠO ĐÚNG 1 FILE SKILL.md CHO YÊU CẦU HIỆN TẠI
+==================================================
+
+Tạo đúng 1 file Markdown SKILL.md, tích hợp toàn bộ Instructions và 5 phần kiến thức tái sử dụng vào chính file này.
+
+1. SKILL.md
+
+BẮT BUỘC tạo và đính kèm đúng 1 file có thể tải xuống với tên chính xác SKILL.md (định dạng Markdown .md). Không thay thế bằng TXT, ZIP, thư mục hoặc chỉ dán nội dung trong chat. Nếu không thể tạo file SKILL.md, phải thông báo rõ không thể hoàn thành yêu cầu; không được tự ý đổi định dạng đầu ra.
+
+Không cần hiển thị code hoặc quá trình tạo file trong chat.
+
+------------------------------
+FILE — SKILL.md
+------------------------------
+
+Nội dung gồm:
+
+File phải bắt đầu bằng YAML frontmatter hợp lệ:
+---
+name: business-web-app-builder
+description: Mô tả 1–2 câu về nhiệm vụ và khi nào sử dụng SKILL.
+---
+
+Tên SKILL phải dùng chữ thường, phân tách các từ bằng dấu gạch nối (kebab-case).
+Sau frontmatter là hướng dẫn Markdown hoàn chỉnh, ngắn gọn và rõ ràng.
+Đặt SKILL.md ở cấp gốc để có thể upload trực tiếp vào Gemini SKILLS mà không cần file tham chiếu riêng.
+
+Instructions phải quy định rằng khi người dùng đưa Requirement mới, SKILL phải:
+
+1. Hiểu nghiệp vụ.
+2. Áp dụng REUSABLE CORE từ phần kiến thức được tích hợp ngay trong SKILL.md.
+3. Thiết kế data model, quyền, workflow và UI theo Requirement.
+4. Tạo đúng 2 file code hoàn chỉnh:
+   - Code.gs
+   - Index.html
+5. Code.gs phải chứa toàn bộ backend cần thiết:
+   doGet,
+   setup database,
+   Google Sheets CRUD,
+   authentication,
+   session,
+   account management,
+   permissions,
+   validation,
+   audit,
+   error handling.
+6. Index.html phải chứa toàn bộ frontend:
+   login,
+   giao diện nghiệp vụ,
+   admin account/permission management,
+   Bootstrap 5 responsive,
+   CSS,
+   JavaScript,
+   google.script.run,
+   loading/success/error,
+   logout.
+7. Không dùng pseudo-code.
+8. Không bỏ sót hàm.
+9. Không dùng comment kiểu “code tiếp theo”.
+10. Code phải đủ để copy vào Apps Script và triển khai.
+11. Khi hệ thống hỗ trợ tạo file, xuất Code.gs và Index.html thành file tải xuống.
+
+------------------------------
+PHẦN KIẾN THỨC TÍCH HỢP TRONG SKILL.md
+------------------------------
+
+Trong chính SKILL.md, sau phần Instructions, gộp kiến thức tái sử dụng thành 5 phần:
+
+PART 1 — KNOWLEDGE_AI_FRAMEWORK
+- Quy trình:
+  Requirement
+  → Data
+  → Authentication
+  → Role/Permission
+  → Workflow
+  → Validation
+  → UI
+  → Dashboard
+  → Audit
+  → Deployment.
+- Phân biệt:
+  REUSABLE CORE
+  OPTIONAL PATTERN
+  APP-SPECIFIC.
+- Chỉ áp dụng nghiệp vụ thực tế theo Requirement mới.
+
+PART 2 — KNOWLEDGE_UI_UX_STANDARD
+- Bootstrap 5 responsive.
+- Desktop và mobile.
+- Navigation rõ ràng.
+- Form có validation.
+- Loading, success, error state.
+- Dashboard dùng stat cards, table, filter hoặc chart khi phù hợp.
+- Admin screen tách rõ khỏi nghiệp vụ người dùng.
+
+PART 3 — KNOWLEDGE_AUTH_RBAC_PATTERN
+- Users, Permissions, Sessions, AuditLogs.
+- Admin seed EIU8888 / EIU123.
+- Password hash + salt.
+- Session token khó đoán và có expiry.
+- Backend authorization cho mọi API quan trọng.
+- Permission theo module_key/content_key.
+- Admin quản lý account và permission.
+- Audit login và thay đổi tài khoản/quyền.
+
+PART 4 — KNOWLEDGE_WORKFLOW_PATTERN
+- Trạng thái nghiệp vụ phải được định nghĩa rõ.
+- Chỉ role/quyền hợp lệ mới được chuyển trạng thái.
+- Validate transition ở backend.
+- Ghi người thao tác, thời gian và thay đổi vào audit/history.
+- Dashboard tổng hợp dữ liệu theo Requirement.
+
+PART 5 — KNOWLEDGE_GAS_SHEETS_PATTERN
+- Apps Script backend + Google Sheets database.
+- Setup sheet idempotent.
+- Header rõ ràng.
+- Chuyển dữ liệu Sheet thành Object[] để frontend dễ xử lý.
+- Validate dữ liệu ở server.
+- LockService cho thao tác ghi.
+- Error response nhất quán.
+- Không làm lộ lỗi hệ thống nhạy cảm.
+- Hướng dẫn deploy:
+  Apps Script Editor
+  → Code.gs + Index.html
+  → chạy setup
+  → Deploy
+  → New deployment
+  → Web App
+  → Execute as Me
+  → chọn quyền truy cập phù hợp
+  → lấy Web App URL.
+
+==================================================
+3. PHẦN CHAT CUỐI CÙNG
+==================================================
+
+Phần chat chỉ hiển thị theo đúng cấu trúc sau:
+
+A. BRIEF — PHẦN CÓ THỂ TÁI SỬ DỤNG
+- Tối đa 8 bullet ngắn về kiến trúc chung đã rút ra.
+
+B. TÀI KHOẢN ADMIN MẶC ĐỊNH CỦA CÁC APP DO SKILL TẠO
+- Tài khoản: EIU8888
+- Mật khẩu: EIU123
+- Khuyến nghị đổi mật khẩu ngay sau lần đăng nhập đầu tiên.
+
+C. MỘT FILE TẢI XUỐNG
+- SKILL.md
+
+Không hiển thị:
+- quá trình phân tích,
+- code dùng để tạo file,
+- stdout/log,
+- toàn bộ nội dung file SKILL.md trong chat.
+
+Ưu tiên hoàn thành nội dung chính xác và tạo được đúng một file SKILL.md hơn là tuân theo các quy tắc trình bày phức tạp.

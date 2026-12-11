@@ -1,0 +1,601 @@
+"use strict";
+type SlideData = any;
+// Nội dung phần 2: chỉnh các slide trong mảng bên dưới.
+// __COURSE_DATA__
+
+function cards(s) { return h("div", { className: "row cards" }, s.cards.map((c, i) => h("article", { className: "card" },
+    h("span", { className: "index" }, String(i + 1).padStart(2, '0')),
+    h("h3", null, c.title),
+    h("p", null, c.text)))); }
+const openingCss = `
+.coverSlide{background:linear-gradient(130deg,#031a2c,#082945 60%,#18547f);color:white}.coverSlide .content{padding:0}.coverSlide .title,.coverSlide .mainmessage{display:none}.coverSlide .stage{height:720px}.openinghero{position:relative;width:1280px;height:720px;overflow:hidden}.openinghero::before{content:'';position:absolute;inset:0;background:linear-gradient(#89c7f409 1px,transparent 1px),linear-gradient(90deg,#89c7f409 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(90deg,transparent,#000)}.openingcopy{position:absolute;left:64px;top:185px;width:570px;z-index:2}.openingcopy h1{font-size:56px;line-height:1.14;letter-spacing:-1.5px;margin:0 0 28px;font-weight:750}.openingcopy h1 em{color:#e9ca8b;font-style:normal}.openingcopy p{font-size:23px;line-height:1.6;color:#d3e3ed;margin:0 0 32px;max-width:545px}.openingroles{display:flex;gap:12px;flex-wrap:wrap}.openingroles span{border:1px solid #d8bb7b55;border-radius:24px;padding:9px 16px;font-size:17px;color:#f4dfb0;background:#0b2e4480}.openingfield{position:absolute;left:675px;top:65px;width:540px;height:585px}.openingglow{position:absolute;inset:30px -40px;background:radial-gradient(ellipse,#2d92c75c,transparent 67%);animation:coverGlow 5s ease-in-out infinite alternate}.openingring{position:absolute;width:490px;height:490px;left:30px;top:47px;border:1px solid #e9ca8b40;border-radius:50%;animation:coverSpin 25s linear infinite}.openingring::after{content:'';position:absolute;top:74px;left:47px;width:12px;height:12px;border-radius:50%;background:#e9ca8b;box-shadow:0 0 22px #e9ca8b}.openingring.inner{inset:100px 84px;width:382px;height:382px;border-style:dashed;animation-direction:reverse;opacity:.5}.openingnode{position:absolute;display:flex;flex-direction:column;align-items:center;gap:14px;width:190px;animation:coverFloat 4.5s ease-in-out infinite}.openingnode .iconplate{width:158px;height:158px;display:grid;place-items:center;background:#fff;border:3px solid #e9ca8b99;border-radius:32px;box-shadow:0 15px 45px #03162266,0 0 34px #70c8ed30}.openingnode img{width:110px;height:110px;object-fit:contain}.openingnode strong{font-size:24px;text-shadow:0 3px 10px #031a2c}.openingnode.two-0{left:35px;top:110px}.openingnode.two-1{left:300px;top:300px;animation-delay:-2s}.openingnode.three-0{left:170px;top:35px}.openingnode.three-1{left:15px;top:340px;animation-delay:-1.5s}.openingnode.three-2{left:335px;top:340px;animation-delay:-3s}.openinglinks{position:absolute;inset:0;width:540px;height:585px;stroke:#e9ca8b;stroke-width:2;fill:none;stroke-dasharray:8 12;opacity:.65;animation:coverSignal 3s linear infinite}.outcomesgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.outcomecard{padding:22px 24px;border:1px solid #dbcbb0;background:#fff;border-radius:16px;min-height:205px;animation:arrive .5s both}.outcomecard:nth-child(2){animation-delay:.1s}.outcomecard:nth-child(3){animation-delay:.2s}.outcomecard:nth-child(4){animation-delay:.3s}.outcomeheading{display:flex;gap:16px;align-items:center;margin-bottom:14px}.outcomeheading span{display:grid;place-items:center;width:46px;height:46px;flex:0 0 46px;border-radius:50%;background:#0b314a;color:#e9ca8b;font-size:22px;font-weight:700}.outcomeheading h3{margin:0;font-size:24px}.outcomecard p{font-size:20px;line-height:1.5;margin:0;color:#526978}.featuretabs{display:flex;gap:12px;margin-bottom:16px}.featuretabs .btn{display:flex;align-items:center;gap:10px}.featuretabs img{width:27px;height:27px}.featuregrid{display:grid;grid-template-columns:290px 1fr;gap:20px}.featurelist{display:grid;gap:8px}.featurelist .btn{text-align:left;font-size:17px;padding:12px 14px}.featuredetail{padding:25px;background:white;border:1px solid #dbcbb0;border-radius:16px}.featuredetail h3{font-size:27px;margin:0 0 20px}.featuredetail p{font-size:20px;color:#526978;line-height:1.55;margin:12px 0}.featuredetail b{color:#092c43}.branchflow .flowstep{padding:15px 10px}.branchflow .row{margin-top:22px}.branchflow .card{padding:18px}.branchflow .card h3{font-size:21px}.branchflow .card p{font-size:18px}
+@keyframes coverFloat{50%{transform:translateY(-18px) rotate(3deg)}}@keyframes coverSpin{to{transform:rotate(360deg)}}@keyframes coverGlow{to{opacity:.5;transform:scale(1.08)}}@keyframes coverSignal{to{stroke-dashoffset:-40}}
+`;
+const sectionOneCss = `
+.sectionOneOpening .openingcopy{top:76px;width:1152px;font-family:Inter,'Segoe UI','Noto Sans',Arial,sans-serif}.sectionOneOpening .openingcopy h1{font-size:54px;font-weight:800;line-height:1.15;letter-spacing:-1.6px;white-space:nowrap;margin:0 0 34px;animation:eiuTextReveal .7s cubic-bezier(.22,1,.36,1) both}.sectionOneOpening .openingcopy h1 em{display:inline;font-size:54px;color:#e9ca8b;font-weight:750;letter-spacing:-1.7px}.sectionOneOpening .openingSubtitle{padding-top:52px;font-size:29px;line-height:1.25;font-weight:650;letter-spacing:-.6px;margin:0 0 27px;color:#f4f7fa;animation:eiuTextReveal .7s .12s both}.sectionOneOpening .openingSubtitle::after{content:'';display:block;width:68px;height:3px;margin-top:25px;background:linear-gradient(90deg,#e9ca8b,#b39159);transform-origin:left;animation:eiuRuleReveal .7s .2s both}.sectionOneOpening .openingcopy p{font-size:21px;line-height:1.65;color:#c0d2df;max-width:575px;margin:0 0 31px;animation:eiuTextReveal .7s .22s both}.sectionOneOpening .openingcopy p{white-space:nowrap;margin-bottom:10px}.sectionOneOpening .openingcopy .openingSecondLine{margin-bottom:34px;animation-delay:.28s}.sectionOneOpening .openingfield{top:65px;height:585px}.sectionOneOpening .openingroles{position:absolute;top:366px;left:0;right:auto;width:535px;display:grid;grid-template-columns:1fr;gap:12px;animation:none}.sectionOneOpening .openingroles span{position:relative;min-height:64px;border:1px solid #e9ca8b45;background:linear-gradient(120deg,#163a5370,#08294590);padding:12px 24px;border-radius:16px;font-size:26px;font-weight:700;letter-spacing:-.4px;color:#f1f6fa;display:flex;align-items:center;justify-content:flex-start;gap:15px;white-space:nowrap;box-shadow:0 8px 26px #031a2c20;animation:eiuTextReveal .7s .4s both}.sectionOneOpening .openingroles span:nth-child(2){animation-delay:.55s}.sectionOneOpening .openingroles span:nth-child(3){animation-delay:.7s}.sectionOneOpening .openingroles span::after{content:"";position:absolute;left:24px;right:24px;bottom:0;height:2px;background:linear-gradient(90deg,transparent,#e9ca8b88,transparent);animation:eiuRoleLight 4.8s ease-in-out infinite}.sectionOneOpening .openingroles span:nth-child(2)::after{animation-delay:1.6s}.sectionOneOpening .openingroles span:nth-child(3)::after{animation-delay:3.2s}.sectionOneOpening .openingroles span::before{content:'';width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#e9ca8b;box-shadow:0 0 10px #e9ca8b50}
+.outcomesSlide{font-family:Inter,'Segoe UI','Noto Sans',Arial,sans-serif;background:radial-gradient(ellipse at 90% 80%,#18547f0b,transparent 48%),linear-gradient(135deg,#fff,#fbfaf7 60%,#f3f7f9)}.outcomesSlide::before{background:linear-gradient(#08294502 1px,transparent 1px),linear-gradient(90deg,#08294502 1px,transparent 1px);background-size:46px 46px}.outcomesSlide .title{font-size:36px;font-weight:800;letter-spacing:-.8px;color:#082945;animation:eiuTextReveal .6s both}.outcomesSlide .title::after{content:'';display:block;width:64px;height:3px;margin-top:14px;background:#b39159;animation:eiuRuleReveal .6s .1s both;transform-origin:left}.outcomesSlide .stage{height:560px}.outcomesSlide .outcomesgrid{position:relative;display:flex;flex-direction:column;gap:18px;width:100%;margin:0}.outcomesSlide .outcomesgrid::before{content:'';position:absolute;left:30px;top:57px;bottom:57px;width:2px;background:linear-gradient(#b3915940,#b39159bb,#b3915940);background-size:100% 200%;animation:eiuConnectorFlow 4s linear infinite}.outcomesSlide .outcomestep{position:relative;display:grid;grid-template-columns:62px minmax(0,1fr);gap:24px;align-items:center;animation:eiuTextReveal .65s cubic-bezier(.22,1,.36,1) both}.outcomesSlide .outcomestep:nth-child(2){animation-delay:.12s}.outcomesSlide .outcomestep:nth-child(3){animation-delay:.24s}.outcomesSlide .outcomestep:nth-child(4){animation-delay:.36s}.outcomesSlide .outcomenum{position:relative;z-index:1;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:#f7f4ed;border:1px solid #b39159aa;color:#9d7944;font-size:20px;font-weight:850}.outcomesSlide .outcomecard{position:relative;display:grid;grid-template-columns:68px minmax(0,1fr) 188px;gap:22px;align-items:center;min-height:118px;padding:18px 26px 18px 30px;background:linear-gradient(120deg,#fcfbf8,#f7f4ed);border:1px solid #b3915966;border-radius:20px;box-shadow:0 9px 24px #08294507;animation:none;transition:box-shadow .25s ease}.outcomesSlide .outcomecard::before{content:'';position:absolute;left:0;top:24px;bottom:24px;width:5px;border-radius:0 4px 4px 0;background:#b39159}.outcomesSlide .outcomecard:hover{box-shadow:0 12px 28px #08294514}.outcomesSlide .outcomeicon{width:68px;height:68px;display:grid;place-items:center;border-radius:18px;background:#082945;color:#e9ca8b}.outcomesSlide .outcomeicon svg{width:34px;height:34px}.outcomesSlide .outcomecard h3{font-size:23px;line-height:1.2;font-weight:850;letter-spacing:1.3px;margin:0 0 10px;color:#123f68;text-transform:uppercase}.outcomesSlide .outcomecard p{font-size:20px;line-height:1.4;color:#4d6577;margin:0;font-weight:550}.outcomesSlide .outcomebadge{display:grid;grid-template-columns:27px minmax(0,1fr);align-items:center;gap:10px;height:54px;min-height:54px;padding:10px 12px;border:1px solid #b3915977;background:#f2ebdc;border-radius:14px;color:#123f68;font-size:14px;line-height:1.25;font-weight:800;letter-spacing:.15px;text-transform:uppercase;white-space:nowrap;box-shadow:0 3px 12px #b3915909}.outcomesSlide .outcomeBadgeLabel{display:block;min-width:0;text-align:center}.outcomesSlide .outcomebadge i{font-style:normal;display:grid;place-items:center;width:27px;height:27px;flex:0 0 27px;border-radius:7px;background:#b39159;color:#fff;font-size:17px}
+@keyframes eiuRoleLight{0%,100%{opacity:.25;transform:scaleX(.55)}50%{opacity:1;transform:scaleX(1)}}@keyframes eiuConnectorFlow{to{background-position:0 200%}}@keyframes eiuOutcomeGlow{50%{box-shadow:0 0 0 6px #e9ca8b0b,0 0 18px #e9ca8b25}}@keyframes eiuNumberReveal{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}@keyframes eiuTextReveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@keyframes eiuRuleReveal{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+`;
+const openingFourToolsCss = `
+.sectionOneOpening .openingring{width:340px;height:340px;left:105px;top:170px;animation-duration:25s}.sectionOneOpening .openingring::after{top:-6px;left:164px}.sectionOneOpening .openingring.inner{inset:auto;left:142px;top:207px;width:266px;height:266px}.sectionOneOpening .openingOrbit{position:absolute;left:275px;top:340px;width:0;height:0;transform-origin:0 0;animation:openingOrbitSpin 25s linear infinite}.sectionOneOpening .openingOrbit .openingnode{left:-80px;top:-64px;width:160px;gap:10px;transform-origin:80px 64px;animation:openingOrbitUpright 25s linear infinite;animation-delay:inherit}.sectionOneOpening .openingnode .iconplate{width:128px;height:128px;border-radius:28px}.sectionOneOpening .openingnode img,.sectionOneOpening .openingnode .gitMark{width:92px;height:92px}.sectionOneOpening .openingnode .gitMark svg{width:100%;height:100%}.sectionOneOpening .openingnode strong{font-size:22px}.sectionOneOpening .openingroles{gap:12px}.sectionOneOpening .openingroles>span{min-height:56px;padding:10px 20px;font-size:25px;line-height:1.2}.sectionOneOpening .openingroles>span:nth-child(4){animation-delay:.85s}
+@keyframes openingOrbitSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}@keyframes openingOrbitUpright{from{transform:translateX(170px) rotate(0deg)}to{transform:translateX(170px) rotate(-360deg)}}
+@media(prefers-reduced-motion:reduce){.sectionOneOpening .openingOrbit,.sectionOneOpening .openingOrbit .openingnode,.sectionOneOpening .openinglinks,.sectionOneOpening .openingring,.sectionOneOpening .openingglow{animation:none!important}.sectionOneOpening .openingOrbit.orbit-0{transform:rotate(0deg)}.sectionOneOpening .openingOrbit.orbit-0 .openingnode{transform:translateX(170px) rotate(0deg)}.sectionOneOpening .openingOrbit.orbit-1{transform:rotate(90deg)}.sectionOneOpening .openingOrbit.orbit-1 .openingnode{transform:translateX(170px) rotate(-90deg)}.sectionOneOpening .openingOrbit.orbit-2{transform:rotate(180deg)}.sectionOneOpening .openingOrbit.orbit-2 .openingnode{transform:translateX(170px) rotate(-180deg)}.sectionOneOpening .openingOrbit.orbit-3{transform:rotate(270deg)}.sectionOneOpening .openingOrbit.orbit-3 .openingnode{transform:translateX(170px) rotate(-270deg)}}
+`;
+const courseFontCss = `@font-face{font-family:Inter;src:url('${assets['Course Inter']}') format('woff2');font-style:normal;font-weight:100 900;font-display:block}`;
+function localCopyButton(source) { const button = h("button", { type: "button", className: "copyControl", title: "Nh\u1EA5n \u0111\u1EC3 sao ch\u00E9p l\u1EC7nh", "aria-live": "polite", "data-state": "idle", onClick: async () => { if (button.disabled)
+        return; const code = typeof source === 'function' ? source() : source; button.disabled = true; button.dataset.state = 'copying'; button.textContent = 'Đang sao chép…'; let ok = false; const fallback = () => { const box = document.createElement('textarea'); box.value = code; box.style.cssText = 'position:fixed;left:-9999px;opacity:0'; document.body.append(box); let result = false; try {
+        box.focus();
+        box.select();
+        result = document.execCommand('copy');
+    }
+    catch { }
+    finally {
+        box.remove();
+        button.focus();
+    } return result; }; try {
+        if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+            await navigator.clipboard.writeText(code);
+            ok = true;
+        }
+        else
+            ok = fallback();
+    }
+    catch {
+        ok = fallback();
+    } await new Promise(resolve => setTimeout(resolve, 450)); button.dataset.state = ok ? 'copied' : 'error'; button.textContent = ok ? 'Đã sao chép ✓' : 'Thử lại'; button.disabled = false; } }, "Sao ch\u00E9p"); return button; }
+// Section 2: apply the workflow to the learner's own project.
+const sectionTwoCss = `
+.s2,.s2 *{box-sizing:border-box}.s2{width:1280px;height:720px;overflow:hidden;position:relative;padding:36px 42px 40px;background:linear-gradient(135deg,#fbfaf7,#f7f4ed);color:#17324a;font-family:Inter,'Segoe UI','Noto Sans',Arial,sans-serif;border:2px solid #082945;border-radius:24px;box-shadow:inset 0 0 0 6px #e9ca8b44}.s2 button,.s2 input,.s2 textarea,.s2 select{font:inherit}.s2Header{height:112px}.s2Header h1{margin:0 0 14px;font-size:35px;font-weight:800;line-height:1.2;letter-spacing:-.85px}.s2Header p{margin:0;max-width:1140px;color:#526779;font-size:21px;line-height:1.45;font-weight:500}.s2Body{height:512px;margin-top:14px;min-height:0}.s2Body>div{height:100%}.s2 h2,.s2 h3,.s2 p{margin:0}.s2 h2{font-size:29px;line-height:1.25;letter-spacing:-.5px}.s2 h3{font-size:23px;line-height:1.3;letter-spacing:-.35px}.s2 p{font-size:21px;line-height:1.5}.s2 small{font-size:16px;line-height:1.45}.s2Panel{padding:26px;border:1px solid #d5bd94;border-radius:24px;background:#fbfaf7;box-shadow:0 10px 25px #041c3108;min-width:0}.s2Navy{background:linear-gradient(140deg,#123f68,#082945 65%,#041c31);color:#f7f4ed;border-color:#b39159}.s2Navy p{color:#d6e5ef}.s2Navy h2,.s2Navy h3{color:#f4dfb0}.s2Logo{display:inline-grid;place-items:center;width:64px;height:64px;flex:0 0 64px;padding:12px;border:1px solid #d6c6aa;border-radius:18px;background:#fbfaf7;color:#082945}.s2Logo img{width:100%;height:100%;object-fit:contain}.s2Logo svg{width:36px;height:36px}.s2Button{border:1px solid #b39159;border-radius:12px;padding:11px 17px;min-height:44px;background:#fbfaf7;color:#123f68;font-size:17px!important;font-weight:700!important;cursor:pointer;transition:background .18s,transform .18s,box-shadow .18s}.s2Button:hover:not(:disabled){background:#f4dfb0;transform:translateY(-2px)}.s2Button.primary,.s2Button[aria-pressed=true]{background:#082945;color:#f4dfb0;border-color:#b39159}.s2Button:disabled{opacity:.45;cursor:default}.s2 button:focus-visible,.s2 input:focus-visible,.s2 select:focus-visible,.s2 textarea:focus-visible{outline:3px solid #2d7fb4;outline-offset:3px}.s2Navy button:focus-visible{outline-color:#e9ca8b}.s2Controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.s2Status{padding:16px 19px;border:1px solid #b9cad4;border-radius:14px;background:#edf3f6;color:#17324a;font-size:19px;line-height:1.45}.s2Status[data-kind=good]{background:#e8f3ed;border-color:#8db9a2;color:#22513b}.s2Status[data-kind=bad]{background:#fff0e7;border-color:#d3a58c;color:#783d27}.s2Split{display:grid;grid-template-columns:350px minmax(0,1fr);gap:24px;height:100%}.s2Tabs{display:flex;flex-direction:column;gap:12px;justify-content:center}.s2Tab{display:flex;align-items:center;text-align:left;gap:16px;padding:18px 20px;min-height:94px;border-radius:20px;border:1px solid #d5bd94;background:#f7f4ed;color:#17324a;cursor:pointer;border-left:4px solid #b39159}.s2Tab>span:first-child{font-size:15px;color:#9d7944;font-weight:750}.s2Tab strong{font-size:22px;line-height:1.25}.s2Tab[aria-pressed=true]{background:#082945;color:#f4dfb0;box-shadow:0 8px 20px #08294514}.s2Tab:hover{border-color:#9d7944}.s2Detail{display:flex;flex-direction:column;justify-content:center;gap:20px}.s2Detail h2,.s2Detail p{margin:0}.s2Detail p{font-size:25px}.s2Detail .s2Status{margin-top:7px;font-size:20px;background:#f7f4ed;color:#17324a;border-color:#b39159}.s2FlowLayout{display:flex;flex-direction:column;justify-content:center;gap:24px}.s2Flow{display:grid;gap:20px;grid-template-columns:repeat(var(--s2-columns,3),minmax(0,1fr))}.s2Flow article{position:relative;min-height:270px;display:flex;flex-direction:column;gap:19px;padding:24px;border:1px solid #d5bd94;border-radius:24px;background:#fbfaf7;border-top:4px solid #b39159}.s2Flow article+article::before{content:'→';position:absolute;left:-22px;top:116px;color:#9d7944;font-size:26px;z-index:1}.s2Flow article h3,.s2Flow article p{margin:0}.s2Flow article p{font-size:20px;color:#526779}.s2Flow article[data-state=done]{background:#eaf2ed;border-color:#8eb99e}.s2Flow article[data-state=failed]{background:#fff0e7;border-color:#c8957d}.s2Flow .s2Number{font-size:40px;color:#9d7944;font-weight:800;line-height:1}.s2Band{display:flex;align-items:center;gap:22px;padding:22px 26px;border-radius:22px;background:linear-gradient(115deg,#123f68,#082945);color:#f4dfb0;font-size:25px;font-weight:650;line-height:1.45}.s2CheckLayout{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;height:100%}.s2Checks{display:flex;flex-direction:column;justify-content:center;gap:12px}.s2Check{display:flex;align-items:center;gap:16px;padding:14px 17px;border:1px solid #d8c5a7;border-radius:15px;background:#fbfaf7;font-size:20px;line-height:1.3;cursor:pointer}.s2Check:has(input:checked){background:#edf4ef;border-color:#8cbaa0}.s2Check input{width:22px;height:22px;flex-shrink:0;accent-color:#18547f}.s2Progress{width:100%;height:10px;accent-color:#e9ca8b;margin:6px 0 20px}.s2ChecklistSummary{display:flex;flex-direction:column;justify-content:center}.s2ChecklistSummary .s2Count{font-size:52px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums;color:#f4dfb0;margin-bottom:4px}.s2ChecklistSummary p{font-size:20px;line-height:1.4;margin-bottom:14px}.s2ChecklistSummary small{font-size:14px;line-height:1.4;color:#c5d5e1}.s2ChecklistSummary h2{font-size:26px;margin-bottom:12px}.s2ChecklistSummary .s2Status{font-size:17px;line-height:1.4;padding:12px 15px;margin-bottom:14px}.s2ChecklistSummary .copyControl{align-self:flex-start;margin-bottom:18px}.s2Stack{display:flex;flex-direction:column;gap:16px;justify-content:center}.s2Stack .s2Panel{border-left:4px solid #b39159;padding:20px 23px}.s2Stack h3{margin:0 0 10px}.s2Stack p{font-size:20px;margin:0;color:#526779}.s2Prompt{display:flex;flex-direction:column;gap:18px}.s2PromptTop{display:flex;justify-content:space-between;align-items:center;gap:14px}.s2PromptTop h2{font-size:24px;margin:0}.s2 .copyControl{border:1px solid #b39159;border-radius:12px;padding:10px 15px;background:#f4dfb0;color:#082945;font:700 16px Inter,sans-serif;cursor:pointer;min-height:44px}.s2Prompt textarea{flex:1;min-height:0;resize:none;padding:18px;border:1px solid #7895a9;border-radius:14px;background:#041c31;color:#f7f4ed;font-size:19px;line-height:1.65}.s2Schema{display:grid;grid-template-columns:minmax(0,1.65fr) 1fr;gap:24px}.s2Table{width:100%;border-collapse:collapse;font-size:18px}.s2Table th{text-align:left;color:#9d7944;padding:12px 10px;border-bottom:2px solid #b39159;font-size:16px}.s2Table td{padding:15px 10px;border-bottom:1px solid #e1d6c5}.s2Table code{font:600 17px Inter,sans-serif;color:#123f68}.s2Table td:first-child{font-weight:700}.s2TableCaption{margin:0 0 16px;font-size:24px;font-weight:750}.s2Tag{display:inline-flex;align-items:center;gap:8px;padding:6px 11px;border-radius:8px;background:#e9ca8b24;border:1px solid #b3915966;color:inherit;font-size:15px;font-weight:650}.s2Sim{display:flex;flex-direction:column;gap:18px;height:100%}.s2Sim>.s2Panel{flex:1}.s2Devices{display:grid;grid-template-columns:1fr 1fr;gap:22px;flex:1}.s2Device{display:flex;flex-direction:column;gap:16px}.s2Device h2{margin:0}.s2Device .s2Status{margin-top:auto}.s2Device p{margin:0;font-size:22px}.s2FormGrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;height:100%}.s2Form{display:flex;flex-direction:column;gap:15px}.s2Form label,.s2Planner label{display:flex;flex-direction:column;gap:7px;font-size:18px;font-weight:650}.s2Form input,.s2Planner input[type=text]{width:100%;border:1px solid #b5c6d1;border-radius:12px;padding:12px 14px;background:#fff;color:#17324a;min-height:46px;font-size:20px}.s2Form h2{margin:0}.s2Form .s2Controls{margin-top:auto}.s2Stored{display:flex;flex-direction:column;gap:16px}.s2Stored h2{margin:0}.s2Stored .s2Table{background:#fbfaf7;color:#17324a;border-radius:12px;font-size:17px}.s2Stored .s2Table td{padding:12px}.s2Stored .s2Status{margin-top:auto}.s2Question{display:flex;flex-direction:column;gap:18px}.s2Question h2{margin:0;font-size:29px;min-height:70px;line-height:1.4}.s2Answer{display:block;width:100%;text-align:left;padding:18px 23px;border:1px solid #d5bd94;background:#fbfaf7;border-radius:17px;color:#17324a;font-size:23px!important;font-weight:600!important;cursor:pointer}.s2Answer[aria-pressed=true]{background:#082945;color:#f4dfb0;border-color:#b39159}.s2Question>.s2Controls{margin-top:auto}.s2Question .s2Status{min-height:88px}.s2QuestionPosition{font-size:16px;font-weight:700;color:#9d7944;letter-spacing:.08em}.s2Planner{display:grid;grid-template-columns:1fr 1.1fr;gap:24px;height:100%}.s2Planner .s2Panel{display:flex;flex-direction:column;gap:20px}.s2Planner h2,.s2Planner p{margin:0}.s2Planner label:has(input[type=checkbox]){flex-direction:row;align-items:center;gap:12px;font-size:20px}.s2Planner input[type=checkbox]{width:22px;height:22px;accent-color:#18547f}.s2PlannerResult{display:flex;flex-direction:column;gap:18px}.s2PlannerResult .s2Controls{margin-top:auto}.s2PlannerResult p{font-size:20px}.s2Cover{padding:54px;display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center;background:radial-gradient(ellipse at 82% 20%,#18547f,#082945 56%,#041c31);color:#fbfaf7}.s2Cover h1{font-size:53px;letter-spacing:-1.8px;line-height:1.15;margin:0 0 24px;font-weight:800}.s2Cover h1 em{font-style:normal;color:#e9ca8b}.s2Cover p{font-size:23px;color:#d4e4ef;margin:0 0 30px}.s2Cover .s2Stack{gap:20px}.s2CoverTool{display:flex;align-items:center;gap:22px;padding:27px;border:1px solid #b39159;border-radius:24px;background:#f7f4ed;color:#17324a}.s2CoverTool h2{margin:0 0 9px;font-size:28px}.s2CoverTool p{margin:0;font-size:20px;color:#526779}.s2CoverTool .s2Logo{width:76px;height:76px;flex-basis:76px;background:#fff}.s2Cover .s2Tag{font-size:18px;padding:10px 14px}.s2 .s2Enter{animation:s2Arrive .35s cubic-bezier(.22,1,.36,1) both}@keyframes s2Arrive{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.s2 *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+`;
+function s2Mark(name) { return h("span", { className: "s2Logo", "aria-hidden": "true" }, name && assets[name] ? h("img", { src: assets[name], alt: "" }) : h("svg", { viewBox: "0 0 40 40", fill: "none", stroke: "currentColor", "stroke-width": "2.2" },
+    h("rect", { x: "5", y: "7", width: "30", height: "25", rx: "6" }),
+    h("path", { d: "m13 20 5 5 10-11" }))); }
+function s2Button(label, action, primary = false) { return h("button", { type: "button", className: 's2Button' + (primary ? ' primary' : ''), onClick: action }, label); }
+function s2Status(text, kind = '') { return h("div", { className: "s2Status", role: "status", "aria-live": "polite", "data-kind": kind }, text); }
+function s2Tabs(s) {
+    const host = h('div', { className: 's2Split' }), nav = h('div', { className: 's2Tabs', role: 'group', 'aria-label': 'Nội dung chi tiết' }), detail = h('div', { className: 's2Panel s2Navy s2Detail', role: 'region', 'aria-label': 'Giải thích lựa chọn' });
+    const buttons = [];
+    function show(index) { const card = s.cards[index]; buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === index))); detail.replaceChildren(s2Mark(card.logo), h("h2", null, card.title), h("p", null, card.text), ...(card.detail ? [s2Status(card.detail)] : [])); }
+    s.cards.forEach((card, index) => { const button = h("button", { type: "button", className: "s2Tab", "aria-pressed": index === 0, onClick: () => show(index) },
+        h("span", { "aria-hidden": "true" }, String(index + 1).padStart(2, '0')),
+        h("strong", null, card.title)); buttons.push(button); nav.append(button); });
+    host.append(nav, detail);
+    show(0);
+    return host;
+}
+function s2Flow(s) { return h("div", { className: "s2FlowLayout" },
+    h("div", { className: "s2Flow", style: { gridTemplateColumns: 'repeat(' + s.cards.length + ',minmax(0,1fr))' } }, s.cards.map((c, i) => h("article", null,
+        c.logo ? s2Mark(c.logo) : h("span", { className: "s2Number", "aria-hidden": "true" }, String(i + 1).padStart(2, '0')),
+        h("h3", null, c.title),
+        h("p", null, c.text)))),
+    h("div", { className: "s2Band" }, s.verify || s.message)); }
+function s2Checklist(s) {
+    const host = h('div', { className: 's2CheckLayout' }), list = h('div', { className: 's2Checks' }), count = h("div", { className: "s2Count" },
+        "0 / ",
+        (s.checks || []).length), progress = h("progress", { className: "s2Progress", value: "0", max: (s.checks || []).length, "aria-label": "S\u1ED1 m\u1EE5c t\u1EF1 ki\u1EC3m tra" }), status = s2Status('Chỉ đánh dấu sau khi bạn đã quan sát kết quả.');
+    const copy = s.prompt ? localCopyButton(s.prompt) : null;
+    if (copy)
+        copy.textContent = 'Sao ch?p k? ho?ch lab';
+    const chosen = new Set(), items = s.checks || [];
+    items.forEach((item, index) => list.append(h("label", { className: "s2Check" },
+        h("input", { type: "checkbox", onChange: e => { e.currentTarget.checked ? chosen.add(index) : chosen.delete(index); count.textContent = chosen.size + ' / ' + items.length; progress.value = chosen.size; status.textContent = chosen.size === items.length ? 'Bạn đã tự xác nhận đủ các mục. Giữ lại bằng chứng và phần chưa kiểm tra.' : 'Tiếp tục đối chiếu kết quả với checklist.'; } }),
+        h("span", null, item))));
+    host.append(list, h("aside", { className: "s2Panel s2Navy s2ChecklistSummary" },
+        h("h2", null, s.visual === 'launch-lab' ? 'Bàn giao sản phẩm' : 'Kết quả cần có'),
+        count,
+        progress,
+        h("p", null, s.verify),
+        copy || status,
+        h("small", null, "T\u1EF1 \u0111\u00E1nh d\u1EA5u trong slide \u00B7 kh\u00F4ng t\u1EF1 ki\u1EC3m tra d\u1ECBch v\u1EE5 th\u1EADt.")));
+    return host;
+}
+function s2Prompt(s) {
+    const area = h("textarea", { spellcheck: false, "aria-label": "Prompt c\u00F3 th\u1EC3 ch\u1EC9nh s\u1EEDa", value: s.prompt || '' });
+    const copy = localCopyButton(() => area.value);
+    copy.textContent = 'Sao chép prompt';
+    return h("div", { className: "s2Split" },
+        h("div", { className: "s2Stack" }, s.cards.map(c => h("article", { className: "s2Panel" },
+            h("h3", null, c.title),
+            h("p", null, c.text)))),
+        h("div", { className: "s2Panel s2Navy s2Prompt" },
+            h("div", { className: "s2PromptTop" },
+                h("h2", null, "Giao vi\u1EC7c cho AI"),
+                copy),
+            area));
+}
+function s2Persistence() {
+    const host = h('div', { className: 's2Sim' });
+    let sent = false, device = 'A', remote = false;
+    function paint() { host.replaceChildren(h("div", { className: "s2Devices" },
+        h("article", { className: "s2Panel s2Device" },
+            h("span", { className: "s2Tag" }, "M\u00F4 ph\u1ECFng \u00B7 kh\u00F4ng ghi d\u1EEF li\u1EC7u th\u1EADt"),
+            h("h2", null,
+                "Tr\u00ECnh duy\u1EC7t ",
+                device),
+            h("p", null, remote ? 'Đọc từ database dùng chung.' : 'Đọc localStorage của riêng trình duyệt này.'),
+            s2Status(sent && (device === 'A' || remote) ? 'Có đăng ký tư vấn mẫu.' : 'Chưa có đăng ký trên thiết bị này.', sent && (device === 'A' || remote) ? 'good' : ''),
+            h("small", null, "Reload kh\u00F4ng x\u00F3a localStorage. \u0110\u1ED5i tr\u00ECnh duy\u1EC7t l\u00E0 ph\u00E9p th\u1EED kh\u00E1c.")),
+        h("article", { className: "s2Panel s2Navy s2Device" },
+            h("h2", null, remote ? 'Supabase · dữ liệu chung' : 'Lưu trên trình duyệt'),
+            h("p", null, remote ? 'Mô phỏng đã chuyển nơi lưu. Trong project thật, phải tìm được dòng tương ứng trong database.' : 'Bản mẫu chỉ lưu trong trình duyệt A. Deploy website không tự di chuyển dữ liệu đó.'),
+            h("div", { className: "s2Controls" },
+                s2Button('Gửi mẫu ở A', () => { sent = true; device = 'A'; paint(); }, true),
+                s2Button('Reload A', () => { device = 'A'; paint(); }),
+                s2Button('Mở trình duyệt B', () => { device = 'B'; paint(); }),
+                s2Button(remote ? 'Xem localStorage' : 'So với database', () => { remote = !remote; paint(); }))))); }
+    paint();
+    return host;
+}
+function s2Schema() { const fields = [['id', 'UUID', 'Sinh tự động'], ['name', 'text', 'Bắt buộc'], ['email', 'text', 'Bắt buộc · kiểm tra định dạng'], ['plan', 'text', 'Đối chiếu gói thật trong app'], ['goal', 'text', 'Nhu cầu tư vấn'], ['created_at', 'timestamptz', 'Mặc định từ database']]; return h("div", { className: "s2Schema" },
+    h("div", { className: "s2Panel" },
+        h("div", { className: "s2TableCaption" }, "registrations"),
+        h("table", { className: "s2Table" },
+            h("thead", null,
+                h("tr", null,
+                    h("th", null, "C\u1ED8T"),
+                    h("th", null, "KI\u1EC2U"),
+                    h("th", null, "QUY T\u1EAEC"))),
+            h("tbody", null, fields.map(row => h("tr", null, row.map((cell, i) => h("td", null, i === 0 ? h("code", null, cell) : cell))))))),
+    h("div", { className: "s2Panel s2Navy s2Detail" },
+        s2Mark('Supabase'),
+        h("h2", null, "M\u1ED9t d\u00F2ng = m\u1ED9t \u0111\u0103ng k\u00FD"),
+        h("p", null, "Gi\u1EEF t\u00EAn, email, g\u00F3i v\u00E0 nhu c\u1EA7u t\u1EEB form Project c\u1EE7a b\u1EA1n."),
+        s2Status('Database bổ sung ID và thời điểm tạo. Email không mặc định phải là duy nhất.'))); }
+function s2RegistrationDemo() {
+    const name = h("input", { type: "text", value: "H\u1ECDc vi\u00EAn EIU", "aria-label": "T\u00EAn m\u1EABu" }), email = h("input", { type: "email", value: "hocvien@example.test", "aria-label": "Email m\u1EABu" });
+    const rows = [], table = h('div', null), status = s2Status('Chưa gửi. Chỉ mô phỏng luồng trong slide.'), count = h("span", { className: "s2Tag" }, "0 d\u00F2ng m\u1EABu");
+    let offline = false;
+    const network = s2Button('Giả lập lỗi mạng', () => { offline = !offline; network.setAttribute('aria-pressed', String(offline)); network.textContent = offline ? 'Tắt lỗi mạng' : 'Giả lập lỗi mạng'; });
+    network.setAttribute('aria-pressed', 'false');
+    const form = h("form", { className: "s2Panel s2Form", noValidate: true, onSubmit: e => { e.preventDefault(); if (!name.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+            status.textContent = 'Chưa gửi: cần tên và email hợp lệ.';
+            status.dataset.kind = 'bad';
+            return;
+        } if (offline) {
+            status.textContent = 'Lưu thất bại: lỗi kết nối. Không báo thành công, không đổi về localStorage.';
+            status.dataset.kind = 'bad';
+            return;
+        } rows.push({ id: rows.length + 1, email: email.value.trim().toLowerCase() }); table.replaceChildren(h("table", { className: "s2Table" },
+            h("thead", null,
+                h("tr", null,
+                    h("th", null, "ID m\u1EABu"),
+                    h("th", null, "Email"))),
+            h("tbody", null, rows.slice(-3).map(row => h("tr", null,
+                h("td", null, row.id),
+                h("td", null, row.email)))))); count.textContent = rows.length + ' dòng mẫu'; status.textContent = 'Đã nhận xác nhận lưu từ database mô phỏng.'; status.dataset.kind = 'good'; } },
+        h("h2", null, "Form Project c\u1EE7a b\u1EA1n"),
+        h("label", null,
+            "T\u00EAn",
+            name),
+        h("label", null,
+            "Email",
+            email),
+        h("span", { className: "s2Tag" }, "G\u00F3i v\u00E0 nhu c\u1EA7u gi\u1EEF theo form th\u1EADt."),
+        h("div", { className: "s2Controls" },
+            h("button", { type: "submit", className: "s2Button primary" }, "G\u1EEDi \u0111\u0103ng k\u00FD m\u1EABu"),
+            network));
+    return h("div", { className: "s2FormGrid" },
+        form,
+        h("aside", { className: "s2Panel s2Navy s2Stored" },
+            h("h2", null, "Supabase m\u00F4 ph\u1ECFng"),
+            count,
+            table,
+            status,
+            h("small", null, "Kh\u00F4ng k\u1EBFt n\u1ED1i Supabase th\u1EADt. Trong project, \u0111\u1ED1i chi\u1EBFu b\u1EA3n ghi t\u1EA1i Table Editor.")));
+}
+function s2Pipeline(s) {
+    const host = h('div', { className: 's2Sim' });
+    let step = 0, failed = false;
+    function paint() { const version = step === 3 && !failed ? 'v2' : 'v1'; host.replaceChildren(h("div", { className: "s2FlowLayout" },
+        h("div", { className: "s2Flow", style: { gridTemplateColumns: 'repeat(4,minmax(0,1fr))' } }, s.cards.map((c, i) => h("article", { "data-state": failed && i === 2 ? 'failed' : i <= step ? 'done' : 'pending' },
+            s2Mark(c.logo),
+            h("h3", null, c.title),
+            h("p", null, c.text)))),
+        s2Status(failed ? 'Build v2 lỗi. Website tiếp tục phục vụ v1; cần sửa lỗi rồi triển khai lại.' : step === 3 ? 'Website đã chuyển sang v2. Mở URL và xác nhận thay đổi.' : 'Đang chuẩn bị v2. Website vẫn phục vụ ' + version + '.', failed ? 'bad' : step === 3 ? 'good' : ''),
+        h("div", { className: "s2Controls" },
+            h("button", { className: "s2Button primary", type: "button", "data-action": "next", disabled: failed || step === 3, onClick: () => { step = Math.min(3, step + 1); paint(); host.querySelector('[data-action="next"]')?.focus(); } }, "B\u01B0\u1EDBc ti\u1EBFp theo"),
+            s2Button('Thử build lỗi', () => { step = 2; failed = true; paint(); }),
+            s2Button('Sửa và build lại', () => { step = 2; failed = false; paint(); }),
+            s2Button('Đặt lại', () => { step = 0; failed = false; paint(); }),
+            h("span", { className: "s2Tag" },
+                "Website: ",
+                version,
+                " \u00B7 m\u00F4 ph\u1ECFng")))); }
+    paint();
+    return host;
+}
+function s2Drive() {
+    const host = h('div', { className: 's2Split' });
+    let invited = true, publicLink = false;
+    function paint() { host.replaceChildren(h("div", { className: "s2Panel s2Stack" },
+        h("h2", null, "Brochure tr\u00EAn Drive"),
+        h("p", null, "M\u00F4 ph\u1ECFng quy\u1EC1n c\u1EE7a m\u1ED9t file, kh\u00F4ng thay \u0111\u1ED5i chia s\u1EBB th\u1EADt."),
+        h("div", { className: "s2Controls" },
+            h("button", { type: "button", className: "s2Button", "aria-pressed": invited, onClick: () => { invited = true; paint(); } }, "Ng\u01B0\u1EDDi \u0111\u01B0\u1EE3c m\u1EDDi"),
+            h("button", { type: "button", className: "s2Button", "aria-pressed": !invited, onClick: () => { invited = false; paint(); } }, "T\u00E0i kho\u1EA3n kh\u00E1c")),
+        h("div", { className: "s2Controls" },
+            h("button", { type: "button", className: "s2Button", "aria-pressed": !publicLink, onClick: () => { publicLink = false; paint(); } }, "Restricted"),
+            h("button", { type: "button", className: "s2Button", "aria-pressed": publicLink, onClick: () => { publicLink = true; paint(); } }, "Anyone with link"))), h("div", { className: "s2Panel s2Navy s2Detail" },
+        s2Mark('Google Drive'),
+        h("h2", null, invited || publicLink ? 'Mở được tài liệu' : 'Không có quyền xem'),
+        h("p", null, publicLink ? 'Ai có link đều có thể mở nếu chính sách tổ chức cho phép. Chỉ dùng cho tài liệu chủ đích công khai.' : invited ? 'Đúng tài khoản đã được cấp Viewer: có thể xem file.' : 'Link đúng nhưng tài khoản chưa được cấp quyền. Cần kiểm tra người nhận và chia sẻ.'),
+        s2Status('Tài liệu riêng: giữ Restricted và chỉ mời người cần xem. Không đổi sang Public chỉ để né lỗi.'))); }
+    paint();
+    return host;
+}
+const sectionTwoQuestions = [
+    { q: 'Cần lưu tên, email và gói đăng ký để đội tư vấn xử lý.', options: ['Supabase Database', 'Chỉ GitHub'], answer: 0, why: 'Đây là dữ liệu ứng dụng có cấu trúc. GitHub giữ code; không phải hộp đăng ký khách hàng.' },
+    { q: 'Website chỉ giới thiệu dịch vụ, chưa có form hoặc dữ liệu cần lưu.', options: ['Bắt buộc nối cả Supabase và Drive', 'Có thể triển khai website trước'], answer: 1, why: 'Chỉ thêm dịch vụ khi có nhu cầu. Hosting đủ để phục vụ nội dung website.' },
+    { q: 'Brochure là PDF cộng tác với phòng truyền thông.', options: ['Google Drive với quyền phù hợp', 'Đưa token truy cập vào mã nguồn'], answer: 0, why: 'Drive phù hợp cho tài liệu cộng tác. Không đưa token vào app; Supabase Storage cũng là lựa chọn lưu file tùy nhu cầu.' },
+    { q: 'Push commit mới nhưng build Vercel thất bại. Website đang chạy bản nào?', options: ['Chắc chắn đã có code mới', 'Bản được triển khai thành công trước đó'], answer: 1, why: 'Push cập nhật repository. Website chỉ đổi khi build và deployment đúng phiên bản thành công.' }
+];
+function s2Quiz() {
+    const host = h('div', { className: 's2Question' }), answers = [];
+    let current = 0;
+    function paint() { const q = sectionTwoQuestions[current], answer = answers[current]; host.replaceChildren(h("div", { className: "s2QuestionPosition" },
+        "T\u00CCNH HU\u1ED0NG ",
+        current + 1,
+        " / ",
+        sectionTwoQuestions.length), h("h2", null, q.q), ...q.options.map((label, i) => h("button", { type: "button", className: "s2Answer", "aria-pressed": answer === i, onClick: () => { answers[current] = i; paint(); host.querySelectorAll('.s2Answer')[i].focus(); } }, label)), s2Status(answer === undefined ? 'Chọn một phương án và đọc giải thích.' : (answer === q.answer ? 'Phù hợp. ' : 'Xem lại. ') + q.why, answer === undefined ? '' : answer === q.answer ? 'good' : 'bad'), h("div", { className: "s2Controls" },
+        h("button", { type: "button", className: "s2Button", disabled: current === 0, onClick: () => { current--; paint(); } }, "Tr\u01B0\u1EDBc"),
+        h("button", { type: "button", className: "s2Button primary", disabled: current === sectionTwoQuestions.length - 1, onClick: () => { current++; paint(); } }, "Ti\u1EBFp"),
+        h("span", { className: "s2Tag" },
+            answers.filter((a, i) => a === sectionTwoQuestions[i].answer).length,
+            " / 4 \u0111\u00FAng \u00B7 t\u1EF1 ki\u1EC3m tra"))); }
+    paint();
+    return host;
+}
+function s2Planner() {
+    const idea = h("input", { type: "text", "aria-label": "\u00DD t\u01B0\u1EDFng \u1EE9ng d\u1EE5ng", placeholder: "V\u00ED d\u1EE5: nh\u1EADn y\u00EAu c\u1EA7u t\u01B0 v\u1EA5n cho ph\u00F2ng ban" }), data = h("input", { type: "checkbox" }), files = h("input", { type: "checkbox" }), result = h('div', { className: 's2Panel s2Navy s2PlannerResult', role: 'region', 'aria-label': 'Kế hoạch đề xuất' });
+    let snapshot = '';
+    function generate() {
+        const name = idea.value.trim();
+        if (!name) {
+            result.replaceChildren(h("h2", null, "B\u1EAFt \u0111\u1EA7u t\u1EEB m\u1ED9t nhu c\u1EA7u"), h("p", null, "Nh\u1EADp \u00FD t\u01B0\u1EDFng, ch\u1ECDn nhu c\u1EA7u d\u1EEF li\u1EC7u ho\u1EB7c t\u00E0i li\u1EC7u r\u1ED3i t\u1EA1o k\u1EBF ho\u1EA1ch."));
+            snapshot = '';
+            return;
+        }
+        snapshot = 'Ý tưởng: ' + name + '\nGiữ quy trình: mô tả → AI thực hiện → kiểm tra → Commit/Push.\nCông cụ: VS Code + GitHub + Vercel' + (data.checked ? ' + Supabase' : '') + (files.checked ? ' + Google Drive' : '') + '.\n' + (data.checked ? 'Thiết kế bảng, quyền tối thiểu, kiểm tra lưu thật và không công khai dữ liệu riêng.' : 'Chưa cần database khi chỉ giới thiệu nội dung.') + '\n' + (files.checked ? 'Bắt đầu bằng liên kết tài liệu, kiểm tra đúng tài khoản và quyền file.' : 'Chưa cần Drive khi không có tài liệu riêng.') + '\nNghiệm thu: URL đúng phiên bản, chức năng hoạt động, dữ liệu và quyền được thử; ghi rõ phần chưa kiểm tra.';
+        const copy = localCopyButton(() => snapshot);
+        copy.textContent = 'Sao chép kế hoạch';
+        result.replaceChildren(h("h2", null, "Ph\u01B0\u01A1ng \u00E1n cho \u00FD t\u01B0\u1EDFng c\u1EE7a b\u1EA1n"), h("p", null, name), h("div", { className: "s2Controls" }, ['VS Code', 'GitHub', 'Vercel', ...(data.checked ? ['Supabase'] : []), ...(files.checked ? ['Google Drive'] : [])].map(t => h("span", { className: "s2Tag" }, t))), h("p", null, data.checked ? 'Thêm bảng dữ liệu và quyền truy cập.' : 'Chưa cần database cho trang chỉ giới thiệu.'), h("p", null, files.checked ? 'Thêm link tài liệu và thử quyền người nhận.' : 'Chưa cần dịch vụ tài liệu riêng.'), h("div", { className: "s2Controls" }, copy));
+    }
+    generate();
+    return h("div", { className: "s2Planner" },
+        h("div", { className: "s2Panel" },
+            h("h2", null, "\u1EE8ng d\u1EE5ng cho c\u00F4ng vi\u1EC7c c\u1EE7a b\u1EA1n"),
+            h("label", null,
+                "\u00DD t\u01B0\u1EDFng",
+                idea),
+            h("label", null,
+                data,
+                "C\u1EA7n l\u01B0u v\u00E0 c\u1EADp nh\u1EADt d\u1EEF li\u1EC7u"),
+            h("label", null,
+                files,
+                "C\u1EA7n chia s\u1EBB t\u00E0i li\u1EC7u ho\u1EB7c file"),
+            s2Button('Tạo kế hoạch', generate, true),
+            h("small", null, "K\u1EBF ho\u1EA1ch c\u1EE5c b\u1ED9 \u00B7 kh\u00F4ng t\u1EA1o t\u00E0i kho\u1EA3n hay tri\u1EC3n khai th\u1EADt.")),
+        result);
+}
+const s2LocalCopyCss = `
+.s2LocalSlide .copyControl{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:38px;border:1px solid #b39159;border-bottom:3px solid #9d7944;border-radius:10px;background:linear-gradient(#fff4d9,#e9ca8b);color:#082945;font-weight:800;box-shadow:0 3px 0 #75512e66,0 5px 12px #041c3122;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s;animation:copyControlInvite 2.8s ease-in-out infinite}.s2LocalSlide .localCommand .copyControl{min-width:140px;flex-shrink:0}.s2LocalSlide .copyControl::after{content:'';display:block;flex:0 0 11px;width:11px;height:13px;margin:3px 4px 0 0;border:2px solid currentColor;border-radius:2px;box-shadow:4px -4px 0 -2px #f4dfb0,4px -4px 0 0 currentColor}.s2LocalSlide .copyControl:hover:not(:disabled){transform:translateY(-2px) scale(1.025);background:#fff4d9;box-shadow:0 5px 0 #75512e66,0 8px 18px #e9ca8b55;animation:none}.s2LocalSlide .copyControl:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #75512e66;animation:none}.s2LocalSlide .copyControl:focus-visible{outline:3px solid #e9ca8b;outline-offset:4px;animation:none}.s2LocalSlide .copyControl:disabled{cursor:progress;animation:none}.s2LocalSlide .copyControl[data-state=copied]{background:#dcebdc;border-color:#759771;color:#244e2d;animation:none}.s2LocalSlide .copyControl[data-state=copied]::after,.s2LocalSlide .copyControl[data-state=copying]::after{display:none}.s2LocalSlide .copyControl[data-state=copying]::before{content:'';width:13px;height:13px;border:2px solid #08294544;border-top-color:#082945;border-radius:50%;animation:copyControlSpin .7s linear infinite}@keyframes copyControlSpin{to{transform:rotate(360deg)}}@keyframes copyControlInvite{0%,100%{filter:drop-shadow(0 0 0 #e9ca8b00)}50%{filter:drop-shadow(0 0 6px #e9ca8b88)}}@media(prefers-reduced-motion:reduce){.s2LocalSlide .copyControl,.s2LocalSlide .copyControl::before{animation:none!important;transition:none}.s2LocalSlide .copyControl:hover,.s2LocalSlide .copyControl:active{transform:none}}
+`;
+const s2LocalFlowCss = `
+.s2LocalSlide .s2LocalFlowStep:first-of-type>p{position:relative;display:flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;padding:8px 12px;border:1px solid #B39159;border-radius:12px;background:#F4DFB044;color:#082945;font-weight:750;font-size:20px;line-height:1.3}.s2LocalSlide .s2LocalFlowStep:first-of-type>p::before{content:'';position:absolute;inset:-3px;border:2px solid #B39159;border-radius:14px;box-shadow:0 0 14px #E9CA8B66;pointer-events:none;animation:s2FolderFrameGlow 3s ease-in-out infinite}@keyframes s2FolderFrameGlow{0%,100%{opacity:.2}50%{opacity:.85}}@media(prefers-reduced-motion:reduce){.s2LocalSlide .s2LocalFlowStep:first-of-type>p::before{animation:none!important;opacity:.4}}
+.s2LocalSlide .s2LocalFlowIcon{animation:s2LocalIconFloat 3.6s ease-in-out infinite;transform-origin:center}.s2LocalSlide .s2LocalFlowStep:nth-of-type(2) .s2LocalFlowIcon{animation-delay:-1.2s}.s2LocalSlide .s2LocalFlowStep:nth-of-type(3) .s2LocalFlowIcon{animation-delay:-2.4s}@keyframes s2LocalIconFloat{0%,100%{transform:translateY(2px) rotate(-1deg)}50%{transform:translateY(-6px) rotate(1deg)}}@media(prefers-reduced-motion:reduce){.s2LocalSlide .s2LocalFlowIcon{animation:none!important;transform:none!important}}
+.s2.s2LocalSlide{border:0;border-radius:0;box-shadow:none;padding:0 42px}.s2LocalSlide .s2Header{height:300px;display:flex;align-items:center;justify-content:center;text-align:center}.s2LocalSlide .s2Header h1{margin:0;width:100%}.s2LocalSlide .s2Header p{display:none}.s2LocalSlide .s2Body{height:320px;margin:0}.s2LocalSlide .s2LocalFlow{padding:0 8px 60px}.s2LocalSlide .s2LocalFlowStep{display:grid;grid-template-rows:120px 36px 44px;justify-items:center;align-items:center}.s2LocalCommand{display:flex;align-items:center;justify-content:center;gap:14px;white-space:nowrap}.s2LocalSlide .s2LocalCommand .copyControl{font-size:16px;padding:8px 12px;min-width:116px;flex-shrink:0}
+
+.s2LocalFlow{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr) 64px minmax(0,1fr);align-items:center;gap:12px;padding:0 8px 40px}.s2LocalFlowStep{display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px;min-width:0}.s2LocalFlowIcon{width:120px;height:120px;display:grid;place-items:center;border:1px solid #B39159;border-radius:28px;background:#082945;color:#E9CA8B;box-shadow:0 8px 24px #0829450c}.s2LocalFlowIcon svg{width:66px;height:66px}.s2LocalFlowIcon:has(img){background:#FBFAF7}.s2LocalFlowIcon img{width:76px;height:76px;object-fit:contain}.s2LocalFlowStep h2{font-size:25px;font-weight:750;line-height:1.3;letter-spacing:-.5px;white-space:nowrap}.s2LocalFlowStep p{font-size:20px;color:#687987;line-height:1.4;white-space:nowrap}.s2LocalFlowStep code{display:block;font:650 23px Inter,sans-serif;color:#123F68;white-space:nowrap}.s2LocalFlowArrow{width:56px;height:34px;color:#B39159;margin-top:-68px}
+`;
+function s2LocalFlow(s) { return h("div", { className: "s2LocalFlow" },
+    h("style", null, s2LocalFlowCss + s2LocalCopyCss),
+    s.cards.map((c, i) => h(Fragment, null,
+        i > 0 && h("svg", { className: "s2LocalFlowArrow", viewBox: "0 0 56 34", fill: "none", stroke: "currentColor", "stroke-width": "2.5", "aria-hidden": "true" },
+            h("path", { d: "M3 17h47M37 5l13 12-13 12" })),
+        h("section", { className: "s2LocalFlowStep" },
+            h("div", { className: "s2LocalFlowIcon", "aria-hidden": "true" }, i === 0 ? h("img", { src: assets['VS Code'], alt: "" }) : i === 1 ? h("svg", { viewBox: "0 0 64 64", fill: "none", stroke: "currentColor", "stroke-width": "3", "stroke-linecap": "round", "stroke-linejoin": "round" },
+                h("rect", { x: "5", y: "9", width: "54", height: "46", rx: "8" }),
+                h("path", { d: "m16 24 9 8-9 8m17 0h14" })) : h("svg", { viewBox: "0 0 64 64", fill: "none", stroke: "currentColor", "stroke-width": "3", "stroke-linecap": "round", "stroke-linejoin": "round" },
+                h("rect", { x: "5", y: "9", width: "54", height: "46", rx: "8" }),
+                h("path", { d: "M5 22h54M14 16h1m7 0h1m-1 17-7 7 7 7m20-14 7 7-7 7m-9-15-4 16" }))),
+            h("h2", null, c.title),
+            i === 0 ? h("p", null, c.text) : i === 1 ? h("div", { className: "s2LocalCommand" },
+                h("code", null, c.text),
+                localCopyButton(c.text)) : h("code", null, c.text))))); }
+const s2ServiceCss = `
+.s2ServicePlanList .s2ServicePlan.freePlan{border-color:var(--service-accent);margin:12px 0 22px}.s2FreeRing{position:absolute;left:-1px;top:-1px;width:calc(100% + 2px);height:calc(100% + 2px);overflow:visible;pointer-events:none;fill:none;stroke:var(--service-accent)}.s2FreeRingBase{stroke-width:3;opacity:.35}.s2FreeRingTrail{stroke-width:7;stroke-dasharray:18 82;stroke-linecap:round;opacity:.65;filter:drop-shadow(0 0 7px var(--service-accent));animation:s2FreeRingTravel 1.8s linear infinite}.s2FreeRingTrace{stroke:#fff;stroke-width:8;stroke-dasharray:3 97;stroke-linecap:round;filter:drop-shadow(0 0 5px var(--service-accent)) drop-shadow(0 0 12px var(--service-accent));animation:s2FreeRingTravel 1.8s linear infinite}@keyframes s2FreeRingTravel{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}@media(prefers-reduced-motion:reduce){.s2Service .s2FreeRingTrail{animation:none!important;filter:none;stroke-dasharray:none;opacity:.3}.s2Service .s2FreeRingTrace{animation:none!important;filter:none;stroke-dasharray:none;opacity:.3}}
+
+.s2Service,.s2Service *{box-sizing:border-box}.s2Service{width:1280px;height:720px;overflow:hidden;padding:42px 52px;color:#ededed;font-family:Inter,'Segoe UI','Noto Sans',Arial,sans-serif;background:#101211;--service-accent:#3ecf8e;--service-muted:#a4b4aa;--service-line:#30443a;--service-card:#171e1a;position:relative}.s2Service:before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 15% 30%,#3ecf8e0c,transparent 58%)}.s2Service.s2Vercel{background:#080808;--service-accent:#fff;--service-muted:#aaa;--service-line:#333;--service-card:#121212}.s2Vercel:before{background:linear-gradient(90deg,#ffffff05 1px,transparent 1px),linear-gradient(#ffffff05 1px,transparent 1px);background-size:48px 48px}.s2ServiceHeader{position:relative;display:flex;align-items:center;justify-content:space-between;height:76px}.s2ServiceBrand{display:flex;align-items:center;gap:18px}.s2ServiceBrand img{width:56px;height:56px;object-fit:contain;animation:s2ServiceFloat 4s ease-in-out infinite}.s2Vercel .s2ServiceBrand img{filter:brightness(0) invert(1)}.s2ServiceBrand h1{margin:0;font-size:56px;font-weight:750;letter-spacing:-2px;line-height:1.1}.s2ServiceBody{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 520px;gap:48px;height:530px;margin-top:24px}.s2ServiceIntro{padding-top:8px}.s2ServiceIntro h2{font-size:43px;line-height:1.15;letter-spacing:-1.5px;font-weight:700;margin:0 0 20px;max-width:550px}.s2ServiceIntro h2 em{font-style:normal;color:var(--service-accent)}.s2ServiceIntro>p{color:var(--service-muted);font-size:21px;line-height:1.5;margin:0 0 24px;max-width:520px}.s2ServiceFeatures{list-style:none;margin:0;padding:0;display:grid;gap:16px}.s2ServiceFeatures li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:15px;align-items:center;font-size:21px;line-height:1.4;min-height:54px}.s2ServiceFeatures svg{width:30px;height:30px;stroke:var(--service-accent);fill:none;stroke-width:1.8}.s2ServicePlans h2{font-size:22px;line-height:1.3;margin:0 0 5px;font-weight:650}.s2ServicePricingMeta{font-size:15px;color:var(--service-muted);margin:0 0 16px}.s2ServicePlanList{display:grid;gap:12px}.s2ServicePlan{padding:16px 20px;border:1px solid var(--service-line);border-radius:18px;background:var(--service-card);min-height:118px;position:relative}.s2ServicePlan header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.s2ServicePlan h3{font-size:24px;margin:0;font-weight:650}.s2ServicePlan strong{font-size:25px;letter-spacing:-.6px;color:var(--service-accent);white-space:nowrap}.s2ServicePlan ul{margin:0;padding-left:19px;color:#d0d6d2;font-size:18px;line-height:1.45}.s2Vercel .s2ServicePlan ul{color:#ccc}.s2ServicePlan li::marker{color:var(--service-accent)}.s2ServiceSignal{height:3px;width:210px;background:var(--service-line);margin:25px 0 0;overflow:hidden;border-radius:2px}.s2ServiceSignal:after{content:'';display:block;height:100%;width:72px;background:var(--service-accent);animation:s2ServiceSignal 3s ease-in-out infinite}@keyframes s2ServiceFloat{0%,100%{transform:translateY(2px) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}@keyframes s2ServiceSignal{0%{transform:translateX(-74px);opacity:.2}50%{opacity:1}100%{transform:translateX(212px);opacity:.2}}@media(prefers-reduced-motion:reduce){.s2Service *,.s2Service *:before,.s2Service *:after{animation:none!important;transition:none!important}.s2ServiceSignal:after{transform:translateX(68px)}}
+`;
+function s2ServiceIcon(index) { return h("svg", { viewBox: "0 0 32 32", "aria-hidden": "true" }, index === 0 ? h(Fragment, null,
+    h("ellipse", { cx: "16", cy: "7", rx: "11", ry: "4" }),
+    h("path", { d: "M5 7v17c0 5 22 5 22 0V7M5 15c0 5 22 5 22 0" })) : index === 1 ? h(Fragment, null,
+    h("rect", { x: "5", y: "13", width: "22", height: "15", rx: "4" }),
+    h("path", { d: "M10 13V8a6 6 0 0 1 12 0v5M16 19v4" })) : index === 2 ? h(Fragment, null,
+    h("path", { d: "M3 9h11l3 4h12v14H3Z" }),
+    h("path", { d: "m12 21 3 3 6-7" })) : h(Fragment, null,
+    h("path", { d: "m18 3-11 15h8l-1 11 11-17h-8Z" }))); }
+function s2HostingIcon(index) { if (index === 3)
+    return s2ServiceIcon(3); return h("svg", { viewBox: "0 0 32 32", "aria-hidden": "true" }, index === 0 ? h(Fragment, null,
+    h("circle", { cx: "9", cy: "6", r: "3" }),
+    h("circle", { cx: "9", cy: "26", r: "3" }),
+    h("circle", { cx: "25", cy: "7", r: "3" }),
+    h("path", { d: "M9 9v14m0-7h7c5 0 9-2 9-6" })) : index === 1 ? h(Fragment, null,
+    h("rect", { x: "3", y: "5", width: "26", height: "22", rx: "4" }),
+    h("path", { d: "M3 12h26m-17 6-4 3 4 3m8-6 4 3-4 3" })) : h(Fragment, null,
+    h("circle", { cx: "16", cy: "16", r: "13" }),
+    h("ellipse", { cx: "16", cy: "16", rx: "6", ry: "13" }),
+    h("path", { d: "M3 16h26M6 8h20M6 24h20" }))); }
+function s2ServiceSlide(s) { const supabase = s.visual === 'launch-supabase-intro', brand = s.cards[0], plans = s.cards.slice(1); return h("svg", { width: "100%", height: "100%", viewBox: "0 0 1280 720", xmlns: "http://www.w3.org/2000/svg", "data-preserve-original": "true" },
+    h("foreignObject", { width: "1280", height: "720" },
+        h("div", { className: 's2Service' + (supabase ? ' s2Supabase' : ' s2Vercel'), "data-section-two": s.visual, xmlns: 'http://www.w3.org/1999/xhtml' },
+            h("style", null, courseFontCss + s2ServiceCss),
+            h("header", { className: "s2ServiceHeader" },
+                h("div", { className: "s2ServiceBrand" },
+                    h("img", { src: assets[brand.logo || ''], alt: "" }),
+                    h("h1", null, s.title))),
+            h("main", { className: "s2ServiceBody" },
+                h("section", { className: "s2ServiceIntro" },
+                    h("h2", null,
+                        brand.title,
+                        h("br", null),
+                        h("em", null, brand.label)),
+                    h("p", null, brand.text),
+                    h("ul", { className: "s2ServiceFeatures" }, brand.points?.map((point, i) => h("li", null,
+                        supabase ? s2ServiceIcon(i) : s2HostingIcon(i),
+                        h("span", null, point)))),
+                    h("div", { className: "s2ServiceSignal", "aria-hidden": "true" })),
+                h("section", { className: "s2ServicePlans", "aria-label": 'Các gói ' + s.title },
+                    h("h2", null, "Ch\u1ECDn g\u00F3i theo nhu c\u1EA7u"),
+                    h("p", { className: "s2ServicePricingMeta" }, "USD/th\u00E1ng"),
+                    h("div", { className: "s2ServicePlanList" }, plans.map((plan, i) => h("article", { className: 's2ServicePlan' + (i === 0 ? ' freePlan' : '') },
+                        h(Fragment, null, i === 0 && h("svg", { className: "s2FreeRing", "aria-hidden": "true" },
+                            h("rect", { className: "s2FreeRingBase", x: "0", y: "0", width: "100%", height: "100%", rx: "18", ry: "18" }),
+                            h("rect", { className: "s2FreeRingTrail", x: "0", y: "0", width: "100%", height: "100%", rx: "18", ry: "18", pathLength: "100" }),
+                            h("rect", { className: "s2FreeRingTrace", x: "0", y: "0", width: "100%", height: "100%", rx: "18", ry: "18", pathLength: "100" }))),
+                        h("header", null,
+                            h("h3", null, plan.title),
+                            h("strong", null, plan.label)),
+                        h("ul", null, plan.points?.map(point => h("li", null, point))))))))))); }
+const s2PrepareCss = `
+.s2PrepareSlide .s2SectionReference{display:inline-block;position:relative;isolation:isolate;white-space:nowrap;font-weight:800;color:#082945;padding:2px 9px;border-radius:7px;background:#F4DFB066}.s2SectionReference::before{content:'';position:absolute;inset:0;z-index:-1;border:1px solid #B39159;border-radius:7px;background:#E9CA8B44;pointer-events:none;animation:s2SectionHighlight 2.6s ease-in-out infinite}@keyframes s2SectionHighlight{0%,100%{opacity:.25}50%{opacity:1}}@media(prefers-reduced-motion:reduce){.s2SectionReference::before{animation:none!important;opacity:1}}
+
+.s2.s2PrepareSlide{padding:36px 46px;border:0;border-radius:0;box-shadow:none}.s2PrepareSlide .s2Header{height:110px;text-align:center}.s2PrepareSlide .s2Header h1{margin-bottom:14px}.s2PrepareSlide .s2Body{height:510px;margin-top:14px}.s2Signup{display:grid;grid-template-columns:1fr 1fr;gap:24px;height:100%}.s2SignupCard{padding:26px 28px;background:#FBFAF7;border:1px solid #B39159;border-radius:24px;display:flex;flex-direction:column;min-width:0;box-shadow:0 12px 28px #041c3108}.s2SignupCard header{display:flex;align-items:center;gap:20px;margin-bottom:24px}.s2SignupCard .s2Logo{width:80px;height:80px;flex-basis:80px;padding:17px;animation:s2SignupFloat 3.6s ease-in-out infinite}.s2SignupCard:nth-child(2) .s2Logo{animation-delay:-1.8s}.s2SignupCard h2{font-size:34px;color:#082945;margin-bottom:6px}.s2SignupCard header p{font-size:22px;color:#687987}.s2SignupCard ol{margin:0;padding:0;list-style:none;counter-reset:signup;display:flex;flex-direction:column;gap:22px}.s2SignupCard li{counter-increment:signup;display:flex;gap:15px;font-size:24px;line-height:1.4;font-weight:500;color:#17324A}.s2SignupCard li::before{content:counter(signup);display:grid;place-items:center;align-self:flex-start;flex:0 0 32px;height:32px;margin-top:2px;border-radius:8px;background:#082945;color:#F4DFB0;font-size:18px;font-weight:750}.s2SignupLink{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;min-height:64px;padding:15px 21px;border:1px solid #B39159;border-radius:13px;background:#082945;color:#F4DFB0;text-decoration:none;font-size:24px;font-weight:750;transition:background .18s,transform .18s}.s2SignupLink:hover{background:#123F68;transform:translateY(-2px)}.s2SignupLink:focus-visible{outline:3px solid #2D7FB4;outline-offset:4px}.s2SignupLink::before{content:'';position:absolute;inset:-4px;border:2px solid #B39159;border-radius:17px;pointer-events:none;animation:s2SignupAttention 2.6s ease-in-out infinite}.s2SignupLink>span{display:inline-block;animation:s2SignupArrow 2.6s ease-in-out infinite}.s2SignupCard:nth-child(2) .s2SignupLink::before,.s2SignupCard:nth-child(2) .s2SignupLink>span{animation-delay:-1.3s}@keyframes s2SignupAttention{0%,100%{opacity:.3;transform:scale(1)}50%{opacity:1;transform:scale(1.015,1.07)}}@keyframes s2SignupArrow{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,-3px)}}@keyframes s2SignupFloat{0%,100%{transform:translateY(2px) rotate(-1deg)}50%{transform:translateY(-6px) rotate(1deg)}}@media(prefers-reduced-motion:reduce){.s2SignupCard .s2Logo{animation:none!important;transform:none!important}.s2SignupLink{transition:none!important;transform:none!important}.s2SignupLink::before,.s2SignupLink>span{animation:none!important;transform:none!important;opacity:1}}
+`;
+function s2PrepareSlide(s) { return h("div", { className: "s2Signup" },
+    h("style", null, s2PrepareCss),
+    s.cards.map(card => h("section", { className: "s2SignupCard" },
+        h("header", null,
+            s2Mark(card.logo),
+            h("div", null,
+                h("h2", null, card.title),
+                h("p", null, card.label))),
+        h("ol", null, card.points?.map(point => h("li", null, point))),
+        h("a", { className: "s2SignupLink", href: card.link, target: "_blank", rel: "noopener noreferrer", "aria-label": card.linkLabel + ' (mở tab mới)' },
+            card.linkLabel,
+            h("span", { "aria-hidden": "true" }, "\u2197"))))); }
+const s2GuideCss = `
+.s2.s2GuideSlide{padding:34px 42px;border:0;border-radius:0;box-shadow:none}.s2GuideSlide .s2Header{height:98px}.s2GuideSlide .s2Header h1{font-size:35px}.s2GuideSlide .s2Header p{font-size:21px}.s2GuideSlide .s2Body{height:526px;margin-top:14px}.s2Guide{display:grid;grid-template-columns:330px minmax(0,1fr);gap:24px;height:100%}.s2GuideNav{display:flex;flex-direction:column;justify-content:center;gap:16px}.s2GuideStep{display:flex;align-items:center;gap:16px;width:100%;min-height:108px;padding:21px 20px;border:1px solid #B3915980;border-left:4px solid #B39159;border-radius:20px;background:#FBFAF7;color:#082945;text-align:left;cursor:pointer;font:750 24px/1.35 Inter,sans-serif!important}.s2GuideStep>span{flex:0 0 32px;color:#9D7944;font-size:19px}.s2GuideStep[aria-pressed=true]{background:#082945;color:#F4DFB0;border-color:#B39159}.s2GuideStep[aria-pressed=true]>span{color:#E9CA8B}.s2GuideStep:hover{border-color:#9D7944}.s2GuidePanel{display:flex;flex-direction:column;gap:12px;min-width:0;padding:22px 26px;background:#FBFAF7;border:1px solid #B39159;border-radius:24px}.s2GuidePanel header{display:flex;align-items:center;gap:16px;min-height:40px}.s2GuidePanel header .copyControl{margin-left:auto;white-space:nowrap;font-size:15px;padding:8px 12px;min-height:38px}.s2GuidePanel header .s2Logo{width:52px;height:52px;flex-basis:52px;padding:10px;border-radius:14px}.s2GuidePanel h2{font-size:27px;color:#082945}.s2GuidePanel ul{margin:0;padding-left:25px;display:flex;flex-direction:column;gap:11px}.s2GuidePanel li{font-size:21px;line-height:1.45;padding-left:3px}.s2GuidePanel li::marker{color:#9D7944}.s2GuideCode{position:relative;min-width:0;border-radius:15px;background:#041C31;color:#F7F4ED;padding:17px 19px}.s2GuideCode pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:500 17px/1.3 Inter,sans-serif}.s2GuideCode .copyControl{position:absolute;top:9px;right:10px;min-height:32px;padding:6px 10px;font-size:13px;background:#F4DFB0;color:#082945}.s2GuideResult{margin-top:auto;padding:13px 17px;border-left:4px solid #B39159;border-radius:0 12px 12px 0;background:#E9CA8B22;color:#4D6577;font-size:18px;line-height:1.4}.s2GuideLink{align-self:flex-start;color:#123F68;font-size:19px;font-weight:750;text-underline-offset:4px}.s2GuideLink:focus-visible{outline:3px solid #2D7FB4;outline-offset:4px}.s2GuideSlide .s2Prompt textarea{font-size:19px;line-height:1.5}.s2GuideSlide .s2Stack{gap:18px}.s2GuideSlide .s2Stack h3{font-size:24px}.s2GuideSlide .s2Stack p{font-size:21px}
+`;
+function s2Guide(s) {
+    const host = h('div', { className: 's2Guide' }), nav = h("nav", { className: "s2GuideNav", "aria-label": "C\u00E1c b\u01B0\u1EDBc th\u1EF1c h\u00E0nh" }), panel = h("section", { className: "s2GuidePanel", role: "region", "aria-label": "H\u01B0\u1EDBng d\u1EABn b\u01B0\u1EDBc \u0111\u01B0\u1EE3c ch\u1ECDn" }), buttons = [];
+    function show(index) { const card = s.cards[index]; buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index))); const code = card.code ? h("div", { className: "s2GuideCode" },
+        h("pre", null, card.code)) : null; panel.replaceChildren(h("header", null,
+        card.logo && s2Mark(card.logo),
+        h("h2", null, card.title),
+        card.code && localCopyButton(card.code)), h("ul", null, card.points?.map(point => h("li", null, point))), ...(code ? [code] : []), ...(card.link ? [h("a", { className: "s2GuideLink", href: card.link, target: "_blank", rel: "noopener noreferrer" },
+            card.linkLabel,
+            " \u2197")] : []), h("div", { className: "s2GuideResult" }, card.detail)); }
+    s.cards.forEach((card, index) => { const button = h("button", { type: "button", className: "s2GuideStep", "aria-pressed": index === 0, onClick: () => show(index) },
+        h("span", null, String(index + 1).padStart(2, '0')),
+        card.title); buttons.push(button); nav.append(button); });
+    host.append(h("style", null, s2GuideCss), nav, panel);
+    show(0);
+    return host;
+}
+const s2SupabaseSetupCss = `
+.s2SetupOverview{height:100%;display:flex;align-items:center}.s2SetupCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;width:100%}.s2SetupCard{display:flex;flex-direction:column;align-items:flex-start;gap:23px;min-height:360px;padding:29px 27px;border:1px solid #B39159;border-radius:24px;background:#FBFAF7}.s2SetupCard header{display:flex;align-items:center;justify-content:space-between;width:100%}.s2SetupNumber{font-size:22px;font-weight:800;color:#9D7944}.s2SetupCard h2{font-size:28px;color:#082945}.s2SetupCard p{font-size:22px;color:#4D6577;line-height:1.45}.s2SetupCard .s2Button{margin-top:auto;width:100%;font-size:20px!important;min-height:52px}.s2SetupOverlay{position:absolute;inset:0;z-index:100;display:grid;place-items:center;background:#041C31C9;padding:28px}.s2SetupDialog{width:1190px;max-width:100%;padding:22px;border:1px solid #B39159;border-radius:24px;background:#F7F4ED;color:#17324A;box-shadow:0 20px 60px #041C3140}.s2SetupDialog>header{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:18px}.s2SetupDialog>header h2{font-size:29px;color:#082945}.s2SetupDialogBody{height:526px}.s2SetupDialogBody .s2Guide{grid-template-columns:300px minmax(0,1fr);gap:20px}.s2SetupDialogBody .s2GuidePanel{padding:24px}.s2SetupDialogBody .s2GuideStep{font-size:23px!important}.s2SetupDialogBody .s2GuidePanel li{font-size:22px}
+.s2SetupSlide .s2Header{height:98px;display:flex;align-items:center;justify-content:center}.s2SetupSlide .s2Header h1{margin:0}.s2SetupSlide .s2Header>p{display:none}.s2SetupCard{min-height:384px;gap:24px}.s2SetupCard h2{font-size:29px;line-height:1.25}.s2SetupCard .s2SetupTrigger{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:58px;padding:14px 20px;background:#082945;color:#F4DFB0;border:1px solid #B39159;font-size:22px!important;line-height:1.25;transition:background .2s,box-shadow .2s}.s2SetupCard .s2SetupTrigger:hover:not(:disabled),.s2SetupCard .s2SetupTrigger:focus-visible,.s2SetupCard .s2SetupTrigger:active{background:#123F68;color:#F4DFB0;transform:none}.s2SetupTrigger>span{position:relative;z-index:1;opacity:1}.s2SetupTrigger::before{content:'';position:absolute;inset:-4px;border:2px solid #B39159;border-radius:16px;pointer-events:none;animation:s2SetupAttention 3s ease-in-out infinite}.s2SetupArrow{animation:s2SetupArrow 3s ease-in-out infinite}.s2SetupCard:nth-child(2) .s2SetupTrigger::before,.s2SetupCard:nth-child(2) .s2SetupArrow{animation-delay:-1s}.s2SetupCard:nth-child(3) .s2SetupTrigger::before,.s2SetupCard:nth-child(3) .s2SetupArrow{animation-delay:-2s}@keyframes s2SetupAttention{0%,100%{opacity:.25;transform:scale(1)}50%{opacity:1;transform:scale(1.015,1.06)}}@keyframes s2SetupArrow{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,-3px)}}
+.s2SetupDialog{display:flex;flex-direction:column}.s2SetupDialog>header{flex:0 0 48px;margin:0;padding:0 4px}.s2SetupDialog>header .s2Button{padding:10px 18px;min-height:44px}
+
+@media(prefers-reduced-motion:reduce){.s2SetupTrigger::before,.s2SetupArrow{animation:none!important;transform:none!important;opacity:1}.s2SetupCard .s2SetupTrigger{transition:none!important}}
+
+.s2SetupDialog{height:auto;max-height:644px;padding:28px 32px;gap:24px}.s2SetupDialogBody{flex:none;height:auto}.s2SetupSummary{display:flex;flex-direction:column;gap:24px}.s2SetupSummary ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:25px}.s2SetupSummary li{display:grid;grid-template-columns:42px minmax(0,1fr);gap:20px;align-items:start}.s2SetupSummaryNumber{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:#082945;color:#F4DFB0;font-size:23px;font-weight:800}.s2SetupSummary h3{margin:0 0 7px;font-size:25px;line-height:1.3;color:#082945}.s2SetupSummary p{margin:0;font-size:23px;line-height:1.5;color:#17324A}.s2SetupSummary .s2GuideLink{margin-left:62px;font-size:21px}
+
+.s2SetupVisualGuide{display:grid;grid-template-columns:680px minmax(0,1fr);gap:24px;height:500px;align-items:stretch}.s2ReferenceFigure{margin:0;min-width:0;display:flex;flex-direction:column;gap:11px}.s2ReferenceStage{height:470px;display:grid;place-items:center;background:#EDE9E0;border:1px solid #D5BD94;border-radius:18px;overflow:hidden}.s2ReferenceImage{position:relative;max-width:100%;line-height:0}.s2ReferenceImage>img{display:block;width:100%;height:100%;object-fit:contain}.s2ReferencePin{position:absolute;display:grid;place-items:center;width:31px;height:31px;transform:translate(-50%,-50%);border:2px solid #FBFAF7;border-radius:50%;background:#B39159;color:#041C31;font:800 19px/1 Inter,sans-serif;box-shadow:0 2px 7px #041C3170;pointer-events:none}.s2ReferenceFigure figcaption{font-size:14px;line-height:1.35;color:#687987;text-align:center}.s2SetupVisualGuide>ol{justify-content:center;gap:24px}.s2SetupVisualGuide li{grid-template-columns:34px minmax(0,1fr);gap:12px}.s2SetupVisualGuide .s2SetupSummaryNumber{width:34px;height:34px;border-radius:10px;font-size:20px}.s2SetupVisualGuide h3{font-size:23px;line-height:1.3;margin:0 0 8px}.s2SetupVisualGuide p{font-size:21px;line-height:1.45}
+
+.s2SetupOverlay{padding:18px}.s2SetupDialog{width:1240px;max-height:684px;padding:22px 26px;gap:18px}.s2SetupDialog>header{flex-basis:44px}.s2SetupVisualGuide{height:558px;grid-template-columns:640px minmax(0,1fr);gap:26px}.s2ReferenceFigure{gap:0}.s2ReferenceStage{height:558px}.s2SetupVisualGuide>ol{gap:20px}.s2SetupVisualGuide .s2SetupBullets{display:flex;flex-direction:column;gap:8px;margin:0;padding:0 0 0 20px;list-style:disc}.s2SetupVisualGuide .s2SetupBullets>li{display:list-item;padding:0;list-style:disc;font-size:21px;line-height:1.4;color:#17324A}.s2SetupBullets>li::marker{color:#9D7944}
+
+`;
+function s2SetupText(text) {
+    return text.replace(/Create new project|Create organization|New organization|Set environment variables|Generate a password|Enable Data API|Publishable key|Project name|VS Code/g, phrase => phrase.replace(/ /g, '\u00a0')).replace(/ (\S+) (\S+)$/, ' $1\u00a0$2');
+}
+function s2SetupSummary(guide) { const ref = guide.referenceImage; return h("div", { className: 's2SetupSummary' + (ref ? ' s2SetupVisualGuide' : '') },
+    h('style', null, `.s2SetupDialog .s2SetupVisualGuide{grid-template-columns:600px minmax(0,1fr);gap:24px}.s2SetupVisualGuide>ol{min-width:0}.s2SetupVisualGuide>ol>li>div{min-width:0}.s2SetupVisualGuide h3{text-wrap:balance;word-break:normal;overflow-wrap:normal}.s2SetupVisualGuide .s2SetupBullets>li{text-wrap:pretty;word-break:normal;overflow-wrap:normal}.s2SetupFormFrame header h3{text-wrap:balance}.s2SetupFormLabel,.s2SetupFormValue{text-wrap:pretty}.s2ConnectRow code,.s2ConnectProject b,.s2SetupFormNav strong,.s2SetupFormSubmit strong{white-space:nowrap}.s2SetupFormPin,.s2ConnectCopy{flex-shrink:0}`),
+    ref?.asset.endsWith('Signup Native') || ref?.asset.startsWith('Vercel ') ? s2PlatformSetupIllustration(ref.asset) : ['Supabase Organization Native', 'Supabase Project Native'].includes(ref?.asset) ? s2SetupFormIllustration(ref.asset === 'Supabase Project Native') : ref?.asset === "Supabase Connect Native" ? s2ConnectIllustration() : ref && h("figure", { className: "s2ReferenceFigure" },
+        h("div", { className: "s2ReferenceStage" },
+            h("div", { className: "s2ReferenceImage", style: { width: Math.min(640, 548 * ref.width / ref.height) + 'px', aspectRatio: ref.width + '/' + ref.height } },
+                h("img", { src: assets[ref.asset], alt: ref.alt }),
+                ref.markers.map((marker, index) => h("span", { className: "s2ReferencePin", style: { left: marker.x + '%', top: marker.y + '%' }, "aria-hidden": "true" }, index + 1))))),
+    h("ol", null, guide.cards.map((card, index) => h("li", null,
+        h("span", { className: "s2SetupSummaryNumber", "aria-hidden": "true" }, index + 1),
+        h("div", null,
+            h("h3", null, s2SetupText(card.title)),
+            h("ul", { className: "s2SetupBullets" }, (card.points || [card.text]).map(point => h("li", null, s2SetupText(point))))))))); }
+function openS2SupabaseSetup(trigger, guide) {
+    const root = trigger.closest('.s2'), closeButton = h("button", { type: "button", className: "s2Button", "aria-label": "\u0110\u00F3ng h\u01B0\u1EDBng d\u1EABn" }, "\u0110\u00F3ng \u00D7");
+    const dialog = h("section", { className: "s2SetupDialog", role: "dialog", "aria-modal": "true", "aria-labelledby": "s2-setup-title" },
+        h("header", null,
+            h("h2", { id: "s2-setup-title" }, guide.title),
+            closeButton),
+        h("div", { className: "s2SetupDialogBody" }, s2SetupSummary(guide)));
+    const overlay = h("div", { className: "s2SetupOverlay" }, dialog);
+    const close = () => { overlay.remove(); trigger.focus(); };
+    closeButton.addEventListener('click', close);
+    overlay.addEventListener('click', (event) => { if (event.target === overlay)
+        close(); });
+    overlay.addEventListener('keydown', (event) => { event.stopPropagation(); if (event.key === 'Escape') {
+        event.preventDefault();
+        close();
+    }
+    else if (event.key === 'Tab') {
+        const controls = Array.from(dialog.querySelectorAll('button:not(:disabled),a[href],input,textarea,select'));
+        const first = controls[0], last = controls[controls.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+        }
+        else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+        }
+    } });
+    root?.append(overlay);
+    closeButton.focus();
+}
+function s2SupabaseSetup(s) { return h("div", { className: "s2SetupOverview" },
+    h("style", null, s2GuideCss + s2SupabaseSetupCss),
+    h('style', null, `.s2SetupCards[data-count="4"]{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.s2SetupCards[data-count="4"] .s2SetupCard{padding:25px 20px;gap:22px;min-height:384px}.s2SetupCards[data-count="4"] h2{font-size:25px;text-wrap:balance}.s2SetupCards[data-count="4"] p{font-size:21px;text-wrap:pretty}.s2SetupCards[data-count="4"] .s2SetupTrigger{font-size:20px!important;padding:13px 16px}.s2SetupCards[data-count="4"] .s2SetupCard:nth-child(4) .s2SetupTrigger::before{animation-delay:-2.5s}.s2SetupVisualGuide .s2PlatformFrame~ol .s2SetupBullets>li{font-size:20px;line-height:1.4}`),
+    h("div", { className: "s2SetupCards", 'data-count': s.cards.length }, s.cards.map((card, index) => h("article", { className: "s2SetupCard" },
+        h("header", null,
+            h("span", { className: "s2SetupNumber" }, String(index + 1).padStart(2, '0')),
+            s2Mark(card.logo || 'Supabase')),
+        h("h2", null, s2SetupText(card.title)),
+        h("p", null, s2SetupText(card.text)),
+        h("button", { type: "button", className: "s2Button primary s2SetupTrigger", "aria-haspopup": "dialog", "aria-label": 'Hướng dẫn ' + card.title, onClick: (event) => openS2SupabaseSetup(event.currentTarget, s.regionDetails[index]) },
+            h("span", null, "H\u01B0\u1EDBng d\u1EABn"),
+            h("span", { className: "s2SetupArrow", "aria-hidden": "true" }, "\u2197")))))); }
+function sectionTwoContent(s) {
+    if (['launch-guide-supabase-setup', 'launch-guide-vercel-setup'].includes(s.visual))
+        return s2SupabaseSetup(s);
+    if (s.visual === 'launch-guide-final')
+        return h("div", null,
+            h("style", null, s2GuideCss),
+            s2Prompt(s));
+    if (s.visual.startsWith('launch-guide-'))
+        return s2Guide(s);
+    switch (s.visual) {
+        case 'launch-prepare-ai': return s2PrepareSlide(s);
+        case 'launch-local-flow': return s2LocalFlow(s);
+        case 'launch-preflight':
+        case 'launch-checkpoint':
+        case 'launch-data-check':
+        case 'launch-lab':
+        case 'launch-acceptance': return s2Checklist(s);
+        case 'launch-architecture':
+        case 'launch-deploy':
+        case 'launch-environment':
+        case 'launch-access':
+        case 'launch-debug':
+        case 'launch-drive-levels': return s2Tabs(s);
+        case 'launch-persistence': return s2Persistence();
+        case 'launch-schema': return s2Schema();
+        case 'launch-request-flow': return s2RegistrationDemo();
+        case 'launch-pipeline': return s2Pipeline(s);
+        case 'launch-drive-access': return s2Drive();
+        case 'launch-quiz': return s2Quiz();
+        case 'launch-planner': return s2Planner();
+        case 'launch-prompt': return s2Prompt(s);
+        default: return s2Flow(s);
+    }
+}
+// Share Section 1's cover composition, with two service logos at 180 degrees.
+const sectionTwoOpeningCss = `
+.eiu{position:relative;width:1280px;height:720px;overflow:hidden;font-family:Inter,'Segoe UI','Noto Sans',Arial,sans-serif;font-size:18px;line-height:1.45}.eiu,.eiu *{box-sizing:border-box}.sectionTwoOpening .openingroles{top:250px}.sectionTwoOpening .openingOrbit.orbit-1{animation-delay:-12.5s}
+@media(prefers-reduced-motion:reduce){.sectionTwoOpening *,.sectionTwoOpening *::after{animation:none!important;transition:none!important}.sectionTwoOpening .openingOrbit.orbit-1{transform:rotate(180deg)}.sectionTwoOpening .openingOrbit.orbit-1 .openingnode{transform:translateX(170px) rotate(-180deg)}}
+`;
+function sectionTwoOpening(s) { return h("svg", { width: "100%", height: "100%", viewBox: "0 0 1280 720", xmlns: "http://www.w3.org/2000/svg", "data-preserve-original": "true" },
+    h("foreignObject", { width: "1280", height: "720" },
+        h("div", { className: "eiu coverSlide sectionOneOpening sectionTwoOpening", "data-section-two": s.visual, spellcheck: false, xmlns: 'http://www.w3.org/1999/xhtml' },
+            h("style", null, courseFontCss + openingCss + sectionOneCss + openingFourToolsCss + sectionTwoOpeningCss),
+            h("div", { className: "openinghero" },
+                h("div", { className: "openingcopy" },
+                    h("h1", null,
+                        h("span", null, "Tri\u1EC3n khai website & "),
+                        h("em", null, "L\u01B0u d\u1EEF li\u1EC7u")),
+                    h("h2", { className: "openingSubtitle" }, "Vercel \u00B7 Supabase"),
+                    h("div", { className: "openingroles" }, s.cards.map(c => h("span", null, c.title)))),
+                h("div", { className: "openingfield" },
+                    h("div", { className: "openingglow", "aria-hidden": "true" }),
+                    h("div", { className: "openingring", "aria-hidden": "true" }),
+                    h("div", { className: "openingring inner", "aria-hidden": "true" }),
+                    h("svg", { className: "openinglinks", viewBox: "0 0 540 585", "aria-hidden": "true" },
+                        h("circle", { cx: "275", cy: "340", r: "170" })),
+                    s.cards.map((c, i) => h("div", { className: 'openingOrbit orbit-' + i },
+                        h("div", { className: "openingnode" },
+                            h("span", { className: "iconplate" },
+                                h("img", { src: assets[c.logo || ''], alt: c.logo })),
+                            h("strong", null, c.logo))))))))); }
+function sectionTwoSlide(s) { if (s.visual === 'launch-cover')
+    return sectionTwoOpening(s); if (['launch-supabase-intro', 'launch-vercel-intro'].includes(s.visual))
+    return s2ServiceSlide(s); return h("svg", { width: "100%", height: "100%", viewBox: "0 0 1280 720", xmlns: "http://www.w3.org/2000/svg", "data-preserve-original": "true" },
+    h("foreignObject", { width: "1280", height: "720" },
+        h("div", { className: 's2' + (s.visual === 'launch-local-flow' ? ' s2LocalSlide' : s.visual === 'launch-prepare-ai' ? ' s2PrepareSlide' : s.visual.startsWith('launch-guide-') ? ' s2GuideSlide' + (['launch-guide-supabase-setup', 'launch-guide-vercel-setup'].includes(s.visual) ? ' s2SetupSlide' : '') : ''), "data-section-two": s.visual, spellcheck: false, xmlns: 'http://www.w3.org/1999/xhtml' },
+            h("style", null, courseFontCss + sectionTwoCss),
+            h("div", { className: "s2Header" },
+                h("h1", null, s.title),
+                h("p", null, s.visual === 'launch-prepare-ai' ? s.message.split(/(Section 1)/).map(part => part === 'Section 1' ? h("strong", { className: "s2SectionReference" }, part) : part) : s.message)),
+            h("div", { className: "s2Body" }, sectionTwoContent(s))))); }
+export default course.slides.map(s => () => sectionTwoSlide(s));
+
+function s2ConnectIllustration() {
+  return h('figure', {className:'s2ConnectCapture', 'aria-label':'Minh họa Connect to your project theo ảnh tham chiếu'},
+    h('style', null, `
+.s2ConnectCapture{margin:0;height:558px;display:flex;flex-direction:column;border:1px solid #ddd;border-radius:18px;background:#fff;color:#161616;font-family:Inter,Arial,sans-serif;line-height:1.4}
+.s2ConnectCapture header{padding:12px 16px;border-bottom:1px solid #e5e5e5}.s2ConnectCapture h3{font-size:21px!important;line-height:1.2;color:#171717!important;margin:0!important}.s2ConnectCapture header p{margin:3px 0 0!important;font-size:16px!important;line-height:1.2;color:#555}.s2ConnectProject{display:flex;justify-content:space-between;align-items:center;padding:5px 16px;background:#fafafa;font-size:16px;border-bottom:1px solid #e5e5e5}.s2ConnectProject b{padding:3px 10px;border:2px solid #399b75;border-radius:7px;color:#237956;background:#edf7f2}.s2ConnectBody{padding:12px 16px}.s2ConnectBody h4{font-size:17px;line-height:1.2;margin:0 0 6px}.s2ConnectInstall{padding:8px 12px;margin-bottom:12px;border:1px solid #e4e4e4;border-radius:9px;background:#fafafa;font:15px/20px Consolas,monospace}.s2ConnectEnv{border:1px solid #ddd;border-radius:10px}.s2ConnectEnvTop{padding:6px 12px;background:#fafafa;border-radius:10px 10px 0 0;color:#666;font:15px/18px Consolas,monospace}.s2ConnectRow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 12px;border-top:1px solid #e5e5e5}.s2ConnectRow[data-needed=true]{background:#edf7f2;border-left:4px solid #399b75;padding-left:9px}.s2ConnectRow code{font:16px/1.25 Consolas,monospace}.s2ConnectRow code small{display:block;font-size:14px;color:#686868}.s2ConnectCopy{display:grid;place-items:center;width:32px;height:32px;border:1px solid #ccc;border-radius:7px;font-size:24px;color:#666;background:#fff}.s2ConnectRow[data-needed=true] .s2ConnectCopy{border:2px solid #399b75;color:#237956}.s2ConnectLegend{margin:8px 0 0!important;font-size:15px!important;line-height:1.2;color:#237956!important}
+`),
+    h('div',{className:'s2ConnectProject'},h('span',null,'Supabase · your project'),h('b',null,'Connect ↗')),
+    h('header',null,h('h3',null,'Connect to your project'),h('p',null,'Choose how you want to use Supabase')),
+    h('div',{style:{display:'flex',gap:'20px',padding:'12px 16px',borderBottom:'1px solid #e5e5e5',fontSize:'17px'}},h('span',{style:{color:'#777'}},'App Frameworks'),h('strong',{style:{color:'#237956',borderBottom:'3px solid #399b75',paddingBottom:'6px'}},'Server ✓')),
+    h('div',{className:'s2ConnectBody',style:{flex:1,display:'flex',flexDirection:'column',justifyContent:'center',gap:'10px'}},h('h4',null,'Set environment variables'),
+      h('div',{className:'s2ConnectEnv'},h('div',{className:'s2ConnectEnvTop'},'.env'),...[
+        ['SUPABASE_URL','https://your-project.supabase.co',true],
+        ['SUPABASE_PUBLISHABLE_KEY','sb_publishable_…',true],
+        ['SUPABASE_SECRET_KEY','sb_secret_••••••••',false],
+        ['SUPABASE_JWKS_URL','https://your-project.supabase.co/…',false]
+      ].map(([name,value,needed])=>h('div',{className:'s2ConnectRow','data-needed':needed},h('code',null,h('small',null,name+'='),value),h('span',{className:'s2ConnectCopy','aria-label':'Biểu tượng copy'},'⧉')))),
+      h('p',{className:'s2ConnectLegend'},'Hai dòng màu xanh: copy URL và Publishable key.')));
+}
+
+function s2SetupFormIllustration(project) {
+  const fields = project ? [
+    ['Organization', 'My organization', '1'],
+    ['Project name', 'my-web-app', '1'],
+    ['Database password', '••••••••••••  ·  Generate a password', '2'],
+    ['Region', 'Southeast Asia (Singapore)  ▾', '2']
+  ] : [
+    ['Name', 'My organization', '1'],
+    ['Type of organization', 'Personal  ▾', '2'],
+    ['Plan', 'Free  ·  $0 / month  ▾', '2']
+  ];
+  return h('figure',{className:'s2SetupFormFrame','aria-label':project ? 'Minh họa biểu mẫu tạo project' : 'Minh họa biểu mẫu tạo organization'},
+    h('style',null,`
+.s2SetupFormFrame{margin:0;height:558px;display:flex;flex-direction:column;border:1px solid #ddd;border-radius:18px;background:#fff;color:#161616;font-family:Inter,Arial,sans-serif;line-height:1.4}.s2SetupFormNav{display:flex;justify-content:space-between;align-items:center;padding:10px 20px;border-bottom:1px solid #e5e5e5;background:#fafafa;border-radius:18px 18px 0 0;font-size:16px;color:#666}.s2SetupFormNav strong{font-size:15px;color:#237956}.s2SetupFormFrame header{padding:17px 20px;border-bottom:1px solid #e5e5e5}.s2SetupFormFrame header h3{margin:0!important;color:#171717!important;font-size:23px!important;line-height:1.2}.s2SetupFormFields{flex:1;display:flex;flex-direction:column;justify-content:center;gap:13px;padding:18px 22px}.s2SetupFormLabel{display:flex;align-items:center;gap:9px;margin-bottom:5px;font-size:16px;font-weight:600}.s2SetupFormPin{display:inline-grid;place-items:center;width:23px;height:23px;border-radius:7px;background:#082945;color:#f4dfb0;font-size:14px;font-weight:800}.s2SetupFormValue{padding:9px 12px;border:1px solid #cbded3;border-left:3px solid #399b75;border-radius:8px;background:#f5faf7;color:#333;font:16px/1.3 Inter,Arial,sans-serif}.s2SetupFormToggle{display:flex;align-items:center;gap:9px;padding:4px 0;color:#237956;font-size:16px}.s2SetupFormToggle b{display:grid;place-items:center;width:21px;height:21px;border-radius:5px;background:#399b75;color:white;font-size:15px}.s2SetupFormSubmit{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:3px;padding-top:12px;border-top:1px solid #e5e5e5}.s2SetupFormSubmit strong{padding:10px 16px;border:1px solid #29966c;border-radius:8px;background:#399b75;color:#fff;font-size:17px;font-weight:650}
+`),
+    h('div',{className:'s2SetupFormNav'},h('span',null,project?'Supabase · My organization':'Supabase · Organizations'),h('strong',null,project?'New project ↗':'New organization ↗')),
+    h('header',null,h('h3',null,project?'Create a new project':'Create a new organization')),
+    h('div',{className:'s2SetupFormFields'},...fields.map(([label,value,step])=>h('div',null,h('div',{className:'s2SetupFormLabel'},h('span',{className:'s2SetupFormPin'},step),label),h('div',{className:'s2SetupFormValue'},value))),
+      project&&h('div',{className:'s2SetupFormToggle'},h('b',null,'✓'),'Enable Data API'),
+      h('div',{className:'s2SetupFormSubmit'},h('span',{className:'s2SetupFormPin'},'3'),h('strong',null,project?'Create new project':'Create organization'))));
+}
+
+function s2PlatformSetupIllustration(kind) {
+    const signup = kind.endsWith('Signup Native');
+    const supabase = kind.startsWith('Supabase');
+    const brand = supabase ? 'Supabase' : 'Vercel';
+    const screens = {
+        'Vercel Import Native': {title:'Import Git Repository',path:'Dashboard → Add New → Project',fields:[['Git provider','GitHub  ·  Connected','1'],['Repository access','Only selected repositories','2'],['Your repository','your-account / my-web-app','3']],action:'Import',foot:'Chọn repository đã push ở Section 1.'},
+        'Vercel Configure Native': {title:'Configure Project',path:'New Project → Configuration',fields:[['Project Name','my-web-app','1'],['Framework Preset / Root Directory','Next.js  /  ./','1'],['Environment Variables','SUPABASE_URL  =  https://your-project.supabase.co','2'],['Environment Variables','SUPABASE_PUBLISHABLE_KEY  =  sb_publishable_…','2']],action:'Production  +  Preview',foot:'Chọn môi trường phù hợp với project của bạn.'},
+        'Vercel Deploy Native': {title:'Deployment',path:'Project → Deployments',fields:[['Build status','✓ Ready','1'],['Production URL','https://my-web-app.vercel.app','2'],['Git branch','main  ·  Production','3'],['After changing environment variables','Save → Redeploy','3']],action:'Visit ↗',foot:'Mở URL và thử chức năng chính, dữ liệu sau reload.'}
+    };
+    const screen = signup ? {title:'Sign up to '+brand,path:brand+' · Create an account',fields:[['GitHub account','Tài khoản đã tạo ở Section 1','1'],['Sign up method','Continue with GitHub','2'],['Complete setup',supabase?'Dashboard → New organization':'Hobby · Personal, non-commercial','3']],action:'Continue with GitHub',foot:'Đã có tài khoản: đăng nhập bằng GitHub.'} : screens[kind];
+    return h('figure',{className:'s2PlatformFrame','data-screen':kind,'aria-label':'Minh họa '+screen.title},
+        h('style',null,`
+.s2PlatformFrame{margin:0;height:558px;display:flex;flex-direction:column;border:1px solid #ddd;border-radius:18px;background:#fff;color:#161616;font-family:Inter,Arial,sans-serif;line-height:1.4}.s2PlatformNav{padding:13px 20px;border-bottom:1px solid #e5e5e5;background:#fafafa;border-radius:18px 18px 0 0;font-size:16px;color:#666}.s2PlatformFrame header{padding:18px 20px;border-bottom:1px solid #e5e5e5}.s2PlatformFrame header h3{margin:0!important;font-size:24px!important;color:#171717!important}.s2PlatformFields{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:20px}.s2PlatformFieldLabel{display:flex;align-items:center;gap:9px;margin-bottom:6px;font-size:16px;font-weight:650}.s2PlatformPin{display:grid;place-items:center;flex:0 0 24px;width:24px;height:24px;border-radius:7px;background:#082945;color:#f4dfb0;font-size:14px}.s2PlatformValue{border:1px solid #d8c9ae;border-left:3px solid #b39159;border-radius:8px;padding:10px 12px;background:#fcfaf6;font-size:16px;text-wrap:pretty}.s2PlatformFrame[data-screen="Vercel Configure Native"] .s2PlatformValue{font-size:14px;font-family:Consolas,monospace;white-space:nowrap}.s2PlatformAction{display:flex;justify-content:flex-end;margin-top:2px}.s2PlatformAction strong,.s2PlatformAction a{padding:11px 16px;border:1px solid #082945;border-radius:9px;background:#082945;color:#f4dfb0;text-decoration:none;font-size:17px;font-weight:700;white-space:nowrap}.s2PlatformFoot{padding:0 20px 18px;font-size:16px;color:#607282;text-wrap:pretty}.s2PlatformAction a:focus-visible{outline:3px solid #b39159;outline-offset:4px}
+`),
+        h('div',{className:'s2PlatformNav'},screen.path),
+        h('header',null,h('h3',null,screen.title)),
+        h('div',{className:'s2PlatformFields'},...screen.fields.map(([label,value,step])=>h('div',null,h('div',{className:'s2PlatformFieldLabel'},h('span',{className:'s2PlatformPin'},step),label),h('div',{className:'s2PlatformValue'},value))),
+            h('div',{className:'s2PlatformAction'},signup?h('a',{href:supabase?'https://supabase.com/dashboard/sign-up':'https://vercel.com/signup',target:'_blank',rel:'noopener noreferrer'},screen.action+' ↗'):h('strong',null,screen.action))),
+        h('div',{className:'s2PlatformFoot'},screen.foot));
+}

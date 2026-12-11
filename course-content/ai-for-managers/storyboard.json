@@ -1,0 +1,1865 @@
+{
+  "title": "AI for Managers",
+  "summary": "Làm chủ AI · Nâng tầm quản lý · Bứt phá hiệu suất doanh nghiệp.",
+  "slides": [
+    {
+      "section": 1,
+      "number": 1,
+      "title": "AI for Managers · Buổi 1",
+      "message": "Điều hành, đào tạo và dữ liệu cùng AI trong 3 giờ thực hành.",
+      "visual": "cover",
+      "cards": [],
+      "note": "Giảng viên (3 phút): chào lớp, nêu mục tiêu buổi 1: 3 sản phẩm thực hành (Executive Briefing, tài liệu đào tạo + quiz, phân tích Excel). Làm chủ AI · Nâng tầm quản lý · Bứt phá hiệu suất doanh nghiệp."
+    },
+    {
+      "section": 1,
+      "number": 2,
+      "title": "Cài đặt Claude cho lớp học",
+      "message": "Không cần tài khoản Anthropic, chỉ cần key Gateway cá nhân giảng viên gửi.",
+      "visual": "setup",
+      "cards": [
+        {
+          "title": "Cài Claude Desktop",
+          "text": "Tải từ claude.com/download (Windows, macOS), cập nhật bản mới nhất. Chưa đăng nhập."
+        },
+        {
+          "title": "Mở cài đặt Gateway",
+          "text": "Help → Troubleshooting → Enable Developer Mode, rồi Developer → Configure Third-Party Inference…"
+        },
+        {
+          "title": "Nhập tệp cấu hình",
+          "text": "Dán key, tải claude-classroom.json → Import configuration… → Apply Changes → Relaunch now."
+        },
+        {
+          "title": "Chọn model",
+          "text": "Dùng Claude Haiku 5.5, mặc định của lớp. Mỗi bài thực hành, mở 1 chat mới."
+        }
+      ],
+      "link": {
+        "label": "Getting started",
+        "url": "https://claude.data-wizard.net/"
+      },
+      "verify": "Giữ key bí mật như mật khẩu.",
+      "note": "Giảng viên (12 phút): phát key Gateway cá nhân, cả lớp mở trang Getting started và làm theo 3 bước. Trên macOS menu Help nằm ở thanh menu trên cùng; trên Windows mở menu ☰ góc trái màn hình đăng nhập. Tệp claude-classroom.json cài luôn Gateway và kết nối Gmail, Calendar, Sheets; chứa key cá nhân nên xóa sau khi nhập. Lần đầu Claude dùng kết nối: bấm Connect, đăng nhập Google của chính mình; nhà trường không thấy mật khẩu. Lỗi “port in use”: đóng cửa sổ đăng nhập cũ, đợi 1 phút rồi thử lại. Ngân sách xem tại claude.data-wizard.net/student."
+    },
+    {
+      "section": 1,
+      "number": 3,
+      "title": "5 sản phẩm thực hành của khóa",
+      "message": "Mỗi module kết thúc bằng một sản phẩm bạn mang về dùng ngay.",
+      "visual": "tabs",
+      "cards": [
+        {
+          "title": "1. Executive Briefing",
+          "text": "1. AI Executive Briefing",
+          "detail": "Trợ lý AI đọc Gmail và Calendar: tóm tắt email, gom deadline và to-do, tạo lịch nhắc. Sản phẩm: Executive Briefing cá nhân hóa mỗi sáng."
+        },
+        {
+          "title": "2. SOP to Smart Training",
+          "text": "SOP to Smart Training",
+          "detail": "Biến quy trình nội bộ thành tài liệu đào tạo. Sản phẩm: bộ tài liệu đào tạo và quiz xây dựng trực tiếp từ SOP gốc."
+        },
+        {
+          "title": "3. Spreadsheet Analyst",
+          "text": "AI Spreadsheet Analyst",
+          "detail": "Kết nối AI với Excel, làm sạch dữ liệu, tìm xu hướng và bất thường. Sản phẩm: file Excel được phân tích và khai thác thông minh."
+        },
+        {
+          "title": "4. Decision Intelligence",
+          "text": "AI Decision Intelligence",
+          "detail": "Quy trình 6 bước có cấu trúc, hạn chế thiên kiến. Sản phẩm: báo cáo phân tích đa chiều, đánh giá rủi ro và khuyến nghị hành động."
+        },
+        {
+          "title": "5. Business Web App",
+          "text": "Build Your Own Business Web App",
+          "detail": "Số hóa một quy trình thủ công bằng AI. Sản phẩm: prototype ứng dụng web phục vụ nhu cầu doanh nghiệp."
+        }
+      ],
+      "note": "Giảng viên (7 phút): điểm qua 5 sản phẩm; buổi 1 làm 1-3, buổi 2 làm 4-5. Nhấn mạnh: thực hành trực tiếp, tình huống thực tế, không cần biết lập trình."
+    },
+    {
+      "section": 1,
+      "number": 4,
+      "title": "1. AI Executive Briefing",
+      "message": "Trợ lý AI đọc Gmail và Calendar, chuẩn bị bản tóm tắt cho bạn mỗi sáng.",
+      "visual": "cover",
+      "cards": [],
+      "note": "Giảng viên (1 phút): mở đầu module 1. Sản phẩm cuối module: Executive Briefing cá nhân hóa mỗi sáng."
+    },
+    {
+      "section": 1,
+      "number": 5,
+      "title": "Hãy tưởng tượng: bạn vừa quay lại sau 3 ngày nghỉ phép",
+      "message": "Mở Gmail ra là 100 email chưa đọc: deadline, nhắc hẹn, việc cần làm và tin khẩn chen lẫn nhau.",
+      "visual": "inbox",
+      "cards": [],
+      "emails": [
+        [
+          "Sếp Tổng",
+          "GẤP: Báo cáo tiến độ Q4",
+          "Anh cần bản cập nhật trước 9h sáng nay để họp HĐQT...",
+          "Khẩn",
+          "07:58",
+          true
+        ],
+        [
+          "Google Calendar",
+          "Lời mời đã cập nhật: Họp khách hàng ABC",
+          "Đã dời sang 08:30 hôm nay, trùng giờ giao ban",
+          "Lịch họp",
+          "07:41",
+          true
+        ],
+        [
+          "Chị Lan, Kế toán",
+          "Duyệt đề nghị thanh toán nhà cung cấp",
+          "Em duyệt giúp chị trước 10h, quá hạn sẽ bị phạt chậm...",
+          "Deadline 10:00",
+          "07:15",
+          true
+        ],
+        [
+          "Pháp chế",
+          "Re: Re: Fwd: Hợp đồng ABC, bản sửa lần 4",
+          "Bên A đề nghị sửa điều 7.2, cần anh xác nhận...",
+          "",
+          "Hôm qua",
+          true
+        ],
+        [
+          "Dự án X (12)",
+          "Nghiệm thu giai đoạn 2: thứ Năm hay thứ Sáu?",
+          "@anh chốt giúp ngày để em báo khách hàng...",
+          "Việc cần làm",
+          "Hôm qua",
+          true
+        ],
+        [
+          "Nhân sự",
+          "Nhắc: hạn chấm KPI nhân viên quý IV",
+          "Hệ thống đóng lúc 17:00 thứ Sáu, còn 6/9 hồ sơ...",
+          "Deadline T6",
+          "Hôm qua",
+          true
+        ],
+        [
+          "Khách hàng Minh Phát",
+          "Chưa nhận được phản hồi về báo giá",
+          "Chúng tôi đã chờ 3 ngày, mong anh liên hệ sớm...",
+          "Khẩn",
+          "T2, 1/12",
+          true
+        ],
+        [
+          "BI Dashboard",
+          "Báo cáo KPI tuần 48 (6 file đính kèm)",
+          "Doanh số, tồn kho, công nợ, nhân sự, marketing...",
+          "",
+          "T2, 1/12",
+          false
+        ],
+        [
+          "Phòng Mua hàng",
+          "Xin ý kiến: chọn nhà cung cấp mới",
+          "Đính kèm bảng so sánh 3 phương án, cần chốt tuần này",
+          "Việc cần làm",
+          "T2, 1/12",
+          true
+        ],
+        [
+          "Google Calendar",
+          "Nhắc: 1:1 với Trưởng phòng Kinh doanh",
+          "Thứ Tư 14:00, chuẩn bị số liệu tháng 11",
+          "Lịch họp",
+          "CN, 30/11",
+          false
+        ],
+        [
+          "Ban Giám đốc",
+          "Thông báo: kế hoạch ngân sách 2027",
+          "Các phòng gửi đề xuất trước ngày 10/12...",
+          "Deadline 10/12",
+          "CN, 30/11",
+          false
+        ]
+      ],
+      "toasts": [
+        {
+          "app": "Calendar",
+          "title": "Giao ban tuần · 08:30",
+          "text": "Bắt đầu sau 15 phút"
+        },
+        {
+          "app": "Nhắc việc",
+          "title": "Nộp báo cáo tháng 11",
+          "text": "Đã quá hạn 1 ngày"
+        },
+        {
+          "app": "Zalo",
+          "title": "Chị Lan, Kế toán",
+          "text": "Em ơi duyệt giúp chị nha, gấp lắm 🙏"
+        }
+      ],
+      "note": "Giảng viên (2 phút): cho cả lớp nhìn màn hình vài giây trong im lặng. Hỏi: 'Cảm giác của bạn khi thấy hộp thư này là gì?' rồi chuyển sang slide tiếp theo để học viên gửi câu trả lời."
+    },
+    {
+      "section": 1,
+      "number": 6,
+      "title": "Buổi sáng thật: mọi thứ đổ về cùng lúc",
+      "message": "Tin khẩn, lịch gấp, deadline và một nùi báo cáo KPI nằm rải rác ở nhiều nơi khác nhau.",
+      "visual": "messy",
+      "cards": [],
+      "items": [
+        {
+          "app": "Gmail",
+          "from": "Sếp Tổng",
+          "time": "07:02",
+          "text": "GẤP: gửi anh báo cáo tiến độ Q4 trước 9h sáng nay!!",
+          "tag": "Khẩn",
+          "pos": [
+            0,
+            8,
+            300,
+            -2
+          ]
+        },
+        {
+          "app": "Calendar",
+          "from": "Lịch hôm nay",
+          "time": "07:10",
+          "text": "Họp khách hàng ABC dời sang 8:30, trùng giờ giao ban",
+          "tag": "Gấp",
+          "pos": [
+            318,
+            0,
+            282,
+            1.5
+          ]
+        },
+        {
+          "app": "Excel",
+          "from": "Báo cáo KPI",
+          "time": "",
+          "text": "KPI_T11_final_v3 (sửa).xlsx, KPI_T11_FINAL_FINAL.xlsx, +6 file",
+          "pile": true,
+          "pos": [
+            622,
+            14,
+            290,
+            -1
+          ]
+        },
+        {
+          "app": "Gmail",
+          "from": "Hộp thư đến",
+          "time": "07:30",
+          "text": "47 email chưa đọc, 12 thư gắn cờ từ tuần trước",
+          "pos": [
+            932,
+            4,
+            264,
+            2
+          ]
+        },
+        {
+          "app": "Zalo",
+          "from": "Chị Lan, Kế toán",
+          "time": "07:15",
+          "text": "Em duyệt giúp chị đề nghị thanh toán nhà cung cấp, hạn 10h nha",
+          "tag": "Khẩn",
+          "pos": [
+            10,
+            182,
+            290,
+            1.5
+          ]
+        },
+        {
+          "app": "Chat nhóm",
+          "from": "Dự án X · 23 tin mới",
+          "time": "07:21",
+          "text": "@anh deadline nghiệm thu là thứ Năm hay thứ Sáu ạ?",
+          "pos": [
+            322,
+            172,
+            300,
+            -1.5
+          ]
+        },
+        {
+          "app": "Ghi chú",
+          "from": "Giấy dán màn hình",
+          "time": "",
+          "text": "Gọi lại khách Minh Phát?? Đã hứa từ thứ Hai",
+          "note": true,
+          "pos": [
+            648,
+            190,
+            240,
+            3
+          ]
+        },
+        {
+          "app": "Calendar",
+          "from": "Chiều nay",
+          "time": "14:00",
+          "text": "3 cuộc họp chồng nhau từ 14:00 đến 15:00",
+          "pos": [
+            912,
+            178,
+            284,
+            -2
+          ]
+        },
+        {
+          "app": "Gmail",
+          "from": "Pháp chế",
+          "time": "Hôm qua",
+          "text": "Re: Re: Fwd: Hợp đồng ABC, bản sửa lần 4",
+          "pos": [
+            0,
+            356,
+            300,
+            -1
+          ]
+        },
+        {
+          "app": "Excel",
+          "from": "Báo cáo doanh số tuần",
+          "time": "",
+          "text": "12 trang, 6 biểu đồ, chưa ai tóm tắt",
+          "pile": true,
+          "pos": [
+            320,
+            346,
+            280,
+            2
+          ]
+        }
+      ],
+      "verify": "07:45, còn 15 phút trước giao ban. Việc nào khẩn? Việc nào quan trọng? Việc nào để sau?",
+      "note": "Giảng viên (3 phút): hỏi 'Mỗi sáng đầu ngày làm việc, bạn thường làm gì đầu tiên?'. Chỉ vào từng mẩu: tin khẩn, lịch dời, deadline mơ hồ, báo cáo KPI chồng chất. Câu hỏi sâu: mất bao lâu để xử lý hết? Làm sao biết việc nào thật sự khẩn? Đã từng bỏ lỡ email hay cuộc họp quan trọng chưa?"
+    },
+    {
+      "section": 1,
+      "number": 7,
+      "title": "Chi phí ẩn của quá tải thông tin",
+      "message": "Nhà quản lý không thiếu thông tin, mà thiếu cách biến thông tin thành hành động.",
+      "visual": "table",
+      "cards": [],
+      "table": {
+        "head": [
+          "Hoạt động",
+          "Khó khăn thường gặp"
+        ],
+        "rows": [
+          [
+            "Email",
+            "Quá nhiều thư, không rõ thư nào khẩn"
+          ],
+          [
+            "Lịch",
+            "Họp dời, trùng giờ, không kịp chuẩn bị"
+          ],
+          [
+            "Deadline",
+            "Hạn chót nằm rải rác trong email"
+          ],
+          [
+            "To-do",
+            "Việc được giao qua thư nhưng không ai ghi lại"
+          ],
+          [
+            "Nhắc việc",
+            "Hứa theo dõi rồi quên, phát hiện khi đã trễ"
+          ],
+          [
+            "Ra quyết định",
+            "Nhiều thông tin nhưng thiếu rõ ràng"
+          ]
+        ]
+      },
+      "note": "Giảng viên (2 phút): câu hỏi thảo luận: nếu vắng mặt ba ngày, bạn sẽ theo kịp mọi việc bằng cách nào?"
+    },
+    {
+      "section": 1,
+      "number": 8,
+      "title": "Bạn sẽ làm gì đầu tiên với khối công việc hỗn độn đó?",
+      "message": "Gửi câu trả lời ngắn từ thiết bị của bạn; cả lớp cùng thấy trên bảng.",
+      "visual": "answer-board",
+      "cards": [],
+      "note": "Giảng viên (4 phút): để học viên gửi câu trả lời, đọc to vài câu tiêu biểu, nhóm theo cách xử lý (đọc theo thứ tự, lọc theo người gửi, xem lịch trước...). Dẫn sang: AI có thể làm bước đầu tiên này giúp bạn."
+    },
+    {
+      "section": 1,
+      "number": 9,
+      "title": "Buổi sáng làm việc lý tưởng",
+      "message": "Nếu trợ lý AI đã chuẩn bị xong buổi sáng trước khi bạn đến văn phòng thì sao?",
+      "visual": "cards",
+      "cards": [
+        {
+          "title": "Hộp thư đã được rà soát",
+          "text": "Email quan trọng và khẩn cấp đã được nhận diện."
+        },
+        {
+          "title": "Lịch đã được kiểm tra",
+          "text": "Cuộc họp hôm nay và việc cần chuẩn bị đã sẵn sàng."
+        },
+        {
+          "title": "Deadline đã được gom lại",
+          "text": "Hạn chót và to-do rải rác trong email nằm trên một danh sách."
+        },
+        {
+          "title": "5 ưu tiên đã sẵn sàng",
+          "text": "Vấn đề khẩn cấp được xếp hạng theo mức độ quan trọng."
+        }
+      ],
+      "note": "Giảng viên (2 phút): giơ tay: ai mở email đầu tiên mỗi sáng? Ai xem lịch trước? Ai bắt đầu làm việc mà chưa có kế hoạch? Thảo luận: bạn sẽ làm gì khác nếu tiết kiệm 30 phút mỗi sáng?"
+    },
+    {
+      "section": 1,
+      "number": 10,
+      "title": "Gặp trợ lý điều hành AI của bạn",
+      "message": "AI không chỉ tóm tắt; AI giúp bạn quyết định điều gì đáng được quan tâm.",
+      "visual": "table",
+      "cards": [],
+      "table": {
+        "head": [
+          "Buổi sáng truyền thống",
+          "Buổi sáng có AI"
+        ],
+        "rows": [
+          [
+            "Đọc từng email",
+            "Tóm tắt email theo ưu tiên"
+          ],
+          [
+            "Tự kiểm tra lịch",
+            "Bản chuẩn bị cho cuộc họp"
+          ],
+          [
+            "Tự dò deadline trong thư",
+            "Deadline gom thành một danh sách"
+          ],
+          [
+            "Tự nhớ việc cần theo dõi",
+            "To-do và cam kết chưa xong được nhận diện"
+          ],
+          [
+            "Tự đặt nhắc việc",
+            "Sự kiện nhắc được tạo sẵn trên Calendar"
+          ],
+          [
+            "Tự quyết việc làm trước",
+            "5 ưu tiên được đề xuất"
+          ]
+        ]
+      },
+      "note": "Giảng viên (2 phút): giới thiệu vai trò mới: 'Hãy đóng vai trợ lý điều hành của tôi'. AI đọc email, xem lịch, trích deadline và to-do, tìm cam kết bị lỡ, tạo lịch nhắc, gợi ý việc quan trọng nhất hôm nay."
+    },
+    {
+      "section": 1,
+      "number": 11,
+      "title": "Skill morning-brief-vn: briefing mỗi sáng",
+      "message": "Tải skill, cài vào Claude và nói 'chào buổi sáng' để nhận bản tóm tắt.",
+      "visual": "download",
+      "cards": [
+        {
+          "title": "Cài đặt",
+          "text": "Claude: Settings → Capabilities → Skills → Upload, chọn file morning-brief-vn.skill."
+        },
+        {
+          "title": "Kích hoạt",
+          "text": "Gõ 'chào buổi sáng', 'tóm tắt sáng nay' hoặc 'brief me'; lần đầu skill hỏi 4 câu cài đặt."
+        },
+        {
+          "title": "Nguồn dữ liệu",
+          "text": "Skill đọc Gmail, Calendar, thời tiết và bối cảnh Việt Nam; cần kết nối tài khoản."
+        }
+      ],
+      "download": {
+        "label": "Tải skill morning-brief-vn",
+        "skill": "morning-brief-vn"
+      },
+      "note": "Giảng viên (3 phút): hướng dẫn cài skill. Lưu ý triển khai: quyền truy cập Gmail, Calendar tùy tài khoản và quyền của tổ chức; luôn kiểm chứng kết quả AI trước khi hành động."
+    },
+    {
+      "section": 1,
+      "number": 12,
+      "title": "Từ briefing đến trợ lý tự động",
+      "message": "Hình dung quy trình này chạy tự động mỗi ngày làm việc.",
+      "visual": "table",
+      "cards": [
+        {
+          "title": "CEO",
+          "text": "Hiệu quả kinh doanh và quyết định then chốt."
+        },
+        {
+          "title": "Nhân sự",
+          "text": "Cập nhật tuyển dụng và vấn đề nhân viên."
+        },
+        {
+          "title": "Tài chính",
+          "text": "Dòng tiền, chênh lệch ngân sách, phê duyệt."
+        },
+        {
+          "title": "Vận hành, dự án",
+          "text": "Sự cố, việc trễ, cột mốc, vướng mắc."
+        }
+      ],
+      "table": {
+        "head": [
+          "Giờ",
+          "AI làm gì"
+        ],
+        "rows": [
+          [
+            "7:00",
+            "Đọc Gmail, nhận diện thư khẩn"
+          ],
+          [
+            "7:05",
+            "Tóm tắt email theo chủ đề"
+          ],
+          [
+            "7:10",
+            "Trích deadline và to-do từ email"
+          ],
+          [
+            "7:15",
+            "Kiểm tra lịch hôm nay, phát hiện trùng lịch"
+          ],
+          [
+            "7:20",
+            "Tạo sự kiện nhắc deadline trên Calendar"
+          ],
+          [
+            "7:30",
+            "Gửi briefing vào email của bạn"
+          ]
+        ]
+      },
+      "note": "Giảng viên (2 phút): thử thách cuối: nếu trợ lý chuẩn bị sẵn MỘT thứ mỗi sáng để bạn quản lý tốt hơn, đó là gì? Thông điệp: 'Đừng bắt đầu ngày bằng việc phản ứng với thông tin. Hãy bắt đầu khi đã biết điều gì quan trọng.'"
+    },
+    {
+      "section": 1,
+      "number": 13,
+      "title": "2. SOP to Smart Training",
+      "message": "Biến quy trình nội bộ thành bộ tài liệu đào tạo và quiz kiểm tra nhân viên.",
+      "visual": "cover",
+      "cards": [],
+      "note": "Giảng viên (1 phút): mở đầu module 2. Sản phẩm cuối module: bộ tài liệu đào tạo và quiz xây dựng từ SOP gốc."
+    },
+    {
+      "section": 1,
+      "number": 14,
+      "title": "Có SOP chưa có nghĩa là đã được đào tạo",
+      "message": "Nhân viên mới đọc SOP xong có làm đúng ngay từ ngày đầu tiên không?",
+      "visual": "cards",
+      "cards": [
+        {
+          "title": "SOP dài, khó hiểu",
+          "text": "Nhiều thuật ngữ chuyên môn, ít ví dụ."
+        },
+        {
+          "title": "Đọc nhưng không nhớ",
+          "text": "Đọc quy trình nhưng không hiểu hoặc không nhớ."
+        },
+        {
+          "title": "Mỗi người một kiểu",
+          "text": "Mỗi người hướng dẫn giải thích theo cách khác nhau."
+        },
+        {
+          "title": "Thiếu thực hành",
+          "text": "Nhân viên không có đủ cơ hội thực hành."
+        },
+        {
+          "title": "Khó đánh giá",
+          "text": "Quản lý khó biết nhân viên đã áp dụng được chưa."
+        }
+      ],
+      "verify": "SOP: việc làm thế nào · Đào tạo: biết cách làm · Đánh giá: áp dụng đúng chưa",
+      "note": "Giảng viên (4 phút): đặt câu hỏi mở đầu, mời lớp chia sẻ SOP nào ở đơn vị khó học nhất."
+    },
+    {
+      "section": 1,
+      "number": 15,
+      "title": "Từ SOP thành bộ đào tạo thông minh",
+      "message": "Một SOP, nhiều tài liệu học tập: AI chuyển tài liệu quy trình thành bộ đào tạo thực tế.",
+      "visual": "table",
+      "cards": [],
+      "table": {
+        "head": [
+          "Đầu vào",
+          "Sản phẩm đào tạo do AI hỗ trợ tạo"
+        ],
+        "rows": [
+          [
+            "SOP hiện có (PDF, Word, Excel)",
+            "Tài liệu hướng dẫn với giải thích đơn giản và các bước cụ thể"
+          ],
+          [
+            "Yêu cầu và quy định trong quy trình",
+            "Checklist cho nhân viên, gồm các điểm bắt buộc phải kiểm tra"
+          ],
+          [
+            "Tình huống thường gặp tại nơi làm việc",
+            "Tình huống thực hành và bài tập ra quyết định"
+          ],
+          [
+            "Quy định và yêu cầu trong SOP",
+            "Bài kiểm tra kiến thức kèm đáp án và giải thích"
+          ],
+          [
+            "Kết quả đào tạo",
+            "Biểu đồ, thống kê đánh giá sau đào tạo"
+          ]
+        ]
+      },
+      "note": "Giảng viên (3 phút): đi qua từng dòng, nhấn mạnh đầu vào là tài liệu đơn vị đã có sẵn."
+    },
+    {
+      "section": 1,
+      "number": 16,
+      "title": "Skill Smart SOP: từ SOP đến bộ đào tạo",
+      "message": "Cài skill sop-demo vào Claude Desktop, gửi SOP và nhận bộ đào tạo trong khoảng 2 phút.",
+      "visual": "download",
+      "cards": [
+        {
+          "title": "Cài đặt",
+          "text": "Claude Desktop: Settings → Capabilities → Skills → Upload, chọn file sop-demo.skill."
+        },
+        {
+          "title": "Kích hoạt",
+          "text": "Bật skill, mở chat mới, gửi SOP và yêu cầu tạo bộ đào tạo."
+        },
+        {
+          "title": "Đầu ra",
+          "text": "Training Guide kèm flowchart (Word), Checklist (Word) và Quiz HTML tự chấm điểm."
+        }
+      ],
+      "note": "Giảng viên (3 phút): hướng dẫn cài skill sop-demo trên Claude Desktop, kiểm tra cả lớp đã bật skill. Ba file đều là bản nháp, cần SME rà soát.",
+      "download": {
+        "label": "Tải skill sop-demo",
+        "skill": "sop-demo"
+      }
+    },
+    {
+      "section": 1,
+      "number": 17,
+      "title": "Demo trực tiếp: SOP mua sắm nội bộ",
+      "message": "Dùng SOP mẫu này để demo; đây là dữ liệu minh họa, không phải quy trình thật.",
+      "visual": "table",
+      "cards": [],
+      "table": {
+        "head": [
+          "Bước",
+          "Nội dung minh họa"
+        ],
+        "rows": [
+          [
+            "1",
+            "Nhận yêu cầu mua hàng từ phòng ban"
+          ],
+          [
+            "2",
+            "Kiểm tra ngân sách còn lại trên hệ thống"
+          ],
+          [
+            "3",
+            "Dưới 10 triệu: trưởng phòng duyệt; từ 10 triệu: giám đốc duyệt"
+          ],
+          [
+            "4",
+            "Xin ít nhất 3 báo giá nếu giá trị từ 20 triệu"
+          ],
+          [
+            "5",
+            "Tạo đơn đặt hàng PO, gửi nhà cung cấp"
+          ],
+          [
+            "6",
+            "Nghiệm thu hàng, đối chiếu PO và hóa đơn"
+          ],
+          [
+            "7",
+            "Chuyển kế toán thanh toán trong 7 ngày làm việc"
+          ]
+        ],
+        "copy": true
+      },
+      "note": "Giảng viên (2 phút): SOP hư cấu dùng cho demo. Không đưa thông tin mật vào AI."
+    },
+    {
+      "section": 1,
+      "number": 18,
+      "title": "AI biến SOP thành Smart Training Kit",
+      "message": "Claude dùng skill Smart SOP đọc SOP mẫu và tạo 4 sản phẩm đào tạo.",
+      "visual": "table",
+      "cards": [],
+      "table": {
+        "head": [
+          "Sản phẩm",
+          "Nội dung đầu ra"
+        ],
+        "rows": [
+          [
+            "1. Training Guide",
+            "Hướng dẫn 7 bước mua sắm, giải thích rõ từng bước"
+          ],
+          [
+            "2. Employee Checklist",
+            "Checklist các việc nhân viên phải hoàn thành"
+          ],
+          [
+            "3. Decision Flowchart",
+            "Sơ đồ quyết định theo hạn mức phê duyệt và báo giá"
+          ],
+          [
+            "4. Knowledge Quiz",
+            "10 câu hỏi kiểm tra kiến thức, có đáp án và giải thích"
+          ]
+        ]
+      },
+      "note": "Giảng viên (2 phút): giới thiệu 4 sản phẩm sẽ demo ở các slide tiếp theo."
+    },
+    {
+      "section": 1,
+      "number": 19,
+      "title": "Sản phẩm 1: Training Guide",
+      "message": "Từ SOP phức tạp thành hướng dẫn công việc dễ hiểu cho nhân viên mới.",
+      "visual": "product",
+      "cards": [],
+      "note": "Giảng viên (5 phút): mở Training Guide Claude tạo, chạy prompt demo. Thông điệp: AI không chỉ tóm tắt SOP. Prompt demo: Tôi là nhân viên mới của phòng Hành chính. Hãy hướng dẫn tôi thực hiện một yêu cầu mua sắm từ đầu đến cuối. Giải thích từng bước bằng ngôn ngữ dễ hiểu và cho ví dụ thực tế.",
+      "verify": "AI không chỉ tóm tắt SOP: AI biến quy định thành tài liệu nhân viên dùng được.",
+      "product": {
+        "kind": "guide",
+        "file": "Training-Guide_Mua-sam-noi-bo.docx",
+        "meta": [
+          "Who",
+          "What",
+          "Documents",
+          "Expected Outcome",
+          "Common Mistakes"
+        ],
+        "steps": [
+          [
+            "Xác định nhu cầu",
+            "Bộ phận sử dụng xác định hàng hóa/dịch vụ cần mua và lý do."
+          ],
+          [
+            "Lập đề nghị mua sắm",
+            "Điền phiếu đề nghị, số lượng, thông số kỹ thuật và thời gian cần."
+          ],
+          [
+            "Kiểm tra ngân sách",
+            "Xác nhận ngân sách và tính hợp lệ của đề nghị."
+          ],
+          [
+            "Thu thập báo giá",
+            "Liên hệ nhà cung cấp, thu thập và so sánh báo giá theo quy định."
+          ],
+          [
+            "Trình phê duyệt",
+            "Gửi hồ sơ đến đúng cấp có thẩm quyền."
+          ],
+          [
+            "Đặt hàng và tiếp nhận",
+            "Đặt hàng, kiểm tra hàng hóa và xác nhận giao nhận."
+          ],
+          [
+            "Hoàn tất hồ sơ",
+            "Thu hóa đơn, chứng từ, biên bản nghiệm thu và chuyển kế toán."
+          ]
+        ]
+      }
+    },
+    {
+      "section": 1,
+      "number": 20,
+      "title": "Sản phẩm 2: Employee Checklist",
+      "message": "Biến quy trình thành danh sách công việc có thể thực hiện và kiểm soát.",
+      "visual": "product",
+      "cards": [],
+      "note": "Giảng viên (5 phút): chạy prompt demo. Thông điệp: SOP nói phải làm gì, checklist giúp không bỏ sót việc. Prompt demo: Tôi đang phụ trách mua sắm. Hãy tạo checklist cho một yêu cầu mua sắm cụ thể. Chia theo từng giai đoạn, có người chịu trách nhiệm, tài liệu cần chuẩn bị và trạng thái hoàn thành. Đánh dấu những công việc bắt buộc trước khi chuyển sang bước tiếp theo.",
+      "verify": "SOP nói phải làm gì; checklist giúp nhân viên không bỏ sót việc.",
+      "product": {
+        "kind": "checklist",
+        "file": "Checklist_Yeu-cau-mua-sam.xlsx",
+        "head": [
+          "Giai đoạn",
+          "Công việc cần hoàn thành",
+          "Người phụ trách",
+          ""
+        ],
+        "rows": [
+          [
+            "Đề nghị",
+            "Xác định nhu cầu mua sắm",
+            "Người đề nghị",
+            true,
+            true
+          ],
+          [
+            "Đề nghị",
+            "Điền phiếu đề nghị",
+            "Người đề nghị",
+            true,
+            true
+          ],
+          [
+            "Đề nghị",
+            "Xác định số lượng và thông số",
+            "Người đề nghị",
+            false,
+            true
+          ],
+          [
+            "Ngân sách",
+            "Kiểm tra ngân sách",
+            "Trưởng bộ phận",
+            true,
+            true
+          ],
+          [
+            "Báo giá",
+            "Thu thập báo giá theo quy định",
+            "Bộ phận mua sắm",
+            true,
+            false
+          ],
+          [
+            "Báo giá",
+            "Lập bảng so sánh",
+            "Bộ phận mua sắm",
+            false,
+            false
+          ],
+          [
+            "Phê duyệt",
+            "Trình đúng cấp có thẩm quyền",
+            "Người phê duyệt",
+            true,
+            false
+          ],
+          [
+            "Đặt hàng",
+            "Xác nhận đơn hàng",
+            "Bộ phận mua sắm",
+            false,
+            false
+          ],
+          [
+            "Tiếp nhận",
+            "Kiểm tra hàng hóa",
+            "Người đề nghị",
+            true,
+            false
+          ],
+          [
+            "Hồ sơ",
+            "Hoàn tất hóa đơn và chứng từ",
+            "Bộ phận kế toán",
+            true,
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "section": 1,
+      "number": 21,
+      "title": "Sản phẩm 3: Decision Flowchart",
+      "message": "Giúp nhân viên biết phải làm gì trong từng tình huống của quy trình.",
+      "visual": "product",
+      "cards": [],
+      "note": "Giảng viên (5 phút): chạy prompt demo. Thông điệp: AI không thay thế quyền phê duyệt, AI giúp đi đúng quy trình trước khi trình người có thẩm quyền. Prompt demo: Nếu một phòng ban cần mua thiết bị trị giá 80 triệu đồng, nhưng chỉ có một báo giá và ngân sách đã được duyệt, nhân viên cần xử lý thế nào? Hãy dẫn tôi qua từng nhánh quyết định theo SOP. Không tự suy đoán hạn mức nếu SOP không quy định.",
+      "verify": "AI không thay thế quyền phê duyệt; AI giúp đi đúng quy trình trước khi trình duyệt.",
+      "product": {
+        "kind": "flow",
+        "file": "Decision-Flowchart_Phe-duyet-mua-sam.png",
+        "nodes": [
+          [
+            "step",
+            "Lập đề nghị mua sắm",
+            null
+          ],
+          [
+            "ask",
+            "Có ngân sách?",
+            "Tạm dừng, xin bổ sung ngân sách"
+          ],
+          [
+            "ask",
+            "Đủ báo giá theo SOP?",
+            "Bổ sung báo giá hoặc giải trình ngoại lệ"
+          ],
+          [
+            "ask",
+            "Trong thẩm quyền?",
+            "Trình cấp phê duyệt cao hơn"
+          ],
+          [
+            "ask",
+            "Được duyệt?",
+            "Điều chỉnh hoặc dừng yêu cầu"
+          ],
+          [
+            "step",
+            "Đặt hàng, nghiệm thu",
+            null
+          ],
+          [
+            "end",
+            "Hoàn thiện chứng từ",
+            null
+          ]
+        ]
+      }
+    },
+    {
+      "section": 1,
+      "number": 22,
+      "title": "Sản phẩm 4: Knowledge Quiz",
+      "message": "Kiểm tra nhân viên đã thực sự hiểu SOP và áp dụng được hay chưa.",
+      "visual": "quiz",
+      "cards": [],
+      "note": "Giảng viên (5 phút): chạy prompt demo. Kết luận chuỗi: SOP → Training Guide → Employee Checklist → Decision Flowchart → Knowledge Quiz. Prompt demo: Dựa trên SOP mua sắm, hãy tạo bài kiểm tra 10 câu hỏi dành cho nhân viên mới. Các câu hỏi phải kiểm tra khả năng áp dụng quy trình vào tình huống thực tế, không chỉ ghi nhớ lý thuyết. Mỗi câu có 4 lựa chọn, một đáp án đúng và giải thích.",
+      "quiz": [
+        {
+          "q": "Phòng Hành chính cần mua văn phòng phẩm trị giá 8 triệu. Ai phê duyệt yêu cầu này?",
+          "options": [
+            "A. Trưởng phòng",
+            "B. Giám đốc",
+            "C. Kế toán trưởng",
+            "D. Không cần phê duyệt"
+          ],
+          "answer": 0,
+          "explain": "Dưới 10 triệu do trưởng phòng duyệt (bước 3)."
+        },
+        {
+          "q": "Phòng Marketing cần mua máy chiếu 25 triệu. Cần tối thiểu bao nhiêu báo giá?",
+          "options": [
+            "A. 1 báo giá",
+            "B. 2 báo giá",
+            "C. 3 báo giá",
+            "D. Không cần báo giá"
+          ],
+          "answer": 2,
+          "explain": "Từ 20 triệu phải xin ít nhất 3 báo giá (bước 4), và giám đốc duyệt vì từ 10 triệu."
+        },
+        {
+          "q": "Hàng đã nghiệm thu, PO và hóa đơn khớp nhau. Kế toán phải thanh toán trong bao lâu?",
+          "options": [
+            "A. 3 ngày",
+            "B. 7 ngày làm việc",
+            "C. 15 ngày",
+            "D. 30 ngày"
+          ],
+          "answer": 1,
+          "explain": "Chuyển kế toán thanh toán trong 7 ngày làm việc (bước 7)."
+        }
+      ]
+    },
+    {
+      "section": 1,
+      "number": 23,
+      "title": "Thực hành: xây Smart SOP của nhóm",
+      "message": "15 phút theo nhóm: dùng Claude Desktop và skill Smart SOP để tạo bộ đào tạo.",
+      "visual": "checklist",
+      "cards": [],
+      "checks": [
+        "Chọn một SOP nội bộ",
+        "Mở Claude Desktop và dùng skill Smart SOP",
+        "Đưa SOP vào để AI phân tích",
+        "Yêu cầu AI tạo Checklist và Quiz"
+      ],
+      "verify": "Sản phẩm của nhóm: Checklist và Quiz tạo từ một SOP thật.",
+      "note": "Giảng viên (15 phút): chia nhóm, mỗi nhóm chọn một SOP thật (đã ẩn thông tin nhạy cảm)."
+    },
+    {
+      "section": 1,
+      "number": 24,
+      "title": "From Documents to Capabilities",
+      "message": "AI giúp biến tri thức trong tài liệu nội bộ thành năng lực thực thi của nhân viên.",
+      "visual": "cover",
+      "cards": [
+        {
+          "title": "Câu hỏi",
+          "text": "Nếu ngày mai có 100 nhân viên mới, bạn có đào tạo họ nhất quán mà không phụ thuộc vào người hướng dẫn?"
+        }
+      ],
+      "note": "Giảng viên (3 phút): đặt câu hỏi kết module 2, mời 2-3 học viên trả lời."
+    },
+    {
+      "section": 1,
+      "number": 25,
+      "title": "Ngoài 4 sản phẩm trên, AI có thể giúp tạo nhiều sản phẩm khác để tăng cường chất lượng đào tạo SOP",
+      "message": "",
+      "visual": "extras",
+      "cards": [
+        {
+          "en": "Gamified Learning",
+          "title": "Game hóa đào tạo",
+          "demo": "game",
+          "bullets": [
+            "Quiz battle, tính điểm, leaderboard.",
+            "Thử thách theo cấp độ, huy hiệu hoàn thành.",
+            "Thi đua giữa cá nhân hoặc nhóm."
+          ]
+        },
+        {
+          "en": "Learning Analytics",
+          "title": "Phân tích hiệu quả đào tạo",
+          "demo": "dashboard",
+          "bullets": [
+            "Theo dõi tỷ lệ hoàn thành, điểm số và lỗi thường gặp.",
+            "Xác định nội dung SOP nhân viên chưa hiểu.",
+            "So sánh kết quả trước và sau đào tạo."
+          ]
+        },
+        {
+          "en": "Certification & Recertification",
+          "title": "Chứng nhận và tái đào tạo",
+          "demo": "cert",
+          "bullets": [
+            "Cấp chứng nhận sau khi đạt chuẩn.",
+            "Tự động nhắc đào tạo lại khi SOP thay đổi.",
+            "Theo dõi phiên bản SOP mà từng nhân viên đã học."
+          ]
+        }
+      ],
+      "note": "Giảng viên (3 phút): bấm lần lượt 3 thẻ để mở minh họa: app học SOP dạng tetris, dashboard đào tạo, hệ thống quản lý chứng chỉ. Thông điệp: cùng một SOP, AI có thể tạo thêm game, dashboard và hệ thống chứng nhận."
+    },
+    {
+      "section": 1,
+      "number": 26,
+      "title": "3. AI Spreadsheet Analyst",
+      "message": "Biến Excel thành chuyên gia phân tích dữ liệu.",
+      "visual": "cover",
+      "cards": [],
+      "note": "Giảng viên (1 phút): mở đầu module 3. Sản phẩm cuối module: file Excel được phân tích và báo cáo phục vụ quyết định."
+    },
+    {
+      "section": 1,
+      "number": 27,
+      "title": "MCP: cầu nối giữa AI và công cụ",
+      "message": "MCP là chuẩn kết nối giúp AI đọc và thao tác trực tiếp trên ứng dụng như Excel.",
+      "visual": "cards",
+      "cards": [
+        {
+          "title": "MCP là gì?",
+          "text": "MCP (Model Context Protocol) là giao thức cho phép AI kết nối với công cụ và dữ liệu bên ngoài."
+        },
+        {
+          "title": "Kết nối Excel",
+          "text": "AI đọc và xử lý file Excel của bạn ngay trên máy, không cần sao chép dữ liệu thủ công."
+        },
+        {
+          "title": "Phương án dự phòng",
+          "text": "Nếu chưa kết nối được MCP, tải file lên Gemini và dùng cùng các prompt."
+        }
+      ],
+      "note": "Giảng viên (5 phút): giải thích MCP trong 1 câu. Chuẩn bị sẵn phương án dự phòng cho học viên không cài được."
+    },
+    {
+      "section": 1,
+      "number": 28,
+      "title": "Kết nối Claude với Excel",
+      "message": "Cài add-in Claude trong Excel, rồi kết nối qua Gateway bằng thông tin đã được gửi.",
+      "visual": "setup",
+      "cards": [
+        {
+          "title": "Cài Claude trong Excel",
+          "text": "Home → Add-ins, tìm “Claude by Anthropic for Excel” và nhấn Add."
+        },
+        {
+          "title": "Mở Claude, chọn kết nối khác",
+          "text": "Trong khung Claude, nhấn “Cloud provider or gateway” (không chọn Log in)."
+        },
+        {
+          "title": "Chọn Gateway, điền thông tin",
+          "text": "Điền Gateway URL và Token đã được gửi cho bạn, rồi nhấn Continue."
+        },
+        {
+          "title": "Kiểm tra kết nối",
+          "text": "Yêu cầu Claude liệt kê các sheet và số dòng của file đang mở."
+        }
+      ],
+      "note": "Giảng viên (10 phút): hỗ trợ từng người cài add-in và kết nối Gateway. Token là thông tin cá nhân, không chia sẻ lên màn hình chung. Dự phòng: tải file lên Gemini nếu chưa kết nối được.",
+      "shots": [
+        {
+          "img": "excel-claude-login.png",
+          "step": "2",
+          "caption": "Cloud provider or gateway"
+        },
+        {
+          "img": "excel-claude-gateway.png",
+          "step": "3",
+          "caption": "Gateway URL + Token"
+        }
+      ]
+    },
+    {
+      "section": 1,
+      "number": 29,
+      "title": "Dữ liệu mẫu: doanh số bán lẻ 2026",
+      "message": "Tải file Excel 30 đơn hàng, mở trong Excel và để Claude làm việc trực tiếp trên file.",
+      "visual": "table",
+      "cards": [
+        {
+          "title": "Sheet DonHang",
+          "text": "30 dòng (28 đơn, có dòng trùng) năm 2026, 10 cột: ngày, khu vực, cửa hàng, nhân viên, sản phẩm, số lượng, giá."
+        },
+        {
+          "title": "Sheet ChiTieu",
+          "text": "Chỉ tiêu doanh thu theo tháng của 4 khu vực."
+        },
+        {
+          "title": "Lỗi cố ý",
+          "text": "Dòng trùng, khu vực viết sai, ô trống, số lượng bất thường."
+        }
+      ],
+      "table": {
+        "head": [
+          "Ngày",
+          "Mã đơn",
+          "Khu vực",
+          "Sản phẩm",
+          "SL",
+          "Đơn giá"
+        ],
+        "download": "doanh-so-ban-le-2026.xlsx",
+        "rows": [
+          [
+            "04/01/2026",
+            "DH001",
+            "Miền Bắc",
+            "Điện thoại A1",
+            "4",
+            "4.990"
+          ],
+          [
+            "10/01/2026",
+            "DH002",
+            "Miền Trung",
+            "Tai nghe không dây",
+            "3",
+            "890"
+          ],
+          [
+            "04/02/2026",
+            "DH003",
+            "Miền Nam",
+            "Robot hút bụi",
+            "5",
+            "6.990"
+          ],
+          [
+            "10/02/2026",
+            "DH004",
+            "online ",
+            "Laptop Air 13",
+            "3",
+            "21.990"
+          ],
+          [
+            "16/02/2026",
+            "DH005",
+            "Miền Bắc",
+            "Nồi chiên không dầu",
+            "2",
+            "1.890"
+          ],
+          [
+            "…",
+            "…",
+            "…",
+            "25 dòng nữa",
+            "…",
+            "…"
+          ]
+        ]
+      },
+      "note": "Giảng viên (3 phút): dữ liệu hư cấu, đơn giá tính bằng nghìn đồng. Học viên tải file, mở trong Excel và mở khung Claude (đã kết nối Gateway ở slide trước)."
+    },
+    {
+      "section": 1,
+      "number": 30,
+      "title": "Claude làm việc trực tiếp trong Excel",
+      "message": "Không cần sao chép dữ liệu: Claude đọc sheet, viết công thức, tạo pivot và biểu đồ ngay trong file.",
+      "visual": "cards",
+      "cards": [
+        {
+          "title": "Làm sạch",
+          "text": "Tìm dòng trùng, ô trống, chuẩn hóa tên khu vực."
+        },
+        {
+          "title": "Hàm & công thức",
+          "text": "Viết SUMIFS, VLOOKUP, IF và giải thích từng hàm."
+        },
+        {
+          "title": "Pivot table",
+          "text": "Tổng hợp doanh thu theo khu vực, ngành hàng, tháng."
+        },
+        {
+          "title": "Biểu đồ",
+          "text": "Vẽ xu hướng doanh thu và so sánh với chỉ tiêu."
+        },
+        {
+          "title": "Báo cáo",
+          "text": "Tóm tắt insight và khuyến nghị cho lãnh đạo."
+        }
+      ],
+      "verify": "Mỗi thay đổi đều có trích dẫn ô: bạn kiểm tra được Claude đã làm gì.",
+      "note": "Giảng viên (3 phút): giới thiệu 5 demo tiếp theo, mỗi demo dùng một prompt dán vào khung Claude trong Excel."
+    },
+    {
+      "section": 1,
+      "number": 31,
+      "title": "Demo 1: làm sạch dữ liệu",
+      "message": "Claude tìm lỗi trong sheet DonHang, đề xuất cách sửa và chỉ sửa khi bạn đồng ý.",
+      "visual": "prompt",
+      "cards": [
+        {
+          "title": "Claude sẽ làm",
+          "text": "Đánh dấu dòng trùng, ô trống, chuẩn hóa khu vực."
+        },
+        {
+          "title": "Bạn kiểm tra",
+          "text": "Số dòng trước và sau khi làm sạch."
+        }
+      ],
+      "prompt": "Trong sheet DonHang:\n1. Liệt kê các lỗi dữ liệu: dòng trùng, ô trống, tên khu vực viết không thống nhất, số lượng bất thường.\n2. Với mỗi lỗi, cho tôi biết ô nào và đề xuất cách xử lý.\n3. Chờ tôi đồng ý rồi mới sửa.\n4. Sau khi sửa, tạo sheet NhatKy ghi lại mọi thay đổi.",
+      "note": "Giảng viên (6 phút): lỗi cố ý gồm 2 dòng trùng (DH008, DH022), 3 tên khu vực sai (DH004, DH010, DH018), 2 ô số lượng trống (DH007, DH021), 1 đơn số lượng 500 (DH014)."
+    },
+    {
+      "section": 1,
+      "number": 32,
+      "title": "Demo 2: Claude viết hàm cho bạn",
+      "message": "Thêm cột tính toán và bảng tổng hợp bằng công thức Excel thật, không phải số dán cứng.",
+      "visual": "prompt",
+      "cards": [
+        {
+          "title": "Claude sẽ làm",
+          "text": "Doanh thu, lợi nhuận, biên lợi nhuận; SUMIFS, VLOOKUP."
+        },
+        {
+          "title": "Bạn kiểm tra",
+          "text": "Nhấn vào ô để xem công thức và tính lại một dòng."
+        }
+      ],
+      "prompt": "Trong sheet DonHang:\n1. Thêm cột Tháng = MONTH(Ngày), Doanh thu = Số lượng × Đơn giá, Lợi nhuận = Doanh thu − Số lượng × Giá vốn, Biên LN (%).\n2. Tạo sheet TongHop: doanh thu theo khu vực và tháng bằng SUMIFS.\n3. Dùng VLOOKUP lấy chỉ tiêu từ sheet ChiTieu, tính % hoàn thành chỉ tiêu.\n4. Dùng IF đánh dấu “Đạt” hoặc “Chưa đạt”.\n5. Chỉ dùng hàm có trong mọi bản Excel (không dùng XLOOKUP, FILTER, LET); giải thích ngắn từng công thức bằng tiếng Việt.",
+      "note": "Giảng viên (8 phút): cho học viên nhấn vào ô kết quả để thấy công thức thật. Nhấn mạnh: công thức cập nhật khi dữ liệu thay đổi."
+    },
+    {
+      "section": 1,
+      "number": 33,
+      "title": "Demo 3: pivot table",
+      "message": "Xem doanh thu theo nhiều chiều chỉ bằng một câu yêu cầu.",
+      "visual": "prompt",
+      "cards": [
+        {
+          "title": "Claude sẽ làm",
+          "text": "Pivot theo khu vực × ngành hàng, lọc theo quý."
+        },
+        {
+          "title": "Bạn kiểm tra",
+          "text": "Tổng pivot khớp tổng cột Doanh thu."
+        }
+      ],
+      "prompt": "Tạo pivot table trong sheet mới tên Pivot:\n- Hàng: Khu vực; Cột: Ngành hàng; Giá trị: tổng Doanh thu và tổng Lợi nhuận.\n- Thêm bộ lọc theo Quý.\n- Sắp xếp khu vực theo doanh thu giảm dần.\n- Cho tôi biết 3 ô nổi bật nhất trong pivot và vì sao.",
+      "note": "Giảng viên (6 phút): thử đổi bộ lọc quý để thấy pivot cập nhật."
+    },
+    {
+      "section": 1,
+      "number": 34,
+      "title": "Demo 4: tạo biểu đồ",
+      "message": "Claude chọn loại biểu đồ phù hợp và vẽ ngay trên sheet.",
+      "visual": "prompt",
+      "cards": [
+        {
+          "title": "Claude sẽ làm",
+          "text": "Biểu đồ đường theo tháng, cột so với chỉ tiêu."
+        },
+        {
+          "title": "Bạn kiểm tra",
+          "text": "Tiêu đề, trục và đơn vị có rõ ràng không."
+        }
+      ],
+      "prompt": "Dựa trên sheet TongHop:\n1. Vẽ biểu đồ đường doanh thu 12 tháng của từng khu vực.\n2. Vẽ biểu đồ cột so sánh doanh thu thực tế với chỉ tiêu theo khu vực.\n3. Đặt tiêu đề, nhãn trục, đơn vị (nghìn đồng) rõ ràng.\n4. Nêu 2 điều biểu đồ cho thấy mà bảng số khó thấy.",
+      "note": "Giảng viên (6 phút): hỏi lớp tháng nào doanh thu cao bất thường (tháng 2 và tháng 12; nếu chưa loại đơn DH014 số lượng 500 thì tháng 6 của Miền Trung vọt lên cao nhất) và vì sao."
+    },
+    {
+      "section": 1,
+      "number": 35,
+      "title": "Demo 5: báo cáo cho lãnh đạo",
+      "message": "Biến phân tích thành báo cáo ngắn để ra quyết định.",
+      "visual": "prompt",
+      "cards": [
+        {
+          "title": "Sản phẩm",
+          "text": "Sheet BaoCao: tóm tắt, 2 phát hiện, 2 khuyến nghị."
+        },
+        {
+          "title": "Cá nhân hóa",
+          "text": "Chỉnh theo người đọc: CEO, CFO, trưởng phòng."
+        }
+      ],
+      "prompt": "Dựa trên sheet TongHop, viết sheet BaoCao ngắn (tối đa 10 dòng) cho giám đốc kinh doanh:\n1. Tóm tắt 3 dòng.\n2. Hai phát hiện chính, mỗi phát hiện dẫn ô số liệu.\n3. Hai khuyến nghị hành động.\nKhông bịa số liệu, không định dạng cầu kỳ.",
+      "note": "Giảng viên (8 phút): mời 2 học viên đọc tóm tắt điều hành, đối chiếu số liệu với pivot."
+    },
+    {
+      "section": 1,
+      "number": 36,
+      "title": "Dùng AI phân tích Excel cho đúng",
+      "message": "Kết quả tốt khi bạn kiểm chứng và bảo vệ dữ liệu.",
+      "visual": "cards",
+      "cards": [
+        {
+          "title": "Kiểm chứng",
+          "text": "Tính lại ít nhất vài con số quan trọng trước khi dùng."
+        },
+        {
+          "title": "Bảo mật",
+          "text": "Ẩn thông tin khách hàng, nhân sự, tài chính nhạy cảm."
+        },
+        {
+          "title": "Dự phòng",
+          "text": "Không kết nối được MCP: tải file lên Gemini, dùng cùng prompt."
+        },
+        {
+          "title": "Lặp lại",
+          "text": "Lưu prompt tốt để dùng cho báo cáo tháng sau."
+        }
+      ],
+      "note": "Giảng viên (4 phút): tổng kết module 3. Sản phẩm: file Excel được phân tích và khai thác thông minh."
+    },
+    {
+      "section": 1,
+      "number": 37,
+      "title": "Tổng kết buổi 1",
+      "message": "Bạn đã làm ba sản phẩm: Executive Briefing, tài liệu đào tạo + quiz, báo cáo từ Excel.",
+      "visual": "cards",
+      "cards": [
+        {
+          "title": "Điều hành",
+          "text": "AI như trợ lý điều hành: tiết kiệm thời gian xử lý thông tin."
+        },
+        {
+          "title": "Đào tạo",
+          "text": "SOP thành tài liệu và quiz nhất quán."
+        },
+        {
+          "title": "Dữ liệu",
+          "text": "Excel thành thông tin hỗ trợ quyết định."
+        },
+        {
+          "title": "Chuẩn bị buổi 2",
+          "text": "Mang một quy trình thủ công bạn muốn số hóa thành web app."
+        }
+      ],
+      "note": "Giảng viên (10 phút): thu thập câu hỏi. Nhắc học viên chuẩn bị tài khoản Gemini for Education (@eiu.edu.vn) cho buổi 2, hoặc tài khoản Gemini/Claude miễn phí."
+    },
+    {
+      "section": 1,
+      "number": 38,
+      "title": "Hẹn gặp buổi 2",
+      "message": "Quyết định có cơ sở và xây ứng dụng web của riêng bạn.",
+      "visual": "closing",
+      "cards": [],
+      "note": "Giảng viên (5 phút): chào kết buổi 1, nhắc thời gian buổi 2."
+    },
+    {
+      "section": 2,
+      "number": 2,
+      "title": "4. AI Decision Intelligence",
+      "message": "Biến AI thành đối tác tư duy để ra quyết định sáng suốt hơn.",
+      "visual": "cover",
+      "cards": [],
+      "note": "Giảng viên (1 phút): mở đầu module Decision Intelligence."
+    },
+    {
+      "section": 2,
+      "number": 3,
+      "title": "Biến AI thành đối tác tư duy",
+      "message": "Trong kinh doanh không có quyết định hoàn hảo, chỉ có lựa chọn với đánh đổi hợp lý và rủi ro thấp nhất.",
+      "visual": "table",
+      "cards": [
+        {
+          "title": "Hỏi kỹ trước khi kết luận"
+        },
+        {
+          "title": "Tách dữ kiện khỏi cảm tính"
+        },
+        {
+          "title": "Chấp nhận đánh đổi, không tìm đáp án tuyệt đối"
+        },
+        {
+          "title": "Mọi quyết định cần điều kiện để xem lại"
+        }
+      ],
+      "verify": "AI dẫn dắt bạn qua quy trình 6 bước có cấu trúc, giúp hạn chế thiên kiến và cảm tính.",
+      "table": {
+        "head": [
+          "Bước",
+          "Lộ trình"
+        ],
+        "rows": [
+          [
+            "1",
+            "Làm rõ mục tiêu"
+          ],
+          [
+            "2",
+            "Six Thinking Hats"
+          ],
+          [
+            "3",
+            "Nhận diện thiên kiến"
+          ],
+          [
+            "4",
+            "Đa góc nhìn"
+          ],
+          [
+            "5",
+            "Phản biện và dự báo rủi ro"
+          ],
+          [
+            "6",
+            "Tổng hợp và đề xuất quyết định"
+          ]
+        ]
+      }
+    },
+    {
+      "section": 2,
+      "number": 4,
+      "title": "Tình huống cấp bách: ưu tiên số 1 khi ra quyết định của bạn là gì?",
+      "message": "Chỉ được chọn 1: số liệu, kinh nghiệm hay trực giác.",
+      "visual": "answer-board",
+      "cards": [],
+      "board": {
+        "key": "uu-tien-quyet-dinh",
+        "options": [
+          "Số liệu",
+          "Kinh nghiệm",
+          "Trực giác"
+        ]
+      }
+    },
+    {
+      "section": 2,
+      "number": 5,
+      "title": "Tình huống kinh doanh: chọn phương án nào?",
+      "message": "Công ty phân phối thực phẩm tươi, 500 nhân viên, lợi nhuận quý này giảm 18% so với cùng kỳ. Mỗi phương án đều có cái giá riêng.",
+      "visual": "table",
+      "cards": [],
+      "verify": "Slide tiếp theo: bỏ phiếu ẩn danh, chọn 1 phương án và nêu lý do.",
+      "table": {
+        "head": [
+          "",
+          "Phương án",
+          "Lợi ích",
+          "Rủi ro, cái giá phải trả"
+        ],
+        "rows": [
+          [
+            "A",
+            "Cắt 15% nhân sự kho vận",
+            "Tiết kiệm 6 tỷ đồng mỗi năm",
+            "Mất nhóm nhân viên gắn bó trên 8 năm; giao hàng có thể trễ dịp cao điểm Tết"
+          ],
+          [
+            "B",
+            "Vay 20 tỷ đồng mở chi nhánh thứ ba tại Bình Dương",
+            "Nếu thành công, doanh thu tăng khoảng 30%",
+            "Nếu thất bại, mất 20 tỷ đồng và ảnh hưởng quan hệ với ngân hàng"
+          ],
+          [
+            "C",
+            "Đầu tư 4 tỷ đồng vào hệ thống dự báo tồn kho bằng AI",
+            "Hiệu quả thấy rõ sau 9 đến 12 tháng",
+            "Trong lúc đó, đối thủ giảm giá 10% để giành khách"
+          ],
+          [
+            "D",
+            "Quyết định khác",
+            "Phương án của riêng bạn",
+            "Tự nêu đánh đổi"
+          ]
+        ]
+      }
+    },
+    {
+      "section": 2,
+      "number": 6,
+      "title": "Bạn chọn phương án nào? Vì sao?",
+      "message": "Bỏ phiếu ẩn danh: chọn 1 phương án và viết lý do ngắn gọn.",
+      "visual": "answer-board",
+      "cards": [],
+      "board": {
+        "key": "phuong-an-kinh-doanh",
+        "options": [
+          "A. Cắt 15% nhân sự",
+          "B. Vay mở chi nhánh",
+          "C. AI dự báo tồn kho",
+          "D. Quyết định khác"
+        ],
+        "anonymous": true,
+        "requireReason": true
+      }
+    },
+    {
+      "section": 2,
+      "number": 7,
+      "title": "Quyết định thay đổi theo ngữ cảnh",
+      "message": "Không có công thức chung: cùng ba phương án, bối cảnh khác dẫn đến lựa chọn khác.",
+      "visual": "table",
+      "cards": [],
+      "table": {
+        "head": [
+          "Nếu bối cảnh là…",
+          "Thì…"
+        ],
+        "rows": [
+          [
+            "Công ty có tiền mặt dự phòng đủ 6 tháng",
+            "B bớt rủi ro vì ít nguy cơ thiếu thanh khoản"
+          ],
+          [
+            "Thị trường miền Nam đang tăng trưởng mạnh",
+            "B hấp dẫn hơn"
+          ],
+          [
+            "Thị trường miền Nam đã bão hòa",
+            "C có lý lẽ mạnh hơn"
+          ],
+          [
+            "Đang khủng hoảng uy tín với nhà cung cấp hoặc ngân hàng",
+            "A có thể bị loại vì ảnh hưởng đến giao hàng"
+          ],
+          [
+            "Đội kho quen quy trình thủ công, chưa tin vào AI",
+            "C cần thêm thời gian đào tạo; chi phí thực tế có thể vượt 4 tỷ đồng"
+          ]
+        ]
+      }
+    },
+    {
+      "section": 2,
+      "number": 8,
+      "title": "Define the Decision: làm rõ mục tiêu",
+      "message": "Đừng vội hỏi AI nên chọn phương án nào. Hãy yêu cầu AI đặt câu hỏi để xác định đúng vấn đề trước.",
+      "visual": "table",
+      "cards": [],
+      "verify": "Lưu ý: phân biệt vấn đề thực sự với giải pháp mà người quản lý đã mặc định muốn chọn.",
+      "table": {
+        "head": [
+          "Yếu tố",
+          "AI cần hỏi để làm rõ"
+        ],
+        "rows": [
+          [
+            "Objective",
+            "Quyết định này cần giải quyết vấn đề gì?"
+          ],
+          [
+            "Success metrics",
+            "Thế nào là thành công? Đo bằng KPI nào?"
+          ],
+          [
+            "Constraints",
+            "Ngân sách, thời gian, nhân lực và giới hạn nào?"
+          ],
+          [
+            "Stakeholders",
+            "Ai được lợi, ai chịu ảnh hưởng?"
+          ],
+          [
+            "Alternatives",
+            "Có những phương án nào khác, kể cả phương án không hành động?"
+          ]
+        ]
+      }
+    },
+    {
+      "section": 2,
+      "number": 9,
+      "title": "Six Thinking Hats: sáu góc độ tư duy",
+      "message": "Yêu cầu AI lần lượt đội từng chiếc mũ, không trộn lẫn góc nhìn; kết thúc bằng mũ xanh dương để tổng hợp.",
+      "visual": "table",
+      "cards": [],
+      "table": {
+        "head": [
+          "Chiếc mũ",
+          "Góc nhìn",
+          "Câu hỏi AI cần đặt ra"
+        ],
+        "rows": [
+          [
+            "Trắng · Facts",
+            "Dữ kiện, số liệu, bằng chứng",
+            "Điều gì đã biết, chưa biết? Dữ liệu nào còn thiếu?"
+          ],
+          [
+            "Đỏ · Feelings",
+            "Cảm xúc, trực giác, phản ứng",
+            "Các bên liên quan lo ngại, kỳ vọng hay phản đối điều gì?"
+          ],
+          [
+            "Đen · Risks",
+            "Rủi ro, điểm yếu, hệ quả",
+            "Điều gì có thể sai? Điều kiện nào khiến phương án thất bại?"
+          ],
+          [
+            "Vàng · Benefits",
+            "Lợi ích, cơ hội, giá trị",
+            "Giá trị nào có thể tạo ra? Cơ hội nào đang bị bỏ qua?"
+          ],
+          [
+            "Xanh lá · Creativity",
+            "Ý tưởng mới, phương án thay thế",
+            "Có cách tiếp cận nào khác hoặc sáng tạo hơn không?"
+          ],
+          [
+            "Xanh dương · Process",
+            "Điều phối, tổng hợp, kết luận",
+            "Cần thêm thông tin gì? Bước tiếp theo là gì? Ai chịu trách nhiệm?"
+          ]
+        ]
+      }
+    },
+    {
+      "section": 2,
+      "number": 10,
+      "title": "Cognitive Bias Check: kiểm tra thiên kiến (1/2)",
+      "message": "AI không nên chỉ đồng tình với bạn: hãy để AI đóng vai người phản biện độc lập (Devil's Advocate).",
+      "visual": "tabs",
+      "cards": [
+        {
+          "title": "Confirmation Bias",
+          "text": "Thiên kiến xác nhận: chỉ tìm bằng chứng ủng hộ phương án mình thích.",
+          "detail": "AI hỏi: “Hãy tìm những bằng chứng mạnh nhất chống lại lựa chọn này.”"
+        },
+        {
+          "title": "Anchoring Bias",
+          "text": "Thiên kiến neo: bị ảnh hưởng quá mức bởi con số hoặc đề xuất ban đầu.",
+          "detail": "AI hỏi: “Nếu không biết con số ban đầu, bạn sẽ đánh giá phương án này thế nào?”"
+        },
+        {
+          "title": "Availability Bias",
+          "text": "Thiên kiến sẵn có: quá chú trọng sự kiện gần đây hoặc dễ nhớ.",
+          "detail": "AI hỏi: “Dữ liệu dài hạn có xác nhận xu hướng này không?”"
+        },
+        {
+          "title": "Overconfidence Bias",
+          "text": "Quá tự tin: đánh giá quá cao độ chính xác của dự báo hoặc khả năng thực thi.",
+          "detail": "AI hỏi: “Giả định nào có độ tin cậy thấp? Điều gì có thể khiến dự báo sai?”"
+        }
+      ]
+    },
+    {
+      "section": 2,
+      "number": 11,
+      "title": "Cognitive Bias Check: kiểm tra thiên kiến (2/2)",
+      "message": "AI giúp nhận diện dấu hiệu và đặt câu hỏi kiểm tra, không tự kết luận ai mắc bias. Hãy kiểm chứng bằng dữ liệu thực tế.",
+      "visual": "tabs",
+      "cards": [
+        {
+          "title": "Sunk Cost Fallacy",
+          "text": "Ngụy biện chi phí chìm: tiếp tục đầu tư chỉ vì đã bỏ nhiều tiền và công sức.",
+          "detail": "AI hỏi: “Nếu bắt đầu từ con số 0 hôm nay, bạn có tiếp tục chọn phương án này không?”"
+        },
+        {
+          "title": "Groupthink",
+          "text": "Tư duy nhóm: đồng thuận tập thể nhưng thiếu phản biện.",
+          "detail": "AI hỏi: “Nếu phải phản đối quyết định này, lập luận mạnh nhất là gì?”"
+        },
+        {
+          "title": "Halo Effect",
+          "text": "Hiệu ứng hào quang: đánh giá phương án tốt chỉ vì người đề xuất có uy tín.",
+          "detail": "AI hỏi: “Nếu bỏ qua danh tiếng người đề xuất, bằng chứng còn đủ thuyết phục không?”"
+        },
+        {
+          "title": "Status Quo Bias",
+          "text": "Thiên kiến hiện trạng: giữ nguyên cách làm cũ vì ngại thay đổi.",
+          "detail": "AI hỏi: “Nếu không hành động trong 12 tháng, chi phí cơ hội là gì?”"
+        }
+      ]
+    },
+    {
+      "section": 2,
+      "number": 12,
+      "title": "Red Team Challenge: yêu cầu AI phản đối",
+      "message": "Yêu cầu AI đóng vai chuyên gia độc lập hoặc người phản biện khó tính.",
+      "visual": "flow",
+      "cards": [
+        {
+          "title": "Lập luận phản đối",
+          "text": "Lập luận mạnh nhất để không chọn phương án này."
+        },
+        {
+          "title": "Giả định",
+          "text": "Những giả định chưa được kiểm chứng."
+        },
+        {
+          "title": "Dữ liệu then chốt",
+          "text": "Dữ liệu nào có thể làm thay đổi kết luận."
+        },
+        {
+          "title": "Phương án thay thế",
+          "text": "Phương án khác có thể tốt hơn."
+        },
+        {
+          "title": "Điều kiện dừng",
+          "text": "Khi nào quyết định hiện tại không còn hợp lý."
+        }
+      ],
+      "verify": "AI phản biện quyết định để bạn thấy điểm yếu trước khi thị trường chỉ ra."
+    },
+    {
+      "section": 2,
+      "number": 13,
+      "title": "Pre-mortem: tưởng tượng quyết định đã thất bại",
+      "message": "12 tháng sau, phương án đã triển khai nhưng thất bại nghiêm trọng. Yêu cầu AI phân tích:",
+      "visual": "flow",
+      "cards": [
+        {
+          "title": "Nguyên nhân",
+          "text": "Năm nguyên nhân có thể dẫn đến thất bại."
+        },
+        {
+          "title": "Giả định sai",
+          "text": "Giả định nào ban đầu đã sai?"
+        },
+        {
+          "title": "Tín hiệu bị bỏ qua",
+          "text": "Dấu hiệu cảnh báo nào chúng ta đã bỏ qua?"
+        },
+        {
+          "title": "Rủi ro chưa tính",
+          "text": "Rủi ro nào chưa được tính đến?"
+        },
+        {
+          "title": "Phòng ngừa",
+          "text": "Biện pháp cần thiết lập ngay từ hôm nay."
+        }
+      ],
+      "verify": "Đầu ra: danh sách rủi ro, dấu hiệu cảnh báo sớm, người chịu trách nhiệm và biện pháp giảm thiểu."
+    },
+    {
+      "section": 2,
+      "number": 14,
+      "title": "Decision Memo: khung đề xuất quyết định",
+      "message": "Quyết định tốt cần nêu rõ đánh đổi, rủi ro, điều kiện thành công và thời điểm xem xét lại.",
+      "visual": "table",
+      "cards": [],
+      "table": {
+        "head": [
+          "Thành phần",
+          "Nội dung cần có"
+        ],
+        "rows": [
+          [
+            "Final Decision",
+            "Phương án được lựa chọn và lý do chính"
+          ],
+          [
+            "Alternatives",
+            "Các phương án đã xem xét và lý do loại bỏ"
+          ],
+          [
+            "Trade-offs",
+            "Những đánh đổi chấp nhận khi chọn phương án"
+          ],
+          [
+            "Key Assumptions",
+            "Các giả định quan trọng và mức độ tin cậy"
+          ],
+          [
+            "Major Risks",
+            "Rủi ro lớn nhất và biện pháp kiểm soát"
+          ],
+          [
+            "Bias Check",
+            "Thiên kiến có thể ảnh hưởng và cách đã kiểm tra"
+          ],
+          [
+            "Early Warning Signals",
+            "Chỉ báo cảnh báo sớm cần theo dõi"
+          ],
+          [
+            "Review Triggers",
+            "Điều kiện hoặc ngưỡng khiến quyết định phải xem xét lại"
+          ],
+          [
+            "Review Date",
+            "Thời điểm đánh giá lại, ví dụ sau 30/60/90 ngày"
+          ]
+        ]
+      }
+    },
+    {
+      "section": 2,
+      "number": 15,
+      "title": "Các quyết định của bạn có trải qua các bước phân tích comprehensive như các slide trước chưa?",
+      "message": "Chúng ta có thể đã biết các tiêu chuẩn, process trên, nhưng hay quên hoặc bỏ sót khi đưa ra quyết định?",
+      "visual": "answer-board",
+      "cards": [],
+      "board": {
+        "key": "phan-tich-quyet-dinh"
+      },
+      "note": "Giảng viên (3 phút): câu hỏi reflect. Để học viên gửi câu trả lời, đọc to vài câu, hỏi bước nào hay bị bỏ sót nhất. Dẫn sang skill ho-tro-ra-quyet-dinh: để AI nhắc đủ các bước."
+    },
+    {
+      "section": 2,
+      "number": 16,
+      "title": "Skill ho-tro-ra-quyet-dinh: đối tác ra quyết định",
+      "message": "Bản demo 4 câu hỏi cho lớp học; bản đầy đủ các bước, lưu nhật ký quyết định.",
+      "visual": "download",
+      "cards": [
+        {
+          "title": "Cài đặt",
+          "text": "Claude Desktop: Settings → Capabilities → Skills → Upload, chọn file .skill (bản demo hoặc bản đầy đủ)."
+        },
+        {
+          "title": "Cách dùng",
+          "text": "Mô tả quyết định cần đưa ra; skill hỏi lần lượt và so sánh các phương án dựa trên câu trả lời của bạn."
+        },
+        {
+          "title": "Nhật ký quyết định",
+          "text": "Mỗi quyết định được lưu lại, giúp cảnh báo thiên kiến ở những lần ra quyết định sau."
+        }
+      ],
+      "download": {
+        "label": "Tải bản đầy đủ",
+        "skill": "ho-tro-ra-quyet-dinh",
+        "demo": {
+          "label": "Tải bản demo",
+          "skill": "ho-tro-ra-quyet-dinh-demo"
+        }
+      }
+    },
+    {
+      "section": 2,
+      "number": 17,
+      "title": "Thử dùng AI để hỗ trợ quyết định: Tình huống Chủ nhật của nhà anh Minh",
+      "message": "Bật skill bản demo, dán tình huống vào Claude, trả lời 4 lượt hỏi để nhận bản ghi quyết định.",
+      "visual": "prompt",
+      "cards": [],
+      "promptTitle": "Tình huống",
+      "prompt": "Nhà anh Minh có 4 người. Ba tuần liền cả nhà chỉ ở nhà, nên Chủ nhật này quyết định đi chơi. Nhưng mỗi người một ý:\n\n- Bố: muốn xem trận bóng đá lớn nhất mùa, đá lúc 15 giờ. Bố được tặng 2 vé (5 triệu đồng/vé), không bán lại được; đồng nghiệp dặn “nhớ chụp hình gửi tôi”.\n- Mẹ: muốn đi họp lớp 20 năm, từ 12 đến 16 giờ. Cả lớp chỉ còn mẹ chưa xác nhận, mà mẹ lỡ hứa sẽ dẫn cả nhà theo.\n- Con gái 14 tuổi: muốn đi xem phim mới. Cả lớp xem hết rồi, chỉ còn mình bạn ấy. Suất chiếu lúc 14 giờ.\n- Con trai 7 tuổi: muốn đi sở thú để làm bài “kể về một con vật em thấy tận mắt”, hạn nộp thứ Ba."
+    },
+    {
+      "section": 2,
+      "number": 18,
+      "title": "5. Build Your Own Business Web App",
+      "message": "Từ ý tưởng đến ứng dụng với AI.",
+      "visual": "cover",
+      "cards": [],
+      "note": "Giảng viên (1 phút): chuyển sang module xây dựng web app."
+    }
+  ]
+}

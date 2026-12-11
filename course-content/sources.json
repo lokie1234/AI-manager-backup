@@ -1,0 +1,22 @@
+[
+  {
+    "courseId": "a857595d-def0-4543-9216-a680c6abfe26",
+    "sectionId": "47c1183e-a26e-4c5d-9937-88ec5a755a32",
+    "path": "course-content/web-app-development/Section1.js"
+  },
+  {
+    "courseId": "a857595d-def0-4543-9216-a680c6abfe26",
+    "sectionId": "2faaf285-a215-4874-a367-82c84ce46b2e",
+    "path": "course-content/web-app-development/Section2.js"
+  },
+  {
+    "courseId": "5f0c2a91-7b3e-4d8a-9c61-2e4b8f1d7a30",
+    "sectionId": "8d2e6b14-3c7a-4f59-a0e2-91b7c5d3e8f4",
+    "path": "course-content/ai-for-managers/Section1.js"
+  },
+  {
+    "courseId": "5f0c2a91-7b3e-4d8a-9c61-2e4b8f1d7a30",
+    "sectionId": "c41f9a73-6e28-4b1d-8f05-7a3d2c9e6b18",
+    "path": "course-content/ai-for-managers/Section2.js"
+  }
+]

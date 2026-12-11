@@ -1,0 +1,4 @@
+.icon { position: relative; display: grid; place-items: center; flex-shrink: 0; color: #9bd5e8; pointer-events: none; }
+.icon svg { display: block; width: 100%; height: 100%; }
+.large svg { width: 62%; height: 62%; }
+.icon[data-active] { color: #e9ca8b; }

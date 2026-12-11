@@ -1,0 +1,90 @@
+{
+  "8d2e6b14-3c7a-4f59-a0e2-91b7c5d3e8f4": {
+    "courseId": "5f0c2a91-7b3e-4d8a-9c61-2e4b8f1d7a30",
+    "path": "course-content/ai-for-managers/Section1.js",
+    "revision": "496e444849990ac71c380ed8ac0fd12d6d535dd149a495074afcddf4fe94d512",
+    "bytes": 692921,
+    "teachingSlides": 38,
+    "learnerSlides": 38,
+    "preservesBusinessTemplate": true,
+    "nativeSlides": {
+      "teaching": {
+        "8": "answers"
+      },
+      "learner": {
+        "8": "answers"
+      }
+    },
+    "answerBoards": {
+      "8": {
+        "question": "Bạn sẽ làm gì đầu tiên với khối công việc hỗn độn đó?",
+        "hint": "Gửi câu trả lời ngắn từ thiết bị của bạn; cả lớp cùng thấy trên bảng."
+      }
+    }
+  },
+  "c41f9a73-6e28-4b1d-8f05-7a3d2c9e6b18": {
+    "courseId": "5f0c2a91-7b3e-4d8a-9c61-2e4b8f1d7a30",
+    "path": "course-content/ai-for-managers/Section2.js",
+    "revision": "758815a0d7141f6056925549f709bec20ae55acc4d66a50ffdc9f6ceeb28daca",
+    "bytes": 2386867,
+    "teachingSlides": 38,
+    "learnerSlides": 38,
+    "preservesBusinessTemplate": true,
+    "nativeSlides": {
+      "teaching": {
+        "3": "answers",
+        "5": "answers",
+        "14": "answers",
+        "19": "answers",
+        "36": "showcase"
+      },
+      "learner": {
+        "3": "answers",
+        "5": "answers",
+        "14": "answers",
+        "19": "answers",
+        "36": "showcase"
+      }
+    },
+    "answerBoards": {
+      "3": {
+        "question": "Tình huống cấp bách: ưu tiên số 1 khi ra quyết định của bạn là gì?",
+        "hint": "Chỉ được chọn 1: số liệu, kinh nghiệm hay trực giác.",
+        "key": "uu-tien-quyet-dinh",
+        "options": [
+          "Số liệu",
+          "Kinh nghiệm",
+          "Trực giác"
+        ]
+      },
+      "5": {
+        "question": "Bạn chọn phương án nào? Vì sao?",
+        "hint": "Bỏ phiếu ẩn danh: chọn 1 phương án và viết lý do ngắn gọn.",
+        "key": "phuong-an-kinh-doanh",
+        "options": [
+          "A. Cắt 15% nhân sự",
+          "B. Vay mở chi nhánh",
+          "C. AI dự báo tồn kho",
+          "D. Quyết định khác"
+        ],
+        "anonymous": true,
+        "requireReason": true
+      },
+      "14": {
+        "question": "Các quyết định của bạn có trải qua các bước phân tích comprehensive như các slide trước chưa?",
+        "hint": "Chúng ta có thể đã biết các tiêu chuẩn, process trên, nhưng hay quên hoặc bỏ sót khi đưa ra quyết định?",
+        "key": "phan-tich-quyet-dinh"
+      },
+      "19": {
+        "question": "Nếu được dùng AI để tự động hóa một quy trình, bạn muốn AI làm việc gì?",
+        "hint": "Gửi ý tưởng ngắn từ thiết bị của bạn; cả lớp cùng thấy trên bảng.",
+        "key": "y-tuong-ai"
+      }
+    },
+    "showcaseText": {
+      "title": "Bảng chia sẻ app đã hoàn thành",
+      "message": "Sau khi hoàn thiện Web App, lấy URL kết thúc bằng /exec và đưa bài làm của bạn lên bảng chia sẻ chung!",
+      "placeholder": "https://script.google.com/macros/s/.../exec"
+    }
+  }
+}
